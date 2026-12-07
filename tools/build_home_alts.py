@@ -164,6 +164,7 @@ STRIP = [
     ("/work/sift", "REISift · Record overview", "sift", "shot", M + "696bdc11d248ee5e5d8f0db8_a2924cb7ade5539ca99b95629bf601a2_UI-Record-Overview-p-800.png"),
     ("/work/subjective", "Subjective · Variables", "paper", "ph", M + "subjective-screen-variables.jpg"),
     ("/work/loadsmart", "Loadsmart · Instant loads", "load", "shot", M + "696fb92c3d58231e68fe8383_20cf27c418086593e3f86f9e0303b04a_Instant---Loads-locked-p-800.png"),
+    ("/work/terranode", "TerraNode · Field collection", "", "photo", (M + "terranode-photo-tablet.jpg", "50% 52%")),
     ("/work/cargosense", "CargoSense · Shipment", "cargo", "shot", M + "cargosense-shipment-detail.png"),
     ("/work/terranode", "TerraNode · Form builder", "paper", "shot", M + "terranode-form-builder.jpg"),
 ]
