@@ -1543,7 +1543,9 @@ LANG_CSS = """<style id="lang-switch">
   .hd .brand, .hd .nav .btn { white-space: nowrap; }
   .hd .nav { gap: 12px; }
 }
-@media (max-width: 420px) {
+/* Up to 479px, which covers the widest phones (440px), the button keeps only its arrow;
+   with the full label the nav runs past the screen and the page pans sideways. */
+@media (max-width: 479px) {
   .hd .brand { font-size: 18px; gap: 8px; }
   .hd .nav .btn { min-width: 0; font-size: 0; gap: 0; padding: 6px; }
 }
@@ -1603,18 +1605,32 @@ PBLUR_MASKS = [
     "#0000 70%, #000 90%, #0000 100%",
 ]
 STICKY_CSS = ('<style id="sticky-nav">\n'
-              'html { scroll-padding-top: 112px; }\n'
-              '.hd { position: sticky; top: 0; z-index: 60; }\n'
+              '/* The page runs under the phone status bar (viewport-fit=cover), so the blur reaches\n'
+              '   up behind it; the page and the header start below it. */\n'
+              'html { scroll-padding-top: calc(112px + env(safe-area-inset-top, 0px)); }\n'
+              'body { padding-top: env(safe-area-inset-top, 0px); }\n'
+              '.wrap, .hero-rec { padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); '
+              'padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }\n'
+              '.hd { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 60; }\n'
               '.hd .brand, .hd .nav { color: var(--ink); transition: color .3s; }\n'
               '/* Over a dark section the logo and the menu each turn light, as the original nav did\n'
               '   on dark heroes. */\n'
               '.hd .on-dark { --ink: #E7E7DB; --paper: #161815; --line: rgba(231, 231, 219, .24); --mute: #A3A69C; }\n'
               '.hd .btn, .hd .lang::before { transition: background-color .3s, color .3s, gap .25s, transform .3s cubic-bezier(.22, 1, .36, 1); }\n'
-              '.pblur { position: fixed; inset: 0 0 auto; z-index: 59; height: 10vw; min-height: 12rem; '
+              '.pblur { position: fixed; inset: 0 0 auto; z-index: 59; height: calc(10vw + env(safe-area-inset-top, 0px)); '
+              'min-height: calc(12rem + env(safe-area-inset-top, 0px)); '
               'pointer-events: none; overflow: clip; }\n'
               '.pblur::after { content: ""; position: absolute; inset: 0 0 auto; height: 96px; '
               'background: linear-gradient(#0000001a, #fff0); }\n'
               '.pblur i { position: absolute; inset: 0; }\n'
+              '/* Safari on iOS 26 keeps the status bar out of the page and fills it with the background\n'
+              '   of a fixed element at the top. A blur has no colour to lend, so without this strip the\n'
+              '   page shows through there unblurred. Safari ignores a strip under about 8px, and reads\n'
+              '   its colour once, at load. The strip sits under the blur, and the script keeps it the\n'
+              '   colour of what is behind, so it never shows as a band of its own. */\n'
+              '.sbar { position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 58; '
+              'pointer-events: none; background: var(--paper); transition: background-color .3s; }\n'
+              '@supports (-webkit-touch-callout: none) { .pblur::after { display: none; } }\n'
               '/* The name shows only at the very top. Once the page scrolls it wipes back into the\n'
               '   carton, and it comes back only when the page is at the top again. */\n'
               '.hd .brand .bn { display: inline-block; clip-path: inset(0); transition: clip-path .55s '
@@ -1627,7 +1643,8 @@ STICKY_CSS = ('<style id="sticky-nav">\n'
                       '-webkit-mask: linear-gradient(%s); mask: linear-gradient(%s); }\n'
                       % (n + 1, 3 / 1.9 ** n, 3 / 1.9 ** n, m, m) for n, m in enumerate(PBLUR_MASKS)) +
               '</style>')
-PBLUR = '<div class="pblur" aria-hidden="true">' + '<i></i>' * len(PBLUR_MASKS) + '</div>'
+PBLUR = ('<div class="sbar" aria-hidden="true"></div>'
+         '<div class="pblur" aria-hidden="true">' + '<i></i>' * len(PBLUR_MASKS) + '</div>')
 # Reads the background behind the logo and behind the menu (the nearest ancestor that
 # paints one; a gradient counts by its first colour; pictures count as light, SVG shapes
 # by their fill) and marks each of them on-dark on its own.
@@ -1660,10 +1677,26 @@ STICKY_JS = """<script id="sticky-nav-js">
     }
     return false;
   }
+  // The colour of the page at the top edge, for the status bar strip: the first element
+  // there that paints a background, looking past pictures and the nav itself.
+  var sbar = document.querySelector('.sbar');
+  function colorAt(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      if (hd.contains(els[i]) || els[i].closest('.pblur, .sbar')) continue;
+      for (var el = els[i]; el && el.nodeType === 1; el = el.parentElement) {
+        var cs = getComputedStyle(el), g = cs.backgroundImage.match(/rgba?\\([^)]*\\)/);
+        if (/gradient/.test(cs.backgroundImage) && g && lum(g[0]) !== null) return g[0];
+        if (lum(cs.backgroundColor) !== null) return cs.backgroundColor;
+      }
+    }
+    return '';
+  }
   var queued = false;
   function check() {
     queued = false;
     hd.classList.toggle('away', scrollY > 4);
+    if (sbar) sbar.style.backgroundColor = colorAt(innerWidth / 2, 1);
     var b = brand.getBoundingClientRect(), n = nav.getBoundingClientRect(), y = b.top + b.height / 2;
     brand.classList.toggle('on-dark', darkAt(b.left + b.width / 2, y));
     nav.classList.toggle('on-dark', darkAt(n.left + n.width / 2, y));
@@ -1678,6 +1711,8 @@ STICKY_JS = """<script id="sticky-nav-js">
 
 def add_sticky_nav(html):
     return (html.replace("</head>", STICKY_CSS + "</head>", 1)
+                .replace('content="width=device-width, initial-scale=1"',
+                         'content="width=device-width, initial-scale=1, viewport-fit=cover"', 1)
                 .replace('<header class="wrap hd">', PBLUR + '<header class="wrap hd">', 1)
                 .replace('<a class="brand" href=', '<a class="brand" aria-label="Bruno Leite" href=', 1)
                 .replace('<i></i>Bruno Leite</a>', '<i></i><span class="bn">Bruno Leite</span></a>', 1)
