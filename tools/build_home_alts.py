@@ -1378,7 +1378,7 @@ JS_C = VIDEO_JS + """
 
 LINE_META = {
     "sift": "2020–2025 · Lead designer",
-    "load": "Squad designer, then lead",
+    "load": "Senior designer, then lead",
     "cargo": "Sole designer · about six months",
     "terra": "July 2026 to now · Design + front-end",
     "subj": "Solo · Unreleased",

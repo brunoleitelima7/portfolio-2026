@@ -40,8 +40,8 @@ GOALS = [
 ]
 
 META = [
-    ("Role", "Squad Designer / Lead Designer (Later)"),
-    ("Responsibilities", "Squad designer from 2019, and the only product designer at Loadsmart "
+    ("Role", "Senior Designer, then Lead Designer"),
+    ("Responsibilities", "Senior designer on this squad from 2019, and the only product designer at Loadsmart "
      "when this started. Besides a brand designer and my design director, who I leaned on at a "
      "few decision points, this squad’s UX work was mine end to end: research, journey mapping, "
      "competitive analysis, interaction design, prototyping and validation. The design team was "
@@ -66,7 +66,7 @@ PROBLEM = [
     "This dependency on human intervention undermined the company’s ability to scale digitally.",
 ]
 
-RESEARCH = ("I reviewed several platforms to identify best practices for load browsing, booking, "
+RESEARCH = ("I reviewed several platforms, as they stood in 2019, to identify best practices for load browsing, booking, "
             "onboarding and the mobile experience, focusing on fully online booking, how load "
             "details were grouped, and ease of use.")
 QUESTIONS = [
@@ -78,18 +78,18 @@ QUESTIONS = [
     ("Mobile experience", "What features should be on the mobile version, and which can stay on desktop?"),
 ]
 THEMES = [
-    ("Load details", "Leading platforms like DAT and C.H. Robinson display upfront pricing, "
-                     "pickup/delivery windows, equipment type, mileage, and broker credit scores. Instant "
-                     "booking requires complete load information: carriers won’t commit without knowing "
-                     "detention policies and facility ratings."),
-    ("Mobile experience", "Top-rated apps (Uber Freight, DAT One, Navisphere) prioritize one-tap "
+    ("Load details", "Leading platforms like DAT and C.H. Robinson displayed upfront pricing, "
+     "pickup/delivery windows, equipment type, mileage, and broker credit scores. Instant booking "
+     "required complete load information: carriers wouldn’t commit without knowing detention "
+     "policies and facility ratings."),
+    ("Mobile experience", "Top-rated apps (Uber Freight, DAT One, Navisphere) prioritized one-tap "
      "booking, GPS-enabled tracking, and document upload via camera. Non-essential features like "
-     "detailed analytics can remain desktop-only. Push notifications for matching loads drive "
+     "detailed analytics could stay desktop-only. Push notifications for matching loads drove "
      "higher engagement and faster bookings."),
-    ("Digital experience", "Uber Freight and Convoy prove 24/7 automated booking eliminates phone tag without "
-                           "replacing sales teams. Transparent pricing removes negotiation friction, since "
-                           "carriers see rates upfront and book instantly. Smart filtering and saved lane "
-                           "preferences help surface relevant freight automatically."),
+    ("Digital experience", "Uber Freight and Convoy showed that 24/7 automated booking could end "
+     "phone tag without replacing sales teams. Transparent pricing removed negotiation friction, "
+     "since carriers saw rates upfront and booked instantly. Smart filtering and saved lane "
+     "preferences helped surface relevant freight automatically."),
 ]
 BENCHMARKS = [
     "697142816ddbc8167bab1592_benchmark-01.png", "697142819e3b50690bc01115_benchmark-02.png",
@@ -139,6 +139,8 @@ PRINCIPLES = [
                             "suggests relevant loads, and guides you through every step without a phone call."),
     ("Mobile first, always", "Carriers are on the road, not at a desk. Every feature has to work on mobile, from "
                              "search to document upload to payment tracking."),
+    ("Numbers next to the interviews", "We added Mixpanel and Hotjar and watched them alongside the "
+     "qualitative research. Putting numbers next to what carriers told us was a game changer."),
 ]
 JOURNEY_STEPS = [
     ("Onboarding", "User-friendly, 100% digital sign-up. No paperwork, no waiting."),
@@ -158,9 +160,9 @@ REACH = [
     "I tried everything: cold calls that went to voicemail, Hotjar surveys with low response "
     "rates, even Amazon gift card incentives. Nothing worked well enough.",
     "What finally got results: joining live sales calls and borrowing 10–15 minutes at the end "
-    "for quick unmoderated tests. I ran more than 50 of those, plus a dozen remote sessions "
-    "through Lookback with carriers who had downtime between hauls. It didn’t scale, but it "
-    "reached the drivers themselves.",
+    "for quick tests, more than 50 in all. I ran some of them myself and wrote a script for the "
+    "rest. On top of that came a dozen remote sessions through Lookback with carriers who had "
+    "downtime between hauls. It didn’t scale, but it reached the drivers themselves.",
 ]
 FAKE = [
     "Internal documents said carriers would not bid on loads. The shadowing sessions and "
@@ -228,8 +230,8 @@ NATIVE = [
 ]
 
 RESULTS = [
-    "We shipped in four releases between December and April: Shopkeeper 2.0, the load board "
-    "redesign, preferred lanes with the new emails, and bidding with Mobile App 2.0. The chart "
+    "We shipped in four releases between December and April: Shopkeeper 2.0 (the internal tool "
+    "sales reps used to post and manage loads), the load board redesign, preferred lanes with the new emails, and bidding with Mobile App 2.0. The chart "
     "plots product views against load conversion rate across that window, with each release "
     "marked. Both lines climb through every release, and the steepest run comes after preferred "
     "lanes and bidding ship, which is the point where the app starts doing the work the sales reps "
@@ -444,7 +446,7 @@ def build():
       '<div><p>' + HERO + '</p>'
       '<a class="btn" href="#overview">Read the case<span>' + ARROW + '</span></a>'
       '<div class="meta"><span>Freight / Marketplace</span><span>Nov 19 - Jun 20</span>'
-      '<span>Squad designer</span></div></div></section>')
+      '<span>Senior, then Lead designer</span></div></div></section>')
     a('<div class="hero-shot t-ls">' +
       img("696d58220f1c439950dc338c_9969c0d7bd8c15020fd751cd13e37762_loads.png",
           "The redesigned Loadsmart load board", lazy=False) + '</div>')
@@ -538,7 +540,7 @@ def build():
             "thanks") + '</div><p class="cap">Survey replies, scrolled.</p></div><div '
                         'class="case__meta"><span class="tag">Recruiting</span><h3>Reaching drivers on the '
                         'road</h3>' + paras(REACH) + '</div></article>'
-      '<div class="facts"><div><b>50+</b><span>quick unmoderated tests at the end of live sales calls</span></div>'
+      '<div class="facts"><div><b>50+</b><span>quick tests at the end of live sales calls</span></div>'
       '<div><b>5% → 25%</b><span>of carriers saw the fake bidding, over a few weeks</span></div>'
       '<div><b>About ⅓</b><span>of the bids, rejected by hand by reps</span></div></div>'
       '<article class="case"><div class="media-col"><div class="frame fixed t-ls">' +
