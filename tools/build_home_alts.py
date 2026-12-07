@@ -23,13 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = "/assets/media/"
 
 IMG = {
-    "sift": M + "687d191476807969dad32373_a285dde5fb8cc4ee6b181d160349239d_records-tn-2-p-1600.png",
+    "sift": M + "reisift-records-card.webp",  # 1280px WebP of ..._records-tn-2-p-1600.png
     "sift2": M + "696bdc11d248ee5e5d8f0db8_a2924cb7ade5539ca99b95629bf601a2_UI-Record-Overview-p-1600.png",
     "load": M + "689a3206040df35cb37fe408_LoadboardHero.png-p-1600.webp",
     "load2": M + "696fb92cf41f7fbf75ff988b_a8b451a75d6deaa3a335904fc69bcce8_Loadboard---Load-Detail-p-1600.png",
     "cargo": M + "cargosense-hud-card.jpg",
     "cargo2": M + "cargosense-mobile-scan.png",
-    "terra": M + "terranode-project-overview.png",
+    "terra": M + "terranode-overview-card.webp",  # 1280px WebP of terranode-project-overview.png
     "terra2": M + "terranode-mobile-collect.png",
     "subj_poster": M + "subjective-screen-onboarding.jpg",
     "subj_clip": M + "subjective-clip-onboarding.mp4",
@@ -596,25 +596,32 @@ JS_A = VIDEO_JS + """
 """
 
 
-# Hero entrance (GSAP + SplitText, mirrored in assets/js/gsap). The heading rises line by
-# line out of a mask, then the intro, the button and the meta follow. The head script
-# hides those elements before first paint, only when motion is allowed; the entrance
-# script shows them in the same task that sets their start state, and a timeout shows
-# them anyway if GSAP never loads.
-HERO_IN_HEAD = """<style id="hero-in-css">
-html.hero-in .hero h1, html.hero-in .hero p, html.hero-in .hero .btn, html.hero-in .hero .meta span { visibility: hidden; }
+# Page entrance (GSAP + SplitText + ScrollTrigger, mirrored in assets/js/gsap), added by
+# write() to every editorial page with a hero. The heading rises line by line out of a
+# mask, then the crumb, intro, button and meta follow, and the picture under the hero
+# (case pages) rises in. On the homepage each case study enters as it scrolls into view:
+# the picture wipes up from the bottom while what is in it settles from a slight zoom,
+# and the text beside it rises in order. The head script hides all of that before first
+# paint, only when motion is allowed; each script shows its part in the same task that
+# sets the start state, and a timeout shows everything anyway if GSAP never loads.
+HERO_VISUAL = ".hero + .hero-shot > *, .hero + .hero-rec > *, .hero + .stagebar > .dev"
+ENTRANCE_HEAD = """<style id="entrance-css">
+html.hero-in .hero .crumb, html.hero-in .hero h1, html.hero-in .hero p, html.hero-in .hero .btn,
+html.hero-in .hero .meta span, html.hero-in :is(VISUAL) { visibility: hidden; }
+html.cases-in .cases .case__media, html.cases-in .cases .case__meta > * { visibility: hidden; }
 .hero h1 .ln-mask { padding-bottom: .08em; margin-bottom: -.08em; }
 </style>
-<script id="hero-in-flag">
+<script id="entrance-flag">
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('hero-in');
-  setTimeout(function () { document.documentElement.classList.remove('hero-in'); }, 3000);
+  document.documentElement.classList.add('hero-in', 'cases-in');
+  setTimeout(function () { document.documentElement.classList.remove('hero-in', 'cases-in'); }, 3000);
 }
-</script>"""
+</script>""".replace("VISUAL", HERO_VISUAL)
 
-HERO_IN_JS = """<script src="/assets/js/gsap/gsap.min.js"></script>
+ENTRANCE_JS = """<script src="/assets/js/gsap/gsap.min.js"></script>
 <script src="/assets/js/gsap/SplitText.min.js"></script>
-<script id="hero-in-js">
+<script src="/assets/js/gsap/ScrollTrigger.min.js"></script>
+<script id="entrance-js">
 (function () {
   var root = document.documentElement, hero = document.querySelector('.hero');
   function show() { root.classList.remove('hero-in'); }
@@ -623,32 +630,68 @@ HERO_IN_JS = """<script src="/assets/js/gsap/gsap.min.js"></script>
   // Split after the fonts load, so the lines break where they will stay.
   document.fonts.ready.then(function () {
     if (!root.classList.contains('hero-in')) return;  // the fallback already showed it
-    var h1 = hero.querySelector('h1'), p = hero.querySelector('p'), btn = hero.querySelector('.btn'),
-        meta = hero.querySelectorAll('.meta span');
+    var h1 = hero.querySelector('h1'), crumb = hero.querySelector('.crumb'), p = hero.querySelectorAll('p'),
+        btn = hero.querySelector('.btn'), meta = hero.querySelectorAll('.meta span'),
+        visual = document.querySelectorAll('VISUAL');
     var split = SplitText.create(h1, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
     split.masks.forEach(function (m) { m.classList.add('ln-mask'); });
+    var rest = [crumb, p, btn, btn && btn.querySelector('span'), meta, visual].filter(function (x) { return x && (x.length === undefined || x.length); });
     show();  // same task as the start states below, so nothing paints in between
-    gsap.timeline({
+    var tl = gsap.timeline({
       defaults: { ease: 'expo.out' },
       // Back to plain text, so the heading reflows on resize.
-      onComplete: function () { split.revert(); gsap.set([p, btn, btn.querySelector('span'), meta], { clearProps: 'all' }); }
-    })
-      .from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.11 })
-      .from(p, { autoAlpha: 0, y: 28, duration: 1.1 }, 0.35)
-      .from(btn, { autoAlpha: 0, y: 20, duration: 1 }, 0.5)
-      .from(btn.querySelector('span'), { xPercent: -60, autoAlpha: 0, duration: 0.9 }, 0.7)
-      .from(meta, { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, 0.62);
+      onComplete: function () { split.revert(); gsap.set(rest, { clearProps: 'all' }); }
+    });
+    if (crumb) tl.from(crumb, { autoAlpha: 0, y: 12, duration: 0.9 }, 0);
+    tl.from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.11 }, crumb ? 0.08 : 0);
+    if (p.length) tl.from(p, { autoAlpha: 0, y: 28, duration: 1.1, stagger: 0.08 }, 0.35);
+    if (btn) tl.from(btn, { autoAlpha: 0, y: 20, duration: 1 }, 0.5)
+              .from(btn.querySelector('span'), { xPercent: -60, autoAlpha: 0, duration: 0.9 }, 0.7);
+    if (meta.length) tl.from(meta, { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, 0.62);
+    if (visual.length) tl.from(visual, { autoAlpha: 0, y: 90, duration: 1.6, stagger: 0.1 }, 0.5);
   });
 })();
-</script>"""
+(function () {
+  var root = document.documentElement, cases = [].slice.call(document.querySelectorAll('.cases .case'));
+  function show() { root.classList.remove('cases-in'); }
+  if (!cases.length || !root.classList.contains('cases-in') || !window.gsap || !window.ScrollTrigger) { show(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  cases.forEach(function (c) {
+    var media = c.querySelector('.case__media'), inner = media.firstElementChild,
+        text = c.querySelectorAll('.case__meta > *');
+    // The picture and the text each wait for their own way in, since they stack on phones.
+    gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      scrollTrigger: { trigger: media, start: 'top 92%', once: true },
+      // The image's own hover zoom is a CSS transition; hand it back once this is done.
+      onComplete: function () { gsap.set([media, inner], { clearProps: 'all' }); }
+    })
+      .set(inner, { transition: 'none' })
+      .fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.out' })
+      .from(inner, { scale: 1.08, duration: 1 }, 0);
+    gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      scrollTrigger: { trigger: c.querySelector('.case__meta'), start: 'top 92%', once: true },
+      onComplete: function () { gsap.set(text, { clearProps: 'all' }); }
+    })
+      .from(text, { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.04 }, 0.1);
+  });
+  show();  // the start states above are set, so the cases can be shown
+})();
+</script>""".replace("VISUAL", HERO_VISUAL)
+
+
+def add_entrance(html):
+    if '<section class="wrap hero">' not in html:
+        return html
+    return html.replace("</head>", ENTRANCE_HEAD + "</head>", 1).replace("</body>", ENTRANCE_JS + "</body>", 1)
 
 
 def build_a():
     o = []
     a = o.append
     a(head("Bruno Leite – Product Designer (alt: editorial)",
-           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A, "#E7E7DB")
-      .replace("</head>", HERO_IN_HEAD + "</head>", 1))
+           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="#work">Work</a>'
@@ -746,7 +789,7 @@ def build_a():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STRIP_JS + '</script>' + HERO_IN_JS + '</body></html>')
+    a('<script>' + JS_A + STRIP_JS + '</script></body></html>')
     return ''.join(o)
 
 
@@ -1635,6 +1678,7 @@ def write(rel, html):
         html = editorialize(html, rel)
         html = add_lang_switch(html, rel, "en")
         html = add_sticky_nav(html)
+        html = add_entrance(html)
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
