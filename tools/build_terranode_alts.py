@@ -78,7 +78,8 @@ SOURCE_2 = ["The styling screen’s notes run to 742 lines, because it is the on
             "exists.",
             "Then the mock gets deleted once its screen ships. Two versions of one interaction "
             "drift, and the mock is the one nobody re-checks."]
-MOCKS_CAP = ("The form builder, argued out as a mock before anyone wrote a query. Underneath it, the "
+MOCKS_CAP = ("The form builder as it shipped, argued out first as a mock before anyone wrote a query. "
+             "Underneath it, the "
              "design system, with generated tokens and a dark theme that reaches the basemap.")
 
 FINDING_CAP = "Twenty-seven classes drawn from one field, repainting live as the panel is edited."
@@ -108,8 +109,8 @@ FIXES = [
 
 OUTCOME = ("The platform runs. Web app, Android app, design system and offline pipeline all "
            "ship, and every screenshot here is the running product.")
-OUTCOME_2 = ("What I do not have is outcome data. Four months in, no adoption figures and no task "
-             "times. The two form walks went out to be decided and the decision is not in. What I "
+OUTCOME_2 = ("What I do not have is outcome data. Since July, there are no adoption figures and no "
+             "task times. The two form walks went out to be decided and the decision is not in. What I "
              "would measure, in order:")
 MEASURES = [
     ("Which walk wins", "Completion time and abandon rate between the two cuts. The experiment is "
