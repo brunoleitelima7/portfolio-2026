@@ -1495,10 +1495,98 @@ def add_lang_switch(html, rel, lang):
     return html.replace("</head>", LANG_CSS + "</head>", 1).replace("</body>", LANG_JS + "</body>", 1)
 
 
+# The sticky header, over the original site's progressive blur (assets/css/site.css,
+# .progressive-blur_wrap): a fixed strip of ten backdrop-blurred bands, 3rem at the
+# top falling off by 1.9x a band, each masked to its slice so the blur fades out
+# downward, with the original navbar's faint dark tint over the top.
+PBLUR_MASKS = [
+    "#000 0% 10%, #0000 30%",
+    "#0000 0%, #000 10% 20%, #0000 40%",
+    "#0000 0%, #000 20% 30%, #0000 50%",
+    "#0000 10%, #000 30% 40%, #0000 60%",
+    "#0000 20%, #000 40% 50%, #0000 70%",
+    "#0000 30%, #000 50% 60%, #0000 80%",
+    "#0000 40%, #000 60% 70%, #0000 90%",
+    "#0000 50%, #000 70% 80%, #0000 100%",
+    "#0000 60%, #000 80% 90%, #0000 100%",
+    "#0000 70%, #000 90%, #0000 100%",
+]
+STICKY_CSS = ('<style id="sticky-nav">\n'
+              'html { scroll-padding-top: 112px; }\n'
+              '.hd { position: sticky; top: 0; z-index: 60; }\n'
+              '.hd .brand, .hd .nav { color: var(--ink); transition: color .3s; }\n'
+              '/* Over a dark section the logo and the menu each turn light, as the original nav did\n'
+              '   on dark heroes. */\n'
+              '.hd .on-dark { --ink: #E7E7DB; --paper: #161815; --line: rgba(231, 231, 219, .24); --mute: #A3A69C; }\n'
+              '.hd .btn, .hd .lang::before { transition: background-color .3s, color .3s, gap .25s, transform .3s cubic-bezier(.22, 1, .36, 1); }\n'
+              '.pblur { position: fixed; inset: 0 0 auto; z-index: 59; height: 10vw; min-height: 12rem; '
+              'pointer-events: none; overflow: clip; }\n'
+              '.pblur::after { content: ""; position: absolute; inset: 0 0 auto; height: 96px; '
+              'background: linear-gradient(#0000001a, #fff0); }\n'
+              '.pblur i { position: absolute; inset: 0; }\n' +
+              ''.join('.pblur i:nth-child(%d) { -webkit-backdrop-filter: blur(%.4frem); backdrop-filter: blur(%.4frem); '
+                      '-webkit-mask: linear-gradient(%s); mask: linear-gradient(%s); }\n'
+                      % (n + 1, 3 / 1.9 ** n, 3 / 1.9 ** n, m, m) for n, m in enumerate(PBLUR_MASKS)) +
+              '</style>')
+PBLUR = '<div class="pblur" aria-hidden="true">' + '<i></i>' * len(PBLUR_MASKS) + '</div>'
+# Reads the background behind the logo and behind the menu (the nearest ancestor that
+# paints one; a gradient counts by its first colour; pictures count as light, SVG shapes
+# by their fill) and marks each of them on-dark on its own.
+STICKY_JS = """<script id="sticky-nav-js">
+(function () {
+  var hd = document.querySelector('.hd'), brand = hd && hd.querySelector('.brand'), nav = hd && hd.querySelector('.nav');
+  if (!hd || !document.elementsFromPoint) return;
+  function lum(c) {
+    var m = c && c.match(/rgba?\\(([\\d.]+),\\s*([\\d.]+),\\s*([\\d.]+)(?:,\\s*([\\d.]+))?/);
+    if (!m || (m[4] !== undefined && +m[4] < .5)) return null;
+    return (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255;
+  }
+  function darkAt(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      if (hd.contains(els[i]) || els[i].closest('.pblur')) continue;
+      var t = els[i].tagName.toLowerCase();
+      // Screenshots and other pictures count as light; an SVG shape by its fill.
+      if (/^(img|video|canvas|image|picture)$/.test(t)) return false;
+      if (els[i] instanceof SVGElement && t !== 'svg') {
+        var f = lum(getComputedStyle(els[i]).fill);
+        if (f !== null) return f < .4;
+      }
+      for (var el = els[i]; el && el.nodeType === 1; el = el.parentElement) {
+        var cs = getComputedStyle(el);
+        var l = /gradient/.test(cs.backgroundImage) ? lum(cs.backgroundImage) : lum(cs.backgroundColor);
+        if (l !== null) return l < .4;
+      }
+      return false;
+    }
+    return false;
+  }
+  var queued = false;
+  function check() {
+    queued = false;
+    var b = brand.getBoundingClientRect(), n = nav.getBoundingClientRect(), y = b.top + b.height / 2;
+    brand.classList.toggle('on-dark', darkAt(b.left + b.width / 2, y));
+    nav.classList.toggle('on-dark', darkAt(n.left + n.width / 2, y));
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  check();
+})();
+</script>"""
+
+
+def add_sticky_nav(html):
+    return (html.replace("</head>", STICKY_CSS + "</head>", 1)
+                .replace('<header class="wrap hd">', PBLUR + '<header class="wrap hd">', 1)
+                .replace("</body>", STICKY_JS + "</body>", 1))
+
+
 def write(rel, html):
     if rel.startswith("_alt/editorial/"):
         html = editorialize(html, rel)
         html = add_lang_switch(html, rel, "en")
+        html = add_sticky_nav(html)
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
