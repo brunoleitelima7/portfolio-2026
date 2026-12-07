@@ -1614,7 +1614,15 @@ STICKY_CSS = ('<style id="sticky-nav">\n'
               'pointer-events: none; overflow: clip; }\n'
               '.pblur::after { content: ""; position: absolute; inset: 0 0 auto; height: 96px; '
               'background: linear-gradient(#0000001a, #fff0); }\n'
-              '.pblur i { position: absolute; inset: 0; }\n' +
+              '.pblur i { position: absolute; inset: 0; }\n'
+              '/* The name shows only at the very top. Once the page scrolls it wipes back into the\n'
+              '   carton, and it comes back only when the page is at the top again. */\n'
+              '.hd .brand .bn { display: inline-block; clip-path: inset(0); transition: clip-path .55s '
+              'cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s; }\n'
+              '.hd.away .brand .bn { clip-path: inset(0 100% 0 0); transform: translateX(-12px); opacity: 0; '
+              'pointer-events: none; transition-duration: .45s, .45s, .3s; }\n'
+              '@media (prefers-reduced-motion: reduce) { .hd .brand .bn { transition: opacity .2s; } '
+              '.hd.away .brand .bn { clip-path: none; transform: none; } }\n' +
               ''.join('.pblur i:nth-child(%d) { -webkit-backdrop-filter: blur(%.4frem); backdrop-filter: blur(%.4frem); '
                       '-webkit-mask: linear-gradient(%s); mask: linear-gradient(%s); }\n'
                       % (n + 1, 3 / 1.9 ** n, 3 / 1.9 ** n, m, m) for n, m in enumerate(PBLUR_MASKS)) +
@@ -1655,6 +1663,7 @@ STICKY_JS = """<script id="sticky-nav-js">
   var queued = false;
   function check() {
     queued = false;
+    hd.classList.toggle('away', scrollY > 4);
     var b = brand.getBoundingClientRect(), n = nav.getBoundingClientRect(), y = b.top + b.height / 2;
     brand.classList.toggle('on-dark', darkAt(b.left + b.width / 2, y));
     nav.classList.toggle('on-dark', darkAt(n.left + n.width / 2, y));
@@ -1670,6 +1679,8 @@ STICKY_JS = """<script id="sticky-nav-js">
 def add_sticky_nav(html):
     return (html.replace("</head>", STICKY_CSS + "</head>", 1)
                 .replace('<header class="wrap hd">', PBLUR + '<header class="wrap hd">', 1)
+                .replace('<a class="brand" href=', '<a class="brand" aria-label="Bruno Leite" href=', 1)
+                .replace('<i></i>Bruno Leite</a>', '<i></i><span class="bn">Bruno Leite</span></a>', 1)
                 .replace("</body>", STICKY_JS + "</body>", 1))
 
 
