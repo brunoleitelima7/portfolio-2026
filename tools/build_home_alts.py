@@ -27,7 +27,7 @@ IMG = {
     "sift2": M + "696bdc11d248ee5e5d8f0db8_a2924cb7ade5539ca99b95629bf601a2_UI-Record-Overview-p-1600.png",
     "load": M + "689a3206040df35cb37fe408_LoadboardHero.png-p-1600.webp",
     "load2": M + "696fb92cf41f7fbf75ff988b_a8b451a75d6deaa3a335904fc69bcce8_Loadboard---Load-Detail-p-1600.png",
-    "cargo": M + "cargosense-hud-map.png",
+    "cargo": M + "cargosense-hud-card.jpg",
     "cargo2": M + "cargosense-mobile-scan.png",
     "terra": M + "terranode-project-overview.png",
     "terra2": M + "terranode-mobile-collect.png",
@@ -482,6 +482,12 @@ img, video { display: block; max-width: 100%; }
 .case__media.stage { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); display: grid; place-items: center; }
 .case__media.stage { container-type: inline-size; }
 .case__media.stage .phone { --w: 26cqw; }
+/* Screenshots shown whole on their case's stage (the same as that case's hero) instead of cropped. */
+.case__media.framed { display: grid; place-items: center; padding: 0 5.5%; }
+.case__media.framed img { height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .6); }
+.case__media.t-sift { background: radial-gradient(120% 100% at 50% 0%, #3B47B5 0%, #1C2263 58%, #10143E 100%); }
+.case__media.t-ls { background: radial-gradient(120% 100% at 50% 0%, #3A4651 0%, #1E262C 58%, #13181B 100%); }
+.case__media.t-tn { background: radial-gradient(120% 100% at 50% 0%, #2E4A40 0%, #1A2E28 58%, #101D19 100%); }
 .case__meta { display: flex; flex-direction: column; }
 .tag { align-self: flex-start; padding: 5px 8px; background: var(--paper-2); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .tag--live { background: var(--ink); color: var(--paper); }
@@ -647,7 +653,9 @@ def build_a():
         if c["key"] == "subj":
             media = '<a class="case__media stage" href="' + c["href"] + '" tabindex="-1" aria-hidden="true">' + phone() + '</a>'
         else:
-            media = ('<a class="case__media" href="' + c["href"] + '" tabindex="-1" aria-hidden="true">'
+            stage = {"sift": "t-sift", "load": "t-ls", "terra": "t-tn"}.get(c["key"])
+            cls = "case__media framed " + stage if stage else "case__media"
+            media = ('<a class="' + cls + '" href="' + c["href"] + '" tabindex="-1" aria-hidden="true">'
                      '<img src="' + IMG[c["key"]] + '" alt="" loading="lazy"/></a>')
         tag = ('<span class="tag tag--live">In progress</span>' if c.get("progress")
                else '<span class="tag">Case %02d/%02d</span>' % (i + 1, n))
@@ -1436,6 +1444,9 @@ LANG_CSS = """<style id="lang-switch">
 .nav .lang a[aria-current] { color: var(--paper); }
 .nav .lang a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hd .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+/* One width for "Email me" and "Fale comigo", so switching language doesn't resize the
+   button and shift the switch beside it. */
+.hd .nav .btn { min-width: 10em; justify-content: space-between; }
 @media (max-width: 991px) { .nav .lang a { display: inline-flex; } }
 @media (max-width: 767px) {
   .hd .brand, .hd .nav .btn { white-space: nowrap; }
@@ -1443,7 +1454,7 @@ LANG_CSS = """<style id="lang-switch">
 }
 @media (max-width: 420px) {
   .hd .brand { font-size: 18px; gap: 8px; }
-  .hd .nav .btn { font-size: 0; gap: 0; padding: 6px; }
+  .hd .nav .btn { min-width: 0; font-size: 0; gap: 0; padding: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .lang::before { transition: none; } }
 </style>"""
