@@ -30,30 +30,35 @@ ABOUT = [
     "JavaScript prototypes, or dive into SwiftUI if that’s what it takes to test an idea. "
     "Prototyping is how I think through problems: the faster I can get something in front "
     "of people, the faster I learn what actually works.",
-    "I make food and music. Both taught me that great work comes from the same "
-    "place: start with solid fundamentals, iterate relentlessly, trust your instincts, and know when "
-    "something needs more time to develop. Whether I’m designing an interface, perfecting a recipe, "
-    "or working through a melody, it’s all about refining until it feels effortless.",
+    "I cook a bit of everything, from mean burgers to fresh homemade pasta, and I love baking "
+    "cakes. I play guitar and piano, anything from metal to Brazilian pagode. Both taught me the "
+    "same thing design does: get the fundamentals right, then keep refining until it feels "
+    "effortless.",
 ]
 EXPERIENCE = [
     ("TerraNode", "Product Designer", "2026–now",
      "Designing a map-based field data platform alongside two engineers: the web app, the "
      "Android field app and the design system underneath. Design and front-end "
      "implementation, with the mocks living in the product’s repository and shipping as code."),
-    ("REISift", "First Designer", "2020–2025",
-     "Joined as the sole designer and built the product from a single-feature list tool into a "
-     "complete CRM platform. Handled everything from branding to UI/UX, working directly with "
-     "engineering and customer teams through the company’s acquisition in 2025."),
-    ("Loadsmart", "Senior Designer, then Lead Designer", "",
+    ("REISift", "Lead Designer", "2020–2025",
+     "Started in 2020 as the company’s first designer, part time and as a consultant, and went "
+     "full time in 2022. Built the product from a single-feature list tool into a complete CRM "
+     "platform, handling everything from branding to UI/UX and working directly with engineering "
+     "and customer teams through the company’s acquisition in July 2025."),
+    ("Loadsmart", "Senior Designer, then Lead Designer", "2019–2022",
      "Started as Senior Designer and grew into the Lead role, shipping major products including the "
      "mobile app and loadboard. Helped scale the design team by establishing hiring processes, "
      "creating team ceremonies, and building the foundation for data-driven design decisions."),
+    ("CargoSense", "Product Designer (contract)", "2019",
+     "A contract of about six months as the only designer on a cold-chain platform for temperature-controlled "
+     "pharmaceuticals and live animals in transit. Designed the sensor app and the dashboard around "
+     "a record of where custody broke, and in whose window."),
     ("Guava", "Senior Designer", "",
      "Senior Designer at this Recife software house, on client projects for the US and "
      "Brazilian markets, alongside a talented team."),
     ("Bemind", "Senior Designer", "",
-     "Worked at this Recife-based company in the Porto Digital tech hub, delivering projects for US "
-     "clients like Copa Airlines and major Pernambuco brands including Porto Digital itself, Moura "
+     "Worked at this Recife-based company in the Porto Digital tech hub, delivering projects for "
+     "international clients like Copa Airlines and major Pernambuco brands including Porto Digital itself, Moura "
      "Baterias, and Pitú."),
 ]
 FACTS = [
@@ -61,7 +66,7 @@ FACTS = [
     ("From", "Recife, Pernambuco"),
     ("Experience", "15+ years creating digital products"),
     ("Practice", "Design + front-end, prototyping in whatever medium the problem needs"),
-    ("Outside of design", "Food and music"),
+    ("Outside of design", "Cooking, guitar and piano"),
 ]
 
 
@@ -121,7 +126,7 @@ def build():
     # ---- experience
     a('<section class="wrap sec" id="experience"><div class="label label--green">Experience</div>'
       '<div class="sec-head"><h2>Where I’ve <em>worked.</em></h2>'
-      '<p>Five teams, from Recife studios to US SaaS companies.</p></div><div class="roles">')
+      '<p>Six teams, from Recife studios to US SaaS companies.</p></div><div class="roles">')
     for i, (co, role, yrs, txt) in enumerate(EXPERIENCE):
         a('<details' + (' open' if i == 0 else '') + '><summary><b>' + co + '</b><span>' + role +
           '</span><small>' + (yrs or '&nbsp;') + '</small><i></i></summary><p>' + txt + '</p></details>')

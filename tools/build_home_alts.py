@@ -114,7 +114,7 @@ ROLES = [
      "Client projects across US and Brazilian markets at a Recife software house, alongside a "
      "talented team."),
     ("Bemind", "Senior Designer", "",
-     "Projects for US clients like Copa Airlines and for Pernambuco brands including Porto "
+     "Projects for international clients like Copa Airlines and for Pernambuco brands including Porto "
      "Digital itself, Moura Baterias and Pitú, from Porto Digital’s tech hub."),
 ]
 
@@ -1102,7 +1102,7 @@ def build_b():
     chapters = [
         ("Recife", "Where it started",
          ["I’m a product designer from Recife, Pernambuco. My first years were at Bemind, in "
-          "the Porto Digital tech hub, designing for US clients like Copa Airlines and for local "
+          "the Porto Digital tech hub, designing for international clients like Copa Airlines and for local "
           "brands like Moura Baterias and Pitú.",
           "Then Guava, a Recife software house, on client work across the US and Brazil."],
          '<div class="pc"><small>Porto Digital · PE</small><b>Greetings<br/>from Recife</b><i></i></div>'),
@@ -1377,7 +1377,7 @@ JS_C = VIDEO_JS + """
 """
 
 LINE_META = {
-    "sift": "2020–2025 · First designer",
+    "sift": "2020–2025 · Lead designer",
     "load": "Squad designer, then lead",
     "cargo": "Sole designer · about six months",
     "terra": "July 2026 to now · Design + front-end",
