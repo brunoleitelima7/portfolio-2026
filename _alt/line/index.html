@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Bruno Leite – Product Designer (alt: line)</title><meta name="description" content="Product designer from Recife with 15+ years on B2B and SaaS products."/><meta name="theme-color" content="#F2F1EB"/><meta name="robots" content="noindex"/><link href="/assets/media/69714a305494104e9be1d7fe_favicon.png" rel="shortcut icon" type="image/x-icon"/><link href="/assets/media/69714a65d523e4c358bef6ad_webclip.png" rel="apple-touch-icon"/><style>
+@font-face { font-family: 'GSF'; font-style: normal; font-weight: 1 1000; font-display: swap;
+  src: url(/assets/fonts/e76e9639ad-t5s6IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4xyRg2eWQTmw.woff2) format('woff2'); }
+
+:root {
+  --paper: #F2F1EB; --ink: #121212; --ink-2: #55554F; --ink-3: #8C8B84; --line: rgba(18, 18, 18, .12);
+  --green: #29D454; --g-ink: #0B2A14; --g-line: rgba(11, 42, 20, .2);
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --pad: clamp(16px, 2.6vw, 40px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 'GSF', 'Google Sans Flex', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.mono { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.axis { background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat; }
+.mk { display: flex; gap: 12px; font: 500 11px/1 var(--mono); letter-spacing: .04em; }
+.mk b { font-weight: 500; color: var(--green-text, #1A9E3C); }
+.mk span { color: var(--ink-3); }
+.br::before { content: '[ '; color: var(--br, #1A9E3C); }
+.br::after { content: ' ]'; color: var(--br, #1A9E3C); }
+h1, h2 { margin: 0; font-weight: 720; letter-spacing: -.04em; line-height: .98; }
+h1 { font-size: clamp(44px, 7vw, 104px); }
+h2 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.02; }
+
+/* header */
+.hd { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); }
+.hd .name { font-weight: 650; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
+.hd nav { display: flex; gap: 28px; }
+.hd nav a { text-decoration: none; color: var(--ink-2); font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.hd nav a:hover { color: var(--ink); }
+.hd nav i { display: inline-grid; grid-template-columns: 4px 4px; gap: 2px; margin-left: 8px; vertical-align: -1px; }
+.hd nav i::before, .hd nav i::after { content: ''; width: 4px; height: 4px; background: var(--green); box-shadow: 0 6px 0 var(--green); }
+
+/* hero */
+.hero { position: relative; min-height: calc(100svh - 64px); display: flex; flex-direction: column; padding-top: clamp(40px, 6vw, 88px); padding-bottom: 28px; }
+.hero h1 { margin-top: 28px; max-width: 13.5em; }
+.hero p { margin: 28px 0 0; max-width: 31em; color: var(--ink-2); font-size: 16px; }
+.hero .foot { margin-top: auto; padding-top: 48px; display: flex; align-items: flex-end; justify-content: space-between; }
+.where { display: flex; align-items: center; gap: 20px; color: var(--ink-2); }
+.where::before { content: ''; width: 8px; height: 8px; background: var(--green); }
+.talk { display: block; text-decoration: none; text-align: right; font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); line-height: 1; letter-spacing: -.03em; }
+.talk span { color: #1A9E3C; font-weight: 400; }
+.talk:hover { color: #1A9E3C; }
+
+/* work, on green */
+.work { background: var(--green); color: var(--g-ink); --line: var(--g-line); --ink-3: rgba(11, 42, 20, .55); --green-text: var(--g-ink); --br: var(--g-ink); }
+.shead { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 28px; }
+.shead .mk { grid-column: 1; }
+.shead .cnt { justify-self: end; color: var(--ink-3); }
+.shead h2 { grid-column: 1; margin-top: 20px; }
+.shead p { grid-column: 2; align-self: end; justify-self: end; margin: 0; max-width: 24em; text-align: right; color: var(--ink-2); }
+.work .shead p { color: rgba(11, 42, 20, .75); }
+.list { position: relative; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); padding-bottom: clamp(80px, 10vw, 140px); }
+.row { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; min-height: clamp(84px, 8.5vw, 116px); border-bottom: 1px solid var(--line); text-decoration: none; }
+.row .nm { justify-self: end; padding-right: 18px; font-weight: 650; font-size: clamp(26px, 2.7vw, 40px); letter-spacing: -.035em; line-height: 1; color: var(--ink-3); transition: color .3s; }
+.row .no { justify-self: center; width: 28px; height: 20px; display: grid; place-items: center; font: 500 10px/1 var(--mono); border: 1px solid var(--line); color: var(--ink-3); background: inherit; transition: background .3s, color .3s; }
+.row .tx { padding-left: 18px; display: flex; align-items: center; gap: 24px; }
+.row .tx div { flex: 1; }
+.row .kd { color: var(--ink-3); transition: color .3s; }
+.row .ln { margin: 6px 0 0; max-width: 30em; font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.row .ar { opacity: 0; transition: opacity .3s; }
+.row .mt { position: absolute; left: 0; top: 50%; transform: translateY(-50%); max-width: calc(50% - 260px); opacity: 0; transition: opacity .3s; color: rgba(11, 42, 20, .7); }
+.row.on .nm, .row:hover .nm { color: var(--g-ink); }
+.row.on .no { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.row.on .kd { color: var(--g-ink); }
+.row.on .ln, .row.on .ar, .row.on .mt { opacity: 1; transform: none; }
+.prev { position: absolute; left: 0; width: clamp(240px, 24vw, 340px); aspect-ratio: 16 / 10; pointer-events: none; z-index: 2; opacity: 0; transition: top .45s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.prev.on { opacity: 1; }
+.prev > * { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; box-shadow: 0 0 0 1px rgba(11, 42, 20, .25), 0 20px 40px rgba(11, 42, 20, .25); background: #fff; }
+.prev > .on { opacity: 1; }
+.prev img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.prev .st { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 60%, #2A1F9A 100%); display: grid; place-items: center; }
+.prev .st .phone { width: 28%; margin-top: 18%; }
+.phone { aspect-ratio: 9 / 19.5; border-radius: 15% / 7%; background: #0d0d10; padding: 3.2%; box-shadow: inset 0 0 0 1.5px #34343a; }
+.phone__screen { width: 100%; height: 100%; object-fit: cover; border-radius: 12.5% / 5.8%; background: #fff; }
+.row .mt { display: none; }
+
+/* practice */
+.prac { padding-bottom: clamp(80px, 10vw, 140px); }
+.prac .shead .cnt { color: var(--ink-3); }
+.prac .row { cursor: default; }
+.prac .row .nm { color: var(--ink); }
+.prac .row .no { background: #1A9E3C; color: #fff; border-color: #1A9E3C; }
+.prac .row .ln { opacity: 1; transform: none; margin: 0; color: var(--ink-2); }
+.prac .row.on .no { background: var(--ink); border-color: var(--ink); }
+.prac .row::after { content: ''; position: absolute; left: calc(50% - .5px); top: 0; width: 1px; height: 100%; background: var(--ink); transform: scaleY(0); transform-origin: top; transition: transform .6s; }
+.prac .row.on::after { transform: scaleY(1); }
+.duo { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.duo div:first-child { text-align: right; padding-right: 18px; }
+.duo div:last-child { padding-left: 18px; }
+.duo .mono { display: block; margin-bottom: 8px; color: #1A9E3C; }
+.duo p { margin: 0; color: var(--ink-2); max-width: 26em; }
+.duo div:first-child p { margin-left: auto; }
+.duo i { justify-self: center; font: 500 11px/1 var(--mono); color: var(--ink-3); }
+.duo i b { display: inline-block; width: 7px; height: 7px; background: var(--ink); margin: 0 4px; vertical-align: 0; }
+
+/* about: the line */
+.about { padding-bottom: clamp(80px, 10vw, 140px); }
+.about .shead p { color: var(--ink-2); }
+.tl { position: relative; margin-top: clamp(56px, 7vw, 96px); }
+.tl::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--ink); transform: scaleY(var(--p, 0)); transform-origin: top; }
+.tl .end { position: relative; z-index: 1; display: table; margin: 0 auto; padding: 6px 10px; background: var(--paper); border: 1px solid var(--ink); }
+.tl .end.now { background: var(--green); border-color: var(--green); color: var(--g-ink); }
+.st-row { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; padding: clamp(28px, 3.4vw, 44px) 0; }
+.st-row .dot { justify-self: center; width: 12px; height: 12px; background: var(--paper); border: 2px solid var(--ink); position: relative; z-index: 1; transition: background .3s; }
+.st-row.on .dot { background: var(--green); border-color: var(--g-ink); }
+.st-row .c { padding: 0 18px; }
+.st-row .c:first-child { text-align: right; }
+.st-row h3 { margin: 6px 0 6px; font-size: clamp(22px, 2.1vw, 30px); font-weight: 680; letter-spacing: -.03em; line-height: 1.05; }
+.st-row p { margin: 0; color: var(--ink-2); max-width: 26em; font-size: 14px; }
+.st-row .c:first-child p { margin-left: auto; }
+.st-row .mono { color: var(--ink-3); }
+.tl .sig { position: relative; z-index: 1; margin: clamp(28px, 3.4vw, 44px) auto; max-width: 30em; text-align: center; background: var(--paper); padding: 18px 8px; }
+.tl .sig b { display: block; text-wrap: balance; font-size: clamp(22px, 2.1vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.tl .sig span { display: block; margin-top: 10px; color: var(--ink-2); }
+
+/* contact */
+.contact { border-top: 1px solid var(--line); }
+.contact .box { display: block; width: min(100%, 440px); margin: clamp(56px, 8vw, 110px) auto; padding: 40px 28px 28px; background: var(--green); color: var(--g-ink); text-align: center; text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.contact .box:hover { transform: translateY(-4px); }
+.contact .box b { display: block; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; letter-spacing: -.03em; padding-bottom: 24px; border-bottom: 1px solid var(--g-line); --br: rgba(11, 42, 20, .55); }
+.contact .box span { display: block; margin-top: 18px; font: 500 11px/1 var(--mono); letter-spacing: .06em; }
+.contact .box u { text-underline-offset: 3px; }
+.ft { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.ft div { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ft a { text-decoration: none; }
+.ft a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .axis { background: none; }
+  .hd nav a:not(:last-child) { display: none; }
+  .shead { grid-template-columns: 1fr; gap: 0; }
+  .shead .cnt { display: none; }
+  .shead p { grid-column: 1; justify-self: start; text-align: left; margin-top: 18px; }
+  .row { grid-template-columns: 40px 1fr; grid-template-areas: 'no nm' '. tx'; row-gap: 4px; padding: 22px 0; align-items: baseline; }
+  .row .no { grid-area: no; justify-self: start; }
+  .row .nm { grid-area: nm; justify-self: start; padding: 0; color: var(--g-ink); }
+  .row .tx { grid-area: tx; padding: 0; }
+  .row .kd { color: var(--g-ink); }
+  .row .ln, .row .ar { opacity: 1; transform: none; }
+  .row .ar { display: none; }
+  .prev { display: none; }
+  .row .thumb { display: block; margin-top: 14px; aspect-ratio: 16 / 10; overflow: hidden; box-shadow: 0 0 0 1px rgba(11, 42, 20, .25); background: #fff; }
+  .row .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .row .thumb.st { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 60%, #2A1F9A 100%); display: grid; place-items: center; }
+  .row .thumb.st .phone { width: 26%; margin-top: 16%; }
+  .prac .row::after { display: none; }
+  .duo { grid-template-columns: 1fr; gap: 20px; }
+  .duo div:first-child { text-align: left; padding: 0; }
+  .duo div:first-child p { margin-left: 0; }
+  .duo div:last-child { padding: 0; }
+  .duo i { display: none; }
+  .tl::before { left: 5px; }
+  .tl .end { margin: 0; }
+  .st-row { grid-template-columns: 12px 1fr; column-gap: 20px; }
+  .st-row .dot { grid-column: 1; grid-row: 1; justify-self: start; }
+  .st-row .c { grid-column: 2; grid-row: 1; padding: 0; text-align: left !important; }
+  .st-row .c:empty { display: none; }
+  .st-row .c:first-child p { margin-left: 0; }
+  .tl .sig { text-align: left; margin-left: 32px; padding-left: 0; }
+  .hero .foot { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .talk { text-align: left; }
+  .ft { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 861px) { .row .thumb { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .row *, .prev, .prev > *, .contact .box, .prac .row::after { transition: none !important; }
+}
+</style></head><body><div class="wrap"><header class="hd"><a class="name" href="/">Bruno Leite</a><nav><a href="#work">Work</a><a href="#practice">Practice</a><a href="#about">About</a><a href="#contact">Contact<i></i></a></nav></header></div><section class="wrap axis hero"><div class="mk"><b>01</b><span>/</span>Hello</div><h1>Digital products that actually feel right, from the first sketch to the shipped build.</h1><p>I’m Bruno Leite, a product designer from Recife with 15+ years on B2B and SaaS products. Research, interface and, lately, the front-end too.</p><div class="foot"><div class="where mono"><span>Based in Brazil</span><span><span data-clock>--:--</span> Florianópolis</span></div><a class="talk" href="mailto:bruno@bleite.work?subject=I%20want%20to%20work%20with%20you!"><span>[</span> Let’s<br/>talk <span>]</span></a></div></section><section class="work" id="work"><div class="wrap axis"><div class="shead"><div class="mk"><b>02</b><span>/</span>Selected work</div><div class="mono cnt">Active <span id="wc">01 / 05</span></div><h2>Selected work,<br/>from brief to build.</h2><p>Five products: three B2B platforms, a field tool, and an app of my own.</p></div><div class="list" data-list="#wc"><a class="row" href="/work/sift"><span class="nm">REISift</span><span class="no">01</span><span class="tx"><div><span class="mono kd">Real estate CRM</span><p class="ln">From a list-stacking tool to a full CRM: 200 to 1,500 accounts, $30–40K to $250K+ MRR.</p><div class="thumb"><img src="/assets/media/687d191476807969dad32373_a285dde5fb8cc4ee6b181d160349239d_records-tn-2-p-1600.png" alt="" loading="lazy"/></div></div><span class="ar"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a><a class="row" href="/work/loadsmart"><span class="nm">Loadsmart</span><span class="no">02</span><span class="tx"><div><span class="mono kd">Freight marketplace</span><p class="ln">A load board carriers book from without calling. Conversion from under 5% to 18%.</p><div class="thumb"><img src="/assets/media/689a3206040df35cb37fe408_LoadboardHero.png-p-1600.webp" alt="" loading="lazy"/></div></div><span class="ar"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a><a class="row" href="/work/cargosense"><span class="nm">CargoSense</span><span class="no">03</span><span class="tx"><div><span class="mono kd">Cold chain · IoT</span><p class="ln">A cold-chain platform where the record of custody turned out to be the product.</p><div class="thumb"><img src="/assets/media/cargosense-hud-map.png" alt="" loading="lazy"/></div></div><span class="ar"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a><a class="row" href="/work/terranode"><span class="nm">TerraNode</span><span class="no">04</span><span class="tx"><div><span class="mono kd">GIS · Field data</span><p class="ln">A map-based field data platform whose mocks live in the repository and ship as code.</p><div class="thumb"><img src="/assets/media/terranode-project-overview.png" alt="" loading="lazy"/></div></div><span class="ar"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a><a class="row" href="/_alt/line/subjective/"><span class="nm">Subjective</span><span class="no">05</span><span class="tx"><div><span class="mono kd">Personal · iOS · In progress</span><p class="ln">An iOS app for understanding how your habits affect each other. Built in SwiftUI.</p><div class="thumb st"><div class="phone "><video class="phone__screen" muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-onboarding.jpg" aria-label="Subjective onboarding: a hand-drawn figure walks in a loop past habit tags"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></div></div><span class="ar"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a><div class="prev" aria-hidden="true"><div><img src="/assets/media/687d191476807969dad32373_a285dde5fb8cc4ee6b181d160349239d_records-tn-2-p-1600.png" alt="" loading="lazy"/></div><div><img src="/assets/media/689a3206040df35cb37fe408_LoadboardHero.png-p-1600.webp" alt="" loading="lazy"/></div><div><img src="/assets/media/cargosense-hud-map.png" alt="" loading="lazy"/></div><div><img src="/assets/media/terranode-project-overview.png" alt="" loading="lazy"/></div><div><div class="st"><div class="phone "><video class="phone__screen" muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-onboarding.jpg" aria-label="Subjective onboarding: a hand-drawn figure walks in a loop past habit tags"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></div></div></div></div></div></section><section class="wrap axis prac" id="practice"><div class="shead"><div class="mk"><b>03</b><span>/</span>Practice</div><div class="mono cnt">In focus <span id="pc">01 / 04</span></div><h2>People see the screen.<br/>The problem is what it’s for.</h2><p>I work on both: the problem a product exists to solve, and the interface people use every day.</p></div><div class="list" data-list="#pc" style="padding-bottom:0"><div class="row"><span class="nm">Find the problem behind the brief</span><span class="no">01</span><span class="tx"><p class="ln">Briefs describe symptoms. I find the one the product is there to solve.</p></span></div><div class="row"><span class="nm">Prototype to think</span><span class="no">02</span><span class="tx"><p class="ln">Paper, JavaScript, SwiftUI: whatever puts the idea in front of people fastest.</p></span></div><div class="row"><span class="nm">Design in the material</span><span class="no">03</span><span class="tx"><p class="ln">When a screen is a live map or a gesture, I design it where it runs.</p></span></div><div class="row"><span class="nm">Ship one step at a time</span><span class="no">04</span><span class="tx"><p class="ln">Small releases, each one paying for the next.</p></span></div></div><div class="duo"><div><span class="mono">Problem</span><p>Research, reframes and flows that decide what the product is for.</p></div><i>[<b></b>]</i><div><span class="mono">Interface</span><p>Hierarchy, rhythm and interaction that make it clear to use.</p></div></div></section><section class="wrap axis about" id="about"><div class="shead"><div class="mk"><b>04</b><span>/</span>About</div><span></span><h2>One line, from Recife<br/>to the shipped build.</h2><p>Fifteen years of product design, usually as the first or only designer in the room.</p></div><div class="tl"><div class="end mono">Recife, PE</div><div class="st-row"><div class="c"><span class="mono">Senior Designer · Recife</span><h3>Bemind</h3><p>Porto Digital’s tech hub: Copa Airlines, Moura Baterias, Pitú.</p></div><i class="dot"></i><div class="c"></div></div><div class="st-row"><div class="c"></div><i class="dot"></i><div class="c"><span class="mono">Senior Designer · Recife</span><h3>Guava</h3><p>Client projects for US and Brazilian markets at a Recife software house.</p></div></div><div class="st-row"><div class="c"><span class="mono">Senior, then Lead Designer</span><h3>Loadsmart</h3><p>Shipped the load board and the mobile app, and helped grow the design team.</p></div><i class="dot"></i><div class="c"></div></div><div class="st-row"><div class="c"></div><i class="dot"></i><div class="c"><span class="mono">First Designer · 2020–2025</span><h3>REISift</h3><p>The only designer, from list tool to full CRM, through the 2025 acquisition.</p></div></div><div class="sig"><b>Solving problems through design is what gets me out of bed.</b><span>Outside of design I make food and music. Same fundamentals, same iterating.</span></div><div class="st-row"><div class="c"><span class="mono">Now</span><h3>TerraNode & Subjective</h3><p>Designs that ship as code, and an iOS app I built myself in SwiftUI.</p></div><i class="dot"></i><div class="c"></div></div><div class="end now mono">Now</div></div></section><section class="contact" id="contact"><div class="wrap axis" style="padding-top:28px"><div class="shead"><div class="mk"><b>05</b><span>/</span>Contact</div><span></span><h2>Let’s make something<br/>that feels right.</h2><p>For product work that needs a clear problem and a careful build.</p></div><a class="box" href="mailto:bruno@bleite.work?subject=I%20want%20to%20work%20with%20you!"><b class="br">Start a conversation</b><span>or write directly <u>bruno@bleite.work</u></span></a><footer class="ft mono"><div><span>Bruno Leite © 2026</span><a href="https://www.linkedin.com/in/brunoleitelima/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/brunoleite" target="_blank" rel="noopener">Behance</a><a href="/">Current home</a><a href="/_alt/editorial/">Alt: editorial</a><a href="/_alt/personal/">Alt: personal</a></div><div class="where"><span>Based in Brazil</span><span><span data-clock>--:--</span> Florianópolis</span></div></footer></div></section><script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('video:not([data-managed])'));
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? e.target.play().catch(function(){}) : e.target.pause(); });
+  }, { threshold: .25 });
+  vids.forEach(function (v) { io.observe(v); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    vids.forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){});
+    });
+  });
+})();
+
+(function () {
+  // local time, Florianopolis
+  var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  var clocks = [].slice.call(document.querySelectorAll('[data-clock]'));
+  function t() { var s = fmt.format(new Date()); clocks.forEach(function (c) { c.textContent = s; }); }
+  t(); setInterval(t, 20000);
+
+  var wide = matchMedia('(min-width: 861px)');
+  // the row nearest the middle of the screen is active, in each list
+  function lists() {
+    [].forEach.call(document.querySelectorAll('[data-list]'), function (list) {
+      var rows = [].slice.call(list.querySelectorAll('.row'));
+      var mid = innerHeight / 2, best = 0, bd = 1e9;
+      rows.forEach(function (r, i) { var b = r.getBoundingClientRect(); var d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (list._hover != null) best = list._hover;
+      rows.forEach(function (r, i) { r.classList.toggle('on', i === best); });
+      var cnt = document.querySelector(list.getAttribute('data-list'));
+      if (cnt) cnt.textContent = ('0' + (best + 1)).slice(-2) + ' / ' + ('0' + rows.length).slice(-2);
+      var prev = list.querySelector('.prev');
+      if (prev) {
+        var lb = list.getBoundingClientRect(), rb = rows[best].getBoundingClientRect();
+        var inView = lb.top < innerHeight * .7 && lb.bottom > innerHeight * .3;
+        prev.classList.toggle('on', inView && wide.matches);
+        var top = rb.top - lb.top + rb.height / 2 - prev.offsetHeight / 2;
+        prev.style.top = Math.max(0, Math.min(top, list.offsetHeight - prev.offsetHeight)) + 'px';
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        [].forEach.call(prev.children, function (c, i) {
+          c.classList.toggle('on', i === best);
+          var v = c.querySelector('video[data-managed]');
+          if (v) { (i === best && inView && !still) ? v.play().catch(function(){}) : v.pause(); }
+        });
+      }
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-list]'), function (list) {
+    [].forEach.call(list.querySelectorAll('.row'), function (r, i) {
+      r.addEventListener('mouseenter', function () { list._hover = i; lists(); });
+      r.addEventListener('focus', function () { list._hover = i; lists(); });
+    });
+    list.addEventListener('mouseleave', function () { list._hover = null; lists(); });
+  });
+
+  // the about line draws as you scroll
+  var tl = document.querySelector('.tl'), stops = [].slice.call(document.querySelectorAll('.st-row'));
+  function line() {
+    if (!tl) return;
+    var b = tl.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (innerHeight * .6 - b.top) / b.height));
+    tl.style.setProperty('--p', p);
+    stops.forEach(function (s) { var d = s.querySelector('.dot').getBoundingClientRect(); s.classList.toggle('on', d.top < innerHeight * .6); });
+  }
+  var tick = false;
+  function frame() { tick = false; lists(); line(); }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+})();
+</script></body></html>

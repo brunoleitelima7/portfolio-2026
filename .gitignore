@@ -1,0 +1,7 @@
+# Design source files: large, and not part of the site
+sketch/
+# Other people's pages, mirrored only to study offline
+_ref/
+.DS_Store
+__pycache__/
+*.pyc

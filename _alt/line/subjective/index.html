@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Subjective – Bruno Leite (alt: line)</title><meta name="description" content="Subjective, an iOS app for understanding how your habits affect each other. Designed and built solo by Bruno Leite."/><meta name="theme-color" content="#F2F1EB"/><meta name="robots" content="noindex"/><link href="/assets/media/69714a305494104e9be1d7fe_favicon.png" rel="shortcut icon" type="image/x-icon"/><link href="/assets/media/69714a65d523e4c358bef6ad_webclip.png" rel="apple-touch-icon"/><style>
+@font-face { font-family: 'GSF'; font-style: normal; font-weight: 1 1000; font-display: swap;
+  src: url(/assets/fonts/e76e9639ad-t5s6IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4xyRg2eWQTmw.woff2) format('woff2'); }
+
+:root {
+  --paper: #F2F1EB; --ink: #121212; --ink-2: #55554F; --ink-3: #8C8B84; --line: rgba(18, 18, 18, .12);
+  --green: #29D454; --g-ink: #0B2A14; --g-line: rgba(11, 42, 20, .2);
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --pad: clamp(16px, 2.6vw, 40px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 'GSF', 'Google Sans Flex', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.mono { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.axis { background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat; }
+.mk { display: flex; gap: 12px; font: 500 11px/1 var(--mono); letter-spacing: .04em; }
+.mk b { font-weight: 500; color: var(--green-text, #1A9E3C); }
+.mk span { color: var(--ink-3); }
+.br::before { content: '[ '; color: var(--br, #1A9E3C); }
+.br::after { content: ' ]'; color: var(--br, #1A9E3C); }
+h1, h2 { margin: 0; font-weight: 720; letter-spacing: -.04em; line-height: .98; }
+h1 { font-size: clamp(44px, 7vw, 104px); }
+h2 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.02; }
+
+/* header */
+.hd { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); }
+.hd .name { font-weight: 650; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
+.hd nav { display: flex; gap: 28px; }
+.hd nav a { text-decoration: none; color: var(--ink-2); font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.hd nav a:hover { color: var(--ink); }
+.hd nav i { display: inline-grid; grid-template-columns: 4px 4px; gap: 2px; margin-left: 8px; vertical-align: -1px; }
+.hd nav i::before, .hd nav i::after { content: ''; width: 4px; height: 4px; background: var(--green); box-shadow: 0 6px 0 var(--green); }
+
+/* hero */
+.hero { position: relative; min-height: calc(100svh - 64px); display: flex; flex-direction: column; padding-top: clamp(40px, 6vw, 88px); padding-bottom: 28px; }
+.hero h1 { margin-top: 28px; max-width: 13.5em; }
+.hero p { margin: 28px 0 0; max-width: 31em; color: var(--ink-2); font-size: 16px; }
+.hero .foot { margin-top: auto; padding-top: 48px; display: flex; align-items: flex-end; justify-content: space-between; }
+.where { display: flex; align-items: center; gap: 20px; color: var(--ink-2); }
+.where::before { content: ''; width: 8px; height: 8px; background: var(--green); }
+.talk { display: block; text-decoration: none; text-align: right; font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); line-height: 1; letter-spacing: -.03em; }
+.talk span { color: #1A9E3C; font-weight: 400; }
+.talk:hover { color: #1A9E3C; }
+
+/* work, on green */
+.work { background: var(--green); color: var(--g-ink); --line: var(--g-line); --ink-3: rgba(11, 42, 20, .55); --green-text: var(--g-ink); --br: var(--g-ink); }
+.shead { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 28px; }
+.shead .mk { grid-column: 1; }
+.shead .cnt { justify-self: end; color: var(--ink-3); }
+.shead h2 { grid-column: 1; margin-top: 20px; }
+.shead p { grid-column: 2; align-self: end; justify-self: end; margin: 0; max-width: 24em; text-align: right; color: var(--ink-2); }
+.work .shead p { color: rgba(11, 42, 20, .75); }
+.list { position: relative; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); padding-bottom: clamp(80px, 10vw, 140px); }
+.row { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; min-height: clamp(84px, 8.5vw, 116px); border-bottom: 1px solid var(--line); text-decoration: none; }
+.row .nm { justify-self: end; padding-right: 18px; font-weight: 650; font-size: clamp(26px, 2.7vw, 40px); letter-spacing: -.035em; line-height: 1; color: var(--ink-3); transition: color .3s; }
+.row .no { justify-self: center; width: 28px; height: 20px; display: grid; place-items: center; font: 500 10px/1 var(--mono); border: 1px solid var(--line); color: var(--ink-3); background: inherit; transition: background .3s, color .3s; }
+.row .tx { padding-left: 18px; display: flex; align-items: center; gap: 24px; }
+.row .tx div { flex: 1; }
+.row .kd { color: var(--ink-3); transition: color .3s; }
+.row .ln { margin: 6px 0 0; max-width: 30em; font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.row .ar { opacity: 0; transition: opacity .3s; }
+.row .mt { position: absolute; left: 0; top: 50%; transform: translateY(-50%); max-width: calc(50% - 260px); opacity: 0; transition: opacity .3s; color: rgba(11, 42, 20, .7); }
+.row.on .nm, .row:hover .nm { color: var(--g-ink); }
+.row.on .no { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.row.on .kd { color: var(--g-ink); }
+.row.on .ln, .row.on .ar, .row.on .mt { opacity: 1; transform: none; }
+.prev { position: absolute; left: 0; width: clamp(240px, 24vw, 340px); aspect-ratio: 16 / 10; pointer-events: none; z-index: 2; opacity: 0; transition: top .45s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.prev.on { opacity: 1; }
+.prev > * { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; box-shadow: 0 0 0 1px rgba(11, 42, 20, .25), 0 20px 40px rgba(11, 42, 20, .25); background: #fff; }
+.prev > .on { opacity: 1; }
+.prev img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.prev .st { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 60%, #2A1F9A 100%); display: grid; place-items: center; }
+.prev .st .phone { width: 28%; margin-top: 18%; }
+.phone { aspect-ratio: 9 / 19.5; border-radius: 15% / 7%; background: #0d0d10; padding: 3.2%; box-shadow: inset 0 0 0 1.5px #34343a; }
+.phone__screen { width: 100%; height: 100%; object-fit: cover; border-radius: 12.5% / 5.8%; background: #fff; }
+.row .mt { display: none; }
+
+/* practice */
+.prac { padding-bottom: clamp(80px, 10vw, 140px); }
+.prac .shead .cnt { color: var(--ink-3); }
+.prac .row { cursor: default; }
+.prac .row .nm { color: var(--ink); }
+.prac .row .no { background: #1A9E3C; color: #fff; border-color: #1A9E3C; }
+.prac .row .ln { opacity: 1; transform: none; margin: 0; color: var(--ink-2); }
+.prac .row.on .no { background: var(--ink); border-color: var(--ink); }
+.prac .row::after { content: ''; position: absolute; left: calc(50% - .5px); top: 0; width: 1px; height: 100%; background: var(--ink); transform: scaleY(0); transform-origin: top; transition: transform .6s; }
+.prac .row.on::after { transform: scaleY(1); }
+.duo { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.duo div:first-child { text-align: right; padding-right: 18px; }
+.duo div:last-child { padding-left: 18px; }
+.duo .mono { display: block; margin-bottom: 8px; color: #1A9E3C; }
+.duo p { margin: 0; color: var(--ink-2); max-width: 26em; }
+.duo div:first-child p { margin-left: auto; }
+.duo i { justify-self: center; font: 500 11px/1 var(--mono); color: var(--ink-3); }
+.duo i b { display: inline-block; width: 7px; height: 7px; background: var(--ink); margin: 0 4px; vertical-align: 0; }
+
+/* about: the line */
+.about { padding-bottom: clamp(80px, 10vw, 140px); }
+.about .shead p { color: var(--ink-2); }
+.tl { position: relative; margin-top: clamp(56px, 7vw, 96px); }
+.tl::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--ink); transform: scaleY(var(--p, 0)); transform-origin: top; }
+.tl .end { position: relative; z-index: 1; display: table; margin: 0 auto; padding: 6px 10px; background: var(--paper); border: 1px solid var(--ink); }
+.tl .end.now { background: var(--green); border-color: var(--green); color: var(--g-ink); }
+.st-row { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; padding: clamp(28px, 3.4vw, 44px) 0; }
+.st-row .dot { justify-self: center; width: 12px; height: 12px; background: var(--paper); border: 2px solid var(--ink); position: relative; z-index: 1; transition: background .3s; }
+.st-row.on .dot { background: var(--green); border-color: var(--g-ink); }
+.st-row .c { padding: 0 18px; }
+.st-row .c:first-child { text-align: right; }
+.st-row h3 { margin: 6px 0 6px; font-size: clamp(22px, 2.1vw, 30px); font-weight: 680; letter-spacing: -.03em; line-height: 1.05; }
+.st-row p { margin: 0; color: var(--ink-2); max-width: 26em; font-size: 14px; }
+.st-row .c:first-child p { margin-left: auto; }
+.st-row .mono { color: var(--ink-3); }
+.tl .sig { position: relative; z-index: 1; margin: clamp(28px, 3.4vw, 44px) auto; max-width: 30em; text-align: center; background: var(--paper); padding: 18px 8px; }
+.tl .sig b { display: block; text-wrap: balance; font-size: clamp(22px, 2.1vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.tl .sig span { display: block; margin-top: 10px; color: var(--ink-2); }
+
+/* contact */
+.contact { border-top: 1px solid var(--line); }
+.contact .box { display: block; width: min(100%, 440px); margin: clamp(56px, 8vw, 110px) auto; padding: 40px 28px 28px; background: var(--green); color: var(--g-ink); text-align: center; text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.contact .box:hover { transform: translateY(-4px); }
+.contact .box b { display: block; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; letter-spacing: -.03em; padding-bottom: 24px; border-bottom: 1px solid var(--g-line); --br: rgba(11, 42, 20, .55); }
+.contact .box span { display: block; margin-top: 18px; font: 500 11px/1 var(--mono); letter-spacing: .06em; }
+.contact .box u { text-underline-offset: 3px; }
+.ft { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.ft div { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ft a { text-decoration: none; }
+.ft a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .axis { background: none; }
+  .hd nav a:not(:last-child) { display: none; }
+  .shead { grid-template-columns: 1fr; gap: 0; }
+  .shead .cnt { display: none; }
+  .shead p { grid-column: 1; justify-self: start; text-align: left; margin-top: 18px; }
+  .row { grid-template-columns: 40px 1fr; grid-template-areas: 'no nm' '. tx'; row-gap: 4px; padding: 22px 0; align-items: baseline; }
+  .row .no { grid-area: no; justify-self: start; }
+  .row .nm { grid-area: nm; justify-self: start; padding: 0; color: var(--g-ink); }
+  .row .tx { grid-area: tx; padding: 0; }
+  .row .kd { color: var(--g-ink); }
+  .row .ln, .row .ar { opacity: 1; transform: none; }
+  .row .ar { display: none; }
+  .prev { display: none; }
+  .row .thumb { display: block; margin-top: 14px; aspect-ratio: 16 / 10; overflow: hidden; box-shadow: 0 0 0 1px rgba(11, 42, 20, .25); background: #fff; }
+  .row .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .row .thumb.st { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 60%, #2A1F9A 100%); display: grid; place-items: center; }
+  .row .thumb.st .phone { width: 26%; margin-top: 16%; }
+  .prac .row::after { display: none; }
+  .duo { grid-template-columns: 1fr; gap: 20px; }
+  .duo div:first-child { text-align: left; padding: 0; }
+  .duo div:first-child p { margin-left: 0; }
+  .duo div:last-child { padding: 0; }
+  .duo i { display: none; }
+  .tl::before { left: 5px; }
+  .tl .end { margin: 0; }
+  .st-row { grid-template-columns: 12px 1fr; column-gap: 20px; }
+  .st-row .dot { grid-column: 1; grid-row: 1; justify-self: start; }
+  .st-row .c { grid-column: 2; grid-row: 1; padding: 0; text-align: left !important; }
+  .st-row .c:empty { display: none; }
+  .st-row .c:first-child p { margin-left: 0; }
+  .tl .sig { text-align: left; margin-left: 32px; padding-left: 0; }
+  .hero .foot { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .talk { text-align: left; }
+  .ft { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 861px) { .row .thumb { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .row *, .prev, .prev > *, .contact .box, .prac .row::after { transition: none !important; }
+}
+
+.dev { --w: 240px; flex: none; position: relative; width: var(--w); padding: calc(var(--w) * .034);
+  border-radius: calc(var(--w) * .158); background: #0d0d10;
+  box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 40px 80px -30px rgba(18, 8, 60, .55), 0 14px 30px -14px rgba(0, 0, 0, .45); }
+.dev .scr { position: relative; aspect-ratio: 660 / 1433; overflow: hidden; border-radius: calc(var(--w) * .125); background: #fff; }
+.dev img, .dev video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-indigo { background: radial-gradient(120% 90% at 50% 0%, #8379FF 0%, #6155F5 38%, #2A1F8F 100%); color: #fff; }
+.t-plum { background: radial-gradient(90% 120% at 85% 20%, #5B1A6B 0%, #33093D 60%); color: #fff; }
+.t-sand { background: #E8E2D6; }
+.t-coral { background: radial-gradient(110% 90% at 50% 0%, #FFA49C 0%, #F2807B 55%, #D95F66 100%); color: #2a0b1f; }
+.t-lilac { background: #E2DEFF; }
+
+.sc { --sc-bg: #fff; --sc-ink: #121212; --sc-mute: #6b6b66; --sc-line: rgba(0, 0, 0, .14);
+  --sc-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --cw: clamp(228px, 23vw, 316px);
+  position: relative; color: var(--sc-ink); outline: none; }
+.sc:focus-visible .sc-view { outline: 2px solid currentColor; outline-offset: -2px; }
+.sc-view { position: relative; overflow: hidden; padding: 56px 0 8px;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sc-view.is-drag { cursor: grabbing; }
+/* The edges fade into the page and blur, like the reference. */
+.sc-view::before, .sc-view::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 200;
+  width: clamp(40px, 16vw, 260px); pointer-events: none;
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+.sc-view::before { left: 0; background: linear-gradient(90deg, var(--sc-bg) 8%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent); mask-image: linear-gradient(90deg, #000 30%, transparent); }
+.sc-view::after { right: 0; background: linear-gradient(270deg, var(--sc-bg) 8%, transparent);
+  -webkit-mask-image: linear-gradient(270deg, #000 30%, transparent); mask-image: linear-gradient(270deg, #000 30%, transparent); }
+.sc-track { position: relative; height: calc(var(--cw) * 1.32 + 92px); margin: 0; padding: 0; list-style: none;
+  perspective: 1500px; perspective-origin: 50% 40%; }
+.sc-card { position: absolute; top: 0; left: 50%; width: var(--cw); margin-left: calc(var(--cw) / -2);
+  transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
+.sc-stage { position: relative; height: calc(var(--cw) * 1.32); border-radius: calc(var(--cw) * .09);
+  overflow: hidden; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1), 0 30px 60px -36px rgba(20, 12, 60, .55); }
+.sc-indigo .sc-stage { background: radial-gradient(120% 90% at 50% 0%, #8379FF 0%, #6155F5 40%, #2A1F8F 100%); }
+.sc-plum .sc-stage { background: radial-gradient(90% 110% at 80% 15%, #6B2380 0%, #33093D 65%); }
+.sc-lilac .sc-stage { background: radial-gradient(110% 90% at 30% 10%, #EDE9FF 0%, #C9C1FA 55%, #A79BF2 100%); }
+.sc-coral .sc-stage { background: linear-gradient(160deg, #F2A79B 0%, #E07D73 55%, #C5585A 100%); }
+.sc-sand .sc-stage { background: linear-gradient(170deg, #F1ECE2 0%, #E2DACA 100%); }
+.sc-night .sc-stage { background: radial-gradient(100% 90% at 50% 0%, #3A3F49 0%, #1B1D22 70%); }
+/* The phone: a CSS frame around a raw 660x1433 screen, sized by --w. */
+.sc-dev { --w: calc(var(--cw) * .56); position: relative; width: var(--w); padding: calc(var(--w) * .034);
+  border-radius: calc(var(--w) * .158); background: #0d0d10;
+  box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 24px 50px -20px rgba(0, 0, 0, .5); }
+.sc-scr { position: relative; aspect-ratio: 660 / 1433; overflow: hidden; border-radius: calc(var(--w) * .125); background: #fff; }
+.sc-scr img, .sc-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sc-cap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 8px 0;
+  text-align: center; opacity: var(--cap, 0); transform: translateY(calc((1 - var(--cap, 0)) * 8px)); }
+.sc-cap b { font-size: clamp(19px, 1.7vw, 24px); font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+.sc-cap span { font-size: 15px; line-height: 1.4; color: var(--sc-mute); }
+.sc-ctl { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; }
+.sc-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--sc-line); background: transparent; color: var(--sc-ink); cursor: pointer;
+  transition: background .2s, border-color .2s; }
+.sc-btn:hover { border-color: var(--sc-ink); }
+.sc-btn:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 2px; }
+.sc-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.sc-play { margin-left: 8px; }
+.sc-play .i-play { display: none; }
+.sc-play[aria-pressed="true"] .i-play { display: block; fill: currentColor; stroke: none; }
+.sc-play[aria-pressed="true"] .i-pause { display: none; }
+.sc-count { min-width: 64px; text-align: center; font: 500 13px/1 var(--sc-mono); letter-spacing: .06em; color: var(--sc-mute); }
+.sc-count b { color: var(--sc-ink); font-weight: 500; }
+.sc-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 767px) { .sc { --cw: 62vw; } .sc-view { padding-top: 32px; } }
+
+.screens .sc { --sc-bg: #F2F1EB; --sc-ink: #121212; --sc-mute: #55554F; --sc-line: rgba(18, 18, 18, .16); --sc-mono: var(--mono); }
+.hero { min-height: auto; padding-bottom: 40px; }
+.hero h1 { max-width: 11em; text-wrap: balance; }
+.mk b.ix { color: #6155F5; }
+.ind { --line: rgba(255, 255, 255, .2); --ink-3: rgba(255, 255, 255, .55); --green-text: #fff; --br: #fff; --g-ink: #fff; background: #6155F5; color: #fff; }
+.ind .shead p { color: rgba(255, 255, 255, .78); }
+.trio { display: flex; justify-content: center; align-items: flex-start; gap: clamp(12px, 3vw, 44px); padding-top: clamp(40px, 5vw, 72px); height: clamp(360px, 46vw, 640px); overflow: hidden; }
+.trio .dev { --w: clamp(120px, 17vw, 260px); margin-top: clamp(30px, 5vw, 70px); }
+.trio .dev.lead { --w: clamp(140px, 20vw, 300px); margin-top: 0; }
+
+.kv { border-top: 1px solid var(--line); margin-top: clamp(40px, 5vw, 64px); }
+.kv > div { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.kv small { justify-self: end; padding-right: 18px; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.kv i { justify-self: center; width: 7px; height: 7px; background: var(--ink); align-self: center; }
+.kv span { padding-left: 18px; max-width: 30em; color: var(--ink-2); font-size: 16px; }
+.kv > div.hi { background: rgba(97, 85, 245, .07); }
+.kv > div.hi i { background: #6155F5; }
+.kv > div.hi span { color: var(--ink); font-size: 18px; line-height: 1.45; }
+
+.say { position: relative; z-index: 1; max-width: 720px; margin: clamp(56px, 7vw, 96px) auto; padding: 22px 12px; text-align: center; background: var(--paper); }
+.say .mono { display: block; margin-bottom: 14px; color: #1A9E3C; }
+.say b { display: block; font-size: clamp(24px, 2.6vw, 38px); font-weight: 720; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+
+.body2 { display: grid; grid-template-columns: 1fr 44px 1fr; margin-top: clamp(32px, 4vw, 48px); }
+.body2 p { margin: 0; color: var(--ink-2); font-size: 16px; text-wrap: pretty; }
+.body2 > div:first-child { grid-column: 1; text-align: right; padding-right: 18px; }
+.body2 > div:first-child p { margin-left: auto; max-width: 30em; }
+.body2 > div:last-child { grid-column: 3; padding-left: 18px; }
+.body2 > div:last-child p { max-width: 30em; }
+
+.pair { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: start; margin-top: clamp(40px, 5vw, 64px); }
+.pair > .dev:first-child { justify-self: end; margin-right: 18px; margin-top: clamp(30px, 4vw, 60px); }
+.pair > .dev:last-child { grid-column: 3; justify-self: start; margin-left: 18px; }
+.pair .dev { --w: clamp(150px, 19vw, 280px); }
+.pair .lbl { grid-column: 1 / -1; margin-top: 18px; text-align: center; }
+.pair-txt { grid-template-columns: 1fr 44px 1fr; }
+
+.ind .list { padding-bottom: clamp(60px, 8vw, 110px); }
+.ind .row { min-height: clamp(150px, 13vw, 180px); }
+.ind .row .no { color: rgba(255, 255, 255, .7); }
+.ind .row.on .no { background: #fff; color: #6155F5; border-color: #fff; }
+.ind .row .ln { color: rgba(255, 255, 255, .85); }
+.ind .prev { width: auto; height: auto; aspect-ratio: auto; }
+.ind .prev > * { position: absolute; inset: auto; left: 0; top: 0; background: #0d0d10; box-shadow: inset 0 0 0 1.5px #2c2c31, 0 30px 60px rgba(20, 10, 90, .45); }
+.ind .prev { --w: clamp(170px, 15vw, 220px); width: var(--w); height: calc(var(--w) * 2.09); }
+.ind .prev > .dev { --w: inherit; }
+.ind .row .thumb { aspect-ratio: auto; box-shadow: none; background: none; padding: 8px 0 0; }
+
+.types .row .nm { color: var(--ink); text-align: right; }
+.types.long .row .nm { font-size: clamp(22px, 2vw, 30px); max-width: 14em; }
+.types .row .ln { opacity: 1; transform: none; margin: 0; color: var(--ink-2); }
+.types .row .no { background: #6155F5; color: #fff; border-color: #6155F5; }
+.types .row.on .no { background: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 860px) {
+  .kv > div, .body2, .pair { grid-template-columns: 1fr; }
+  .kv small { justify-self: start; padding: 0 0 6px; }
+  .kv i { display: none; }
+  .kv span { padding: 0; }
+  .body2 > div:first-child, .body2 > div:last-child { grid-column: 1; text-align: left; padding: 0; }
+  .body2 > div:first-child { margin-bottom: 20px; }
+  .body2 > div:first-child p { margin-left: 0; }
+  .pair { display: flex; justify-content: center; gap: 12px; }
+  .pair > .dev:first-child, .pair > .dev:last-child { margin: 0; }
+  .pair > .dev:first-child { margin-top: 30px; }
+  .pair .dev { --w: 42vw; }
+  .pair .lbl { display: none; }
+  .ind .row .thumb .dev { --w: 160px; }
+  .types .row .nm { color: var(--ink); }
+  .say { text-align: left; margin-left: 0; }
+  .types .row .nm { text-align: left; }
+  .mpair { flex-direction: column; align-items: center; }
+  .mpair .kv { width: 100%; margin-top: 32px !important; }
+  .mpair .kv span { padding-left: 0 !important; }
+}
+</style></head><body><div class="wrap"><header class="hd"><a class="name" href="/_alt/line/">Bruno Leite</a><nav><a href="/_alt/line/#work">Work</a><a href="#model">Model</a><a href="#checkin">Check-in</a><a href="#contact">Contact<i></i></a></nav></header></div><section class="wrap axis hero"><div class="mk"><b>05</b><span>/</span>Case study</div><h1>Subjective: connect the dots.</h1><p>Sleep quality, mood, exercise, what you eat. If you can track it, you can understand it. An iOS app for understanding how your habits affect each other, designed and built by me, alone.</p><div class="foot"><div class="where mono"><span>iOS · SwiftUI</span><span>November 2025 · Unreleased</span></div><a class="talk" href="#overview"><span>[</span> Read<br/>the case <span>]</span></a></div></section><section class="ind"><div class="wrap axis"><div class="trio"><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-onboarding.jpg" aria-label="Screen recording: onboarding step one, Track Your Habits, where a hand-drawn figure walks in a loop past Exercise Hours and Outdoor Walking tags"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></div><div class="dev lead"><div class="scr"><img src="/assets/media/subjective-screen-journal.jpg" alt="The journal: a week strip, then variables with their latest value as a coloured dot, a check or cross, an emoji, or a number with its change" loading="lazy"/></div></div><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-detail.jpg" alt="Sleep Quality detail: a weekly average of 3.5, all-time peak and average, check-ins and streak, and two AI insights" loading="lazy"/></div></div></div></div></section><section class="wrap axis" id="overview" style="padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>01</b><span>/</span>Overview</div><span></span><h2>A habit tracker that<br/>doesn’t try to change<br/>your habits.</h2><p>Most trackers exist to make you do more of the good thing. Subjective asks how, and why, one habit affects another, or affects you.</p></div><div class="body2"><div><p>Subjective is an iOS app for understanding yourself. You choose what to track (sleep, coffee, mood, screen time, a workout) and check in on it in seconds. Over time the app shows how those things move together.</p></div><div></div></div><div class="kv"><div><small>Role</small><i></i><span>Designer and front-end developer. Solo.</span></div><div><small>Responsibilities</small><i></i><span>Product design, illustration, motion, and the SwiftUI app itself.</span></div><div><small>Workflow</small><i></i><span>AI-assisted from end to end. The illustrations are the exception: drawn and animated by hand.</span></div><div><small>Timeline</small><i></i><span>An old client concept, revived and built in November 2025. Unreleased.</span></div><div class="hi"><small>Problem to solve</small><i></i><span>Personal data comes in every shape: numbers, yes-or-no, feelings on a scale. Make it fast enough to log every day, and structured enough to compare.</span></div></div></section><section class="wrap axis" id="problem" style="border-top:1px solid var(--line);padding-top:28px"><div class="shead"><div class="mk"><b>02</b><span>/</span>The problem</div><div class="mono cnt">Question <span id="qc"></span></div><h2>Streaks answer<br/>the wrong question.</h2><p>The questions people ask about themselves are about relationships.</p></div><div class="list types" data-list="#qc" style="padding-bottom:0"><div class="row"><span class="nm">Sleep</span><span class="no">01</span><span class="tx"><p class="ln">Why do I sleep badly some nights and not others?</p></span></div><div class="row"><span class="nm">Coffee</span><span class="no">02</span><span class="tx"><p class="ln">Does the second coffee change my mood?</p></span></div><div class="row"><span class="nm">Stress</span><span class="no">03</span><span class="tx"><p class="ln">Am I stressed because I skipped the gym, or did I skip it because I was stressed?</p></span></div></div><div class="duo"><div><span class="mono">A streak counter</span><p>Records whether you did a thing.</p></div><i>[<b></b>]</i><div><span class="mono">Subjective</span><p>Asks what the thing did to you.</p></div></div><div class="say"><span class="mono">The reframe</span><b>The goal changed from building a better habit to understanding the ones you already have.</b></div></section><section class="wrap axis" id="why" style="border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>03</b><span>/</span>Why now</div><div class="mono cnt">Promise <span id="pc"></span></div><h2>An idea that waited<br/>for the analysis.</h2><p>Subjective started as a client idea years ago and stalled on the analysis. Finding out how one habit affects another means correlating personal data that nobody logs consistently, then explaining the result in plain language. A small team could not build that then.</p></div><div class="body2"><div></div><div><p>AI changed two things. It put the analysis within reach, and it let a designer build the whole front end without waiting on engineers. So I brought the project back and organised it around the three promises the onboarding makes.</p></div></div><div class="list types" data-list="#pc" style="padding-bottom:0"><div class="row"><span class="nm">Track your habits</span><span class="no">01</span><span class="tx"><p class="ln">Anything you can name, you can track, as a variable you define yourself.</p></span></div><div class="row"><span class="nm">Check in regularly</span><span class="no">02</span><span class="tx"><p class="ln">Logging takes seconds. The more consistent the data, the clearer the pattern.</p></span></div><div class="row"><span class="nm">Connect the dots</span><span class="no">03</span><span class="tx"><p class="ln">See how your variables move together, and what drives how you feel.</p></span></div></div></section><section class="wrap axis" id="model" style="border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>04</b><span>/</span>The model</div><div class="mono cnt">Type <span id="tc"></span></div><h2>Five ways<br/>to measure a day.</h2><p>Forcing every kind of data into one input would make the comparisons meaningless.</p></div><div class="body2"><div><p>The first problem was the data model. Hours of sleep is a number. A workout is yes or no. Energy is a feeling on a scale. Mood is a label. Coffees are a count. Forcing all of them into one input would make the tracking dishonest and the comparisons meaningless. So the core object became the variable, and every variable has a type.</p></div><div></div></div><div class="list types" data-list="#tc" style="padding-bottom:0"><div class="row"><span class="nm">Numeric</span><span class="no">01</span><span class="tx"><p class="ln">Hours of sleep</p></span></div><div class="row"><span class="nm">Boolean</span><span class="no">02</span><span class="tx"><p class="ln">A workout, yes or no</p></span></div><div class="row"><span class="nm">Ordinal</span><span class="no">03</span><span class="tx"><p class="ln">Energy, on a scale</p></span></div><div class="row"><span class="nm">Categorical</span><span class="no">04</span><span class="tx"><p class="ln">Mood, as a label</p></span></div><div class="row"><span class="nm">Count</span><span class="no">05</span><span class="tx"><p class="ln">Coffees</p></span></div></div><div class="pair mpair"><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-new-variable.jpg" alt="The New Variable sheet: Coffee, measured in cups, a five-way type picker, an Is more better toggle and a live preview of the row" loading="lazy"/></div></div><div class="kv" style="grid-column:3;margin:0;border-top:0"><div style="grid-template-columns:1fr"><span style="padding-left:18px"><b style="display:block;color:var(--ink);font-weight:650;margin-bottom:4px">More is not always better</b>Each variable carries a direction, so a rise can be read as progress or as a warning. Ten glasses of water is good. Ten drinks is not.</span></div><div style="grid-template-columns:1fr"><span style="padding-left:18px"><b style="display:block;color:var(--ink);font-weight:650;margin-bottom:4px">The preview explains the choice</b>Type and unit mean little until you see them, so a live preview shows the journal row you will get before you save.</span></div><div style="grid-template-columns:1fr"><span style="padding-left:18px"><b style="display:block;color:var(--ink);font-weight:650;margin-bottom:4px">You decide what counts</b>Sopranos episodes is as valid a variable as sleep. The app never decides what matters to you.</span></div></div></div></section><section class="ind" id="checkin"><div class="wrap axis" style="padding-top:28px"><div class="shead"><div class="mk"><b>05</b><span>/</span>The check-in</div><div class="mono cnt">Step <span id="sc"></span></div><h2>Logging has to<br/>take seconds.</h2><p>If a check-in feels like a chore, the data dries up and the insights go with it. So you check in from the list itself, one swipe away, with controls that change with the type of the variable.</p></div><div class="list" data-list="#sc"><div class="row"><span class="nm">Swipe to answer</span><span class="no">01</span><span class="tx"><div><p class="ln">Swipe a row left and its answers appear in place: a check or a cross for yes-or-no, plus and minus for counts, 1, 3 and 5 for scales. The first time the list appears, an animated hand shows the swipe once.</p><div class="thumb"><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-swipe.jpg" aria-label="Screen recording: a scale row is swiped left and checked in with 5, then a yes-or-no row is swiped and checked in with a tick"><source src="/assets/media/subjective-clip-swipe.mp4" type="video/mp4"/></video></div></div></div></div></span></div><div class="row"><span class="nm">Numbers get a dial</span><span class="no">02</span><span class="tx"><div><p class="ln">You scrub a ruler, with a haptic tick on every value and a number that rolls as you go. No keyboard comes up.</p><div class="thumb"><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-dial.jpg" aria-label="Screen recording: Reading Time is swiped open, the dial is scrubbed from 1 to 22 minutes, and Check-in updates the row from 45 to 22"><source src="/assets/media/subjective-clip-dial.mp4" type="video/mp4"/></video></div></div></div></div></span></div><div class="row"><span class="nm">The row answers back</span><span class="no">03</span><span class="tx"><div><p class="ln">Each type summarises itself. Numbers show the change since last time, counts a running total, booleans a check, scales a coloured dot, so you can read the whole list without opening a variable.</p><div class="thumb"><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-variables.jpg" alt="The journal scrolled down, each variable type summarised differently: dots, checkmarks, totals and percentage changes" loading="lazy"/></div></div></div></div></span></div><div class="prev" aria-hidden="true"><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" data-managed poster="/assets/media/subjective-screen-swipe.jpg" aria-label="Screen recording: a scale row is swiped left and checked in with 5, then a yes-or-no row is swiped and checked in with a tick"><source src="/assets/media/subjective-clip-swipe.mp4" type="video/mp4"/></video></div></div><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" data-managed poster="/assets/media/subjective-screen-dial.jpg" aria-label="Screen recording: Reading Time is swiped open, the dial is scrubbed from 1 to 22 minutes, and Check-in updates the row from 45 to 22"><source src="/assets/media/subjective-clip-dial.mp4" type="video/mp4"/></video></div></div><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-variables.jpg" alt="The journal scrolled down, each variable type summarised differently: dots, checkmarks, totals and percentage changes" loading="lazy"/></div></div></div></div></div></section><section class="wrap axis" style="padding:1px var(--pad)"><div class="say"><span class="mono">The principle</span><b>Insights are built from check-ins. If checking in is slow, there is nothing to analyse.</b></div></section><section class="wrap axis" id="payoff" style="border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>06</b><span>/</span>The payoff</div><span></span><h2>From logging<br/>to understanding.</h2><p>Is today different? Then: why?</p></div><div class="pair"><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-insights.jpg" alt="The Insights tab: Outside Your Norm cards for stress, screen hours, sleep quality and energy, each with a sparkline" loading="lazy"/></div></div><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-detail.jpg" alt="Sleep Quality detail: a weekly average of 3.5, all-time peak and average, check-ins and streak, and two AI insights" loading="lazy"/></div></div><p class="lbl mono" style="color:var(--ink-3)">Insights and a detail view, on sample data</p></div><div class="duo" style="margin-top:40px;border-top:1px solid var(--line)"><div><span class="mono">Outside your norm</span><p>The Insights tab opens with what is unusual right now, each variable with its own sparkline. It answers “is today different?” before it tries to answer “why?”. Each variable also has a detail view: an average for the day, week, month, six months or year, the all-time peak, total check-ins and the longest streak.</p></div><i>[<b></b>]</i><div><span class="mono">Then the connections</span><p>Below the numbers, AI insights say in plain words how one variable moves with another, and when in the week it tends to peak. This is what the original client project could not build. It is not finished either. The screens are built, but the analysis behind them runs on the app’s sample data for now.</p></div></div></section><section class="wrap axis" id="craft" style="border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>07</b><span>/</span>The craft</div><div class="mono cnt">Detail <span id="cc"></span></div><h2>Built with AI,<br/>drawn by hand.</h2><p>“Wow, it’s quiet in here.”</p></div><div class="pair"><div class="dev"><div class="scr"><img src="/assets/media/subjective-screen-sign-in.jpg" alt="The sign-in screen: Track What Matters to You, the Subjective logo, and Apple, Google and email sign-in" loading="lazy"/></div></div><div class="dev"><div class="scr"><video muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-empty-state.jpg" aria-label="Screen recording: the empty journal, where a hand-drawn face glances around and blinks in front of a softly pulsing circle, above the line Wow, it's quiet in here and buttons to create a first variable or start with presets"><source src="/assets/media/subjective-clip-empty-state.mp4" type="video/mp4"/></video></div></div><p class="lbl mono" style="color:var(--ink-3)">The sign-in, and the journal before anything is tracked</p></div><div class="body2"><div><p>Everything in Subjective went through an AI-assisted workflow, from the SwiftData model to the SwiftUI screens. The illustrations did not. The walking figure in the onboarding and the face in the empty state are drawn and animated by hand. I kept them manual on purpose. The app asks about your own patterns, so it should feel made by a person from the first screen, and the copy is written in the same voice as the drawings.</p></div><div></div></div><div class="list types" data-list="#cc" style="padding-bottom:0"><div class="row"><span class="nm">Real material</span><span class="no">01</span><span class="tx"><p class="ln">Building it myself meant tuning haptics, springs and scroll physics directly in the app instead of describing them in a handoff.</p></span></div><div class="row"><span class="nm">Native first</span><span class="no">02</span><span class="tx"><p class="ln">SwiftUI, SwiftData and Swift Charts, with Liquid Glass on iOS 26 and a fallback for earlier versions.</p></span></div><div class="row"><span class="nm">Motion with a job</span><span class="no">03</span><span class="tx"><p class="ln">Animations teach the swipe, carry you between onboarding steps, and roll numbers as they change.</p></span></div></div><div class="say"><span class="mono">The lesson</span><b>AI took the handoff out of the process: the person who designed it also built it.</b></div></section><section class="screens" id="screens" style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap axis" style="border-top:1px solid var(--line);padding-top:28px"><div class="shead"><div class="mk"><b>08</b><span>/</span>The screens</div><span></span><h2>Every screen,<br/>in order.</h2><p>Twelve screens, from sign-in to settings, each captured from the running app. The recordings play when they reach the middle. Drag, click a screen at the side, or use the arrows.</p></div></div><div class="sc" data-screens role="region" aria-roledescription="carousel" aria-label="Every screen of the app" tabindex="0"><div class="sc-view"><ul class="sc-track"><li class="sc-card sc-indigo" aria-roledescription="slide" aria-label="1 of 12: Sign in"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-sign-in.jpg" alt="The sign-in screen: Track What Matters to You, the Subjective logo, and Apple, Google and email sign-in" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Sign in</b><span>Apple, Google or email.</span></div></li><li class="sc-card sc-plum" aria-roledescription="slide" aria-label="2 of 12: Track your habits"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><video muted loop playsinline preload="none" data-managed poster="/assets/media/subjective-screen-onboarding.jpg" aria-label="Screen recording: onboarding step one, Track Your Habits, where a hand-drawn figure walks in a loop past Exercise Hours and Outdoor Walking tags"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></div></div><div class="sc-cap"><b>Track your habits</b><span>Onboarding, the first step.</span></div></li><li class="sc-card sc-lilac" aria-roledescription="slide" aria-label="3 of 12: Connect the dots"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><video muted loop playsinline preload="none" data-managed poster="/assets/media/subjective-screen-connect.jpg" aria-label="Screen recording: onboarding step three, Connect The Dots, where circles drift apart and dashed lines draw between them"><source src="/assets/media/subjective-clip-connect.mp4" type="video/mp4"/></video></div></div></div><div class="sc-cap"><b>Connect the dots</b><span>Onboarding, the last step.</span></div></li><li class="sc-card sc-coral" aria-roledescription="slide" aria-label="4 of 12: Empty journal"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><video muted loop playsinline preload="none" data-managed poster="/assets/media/subjective-screen-empty-state.jpg" aria-label="Screen recording: the empty journal, where a hand-drawn face glances around and blinks in front of a softly pulsing circle, above the line Wow, it's quiet in here and buttons to create a first variable or start with presets"><source src="/assets/media/subjective-clip-empty-state.mp4" type="video/mp4"/></video></div></div></div><div class="sc-cap"><b>Empty journal</b><span>Before anything is tracked.</span></div></li><li class="sc-card sc-sand" aria-roledescription="slide" aria-label="5 of 12: New variable"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-new-variable.jpg" alt="The New Variable sheet: Coffee, measured in cups, a five-way type picker, an Is more better toggle and a live preview of the row" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>New variable</b><span>Five types and a live preview of the row.</span></div></li><li class="sc-card sc-night" aria-roledescription="slide" aria-label="6 of 12: Journal"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-journal.jpg" alt="The journal: a week strip, then variables with their latest value as a coloured dot, a check or cross, an emoji, or a number with its change" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Journal</b><span>A week strip and every variable&#x27;s latest value.</span></div></li><li class="sc-card sc-indigo" aria-roledescription="slide" aria-label="7 of 12: Swipe to check in"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><video muted loop playsinline preload="none" data-managed poster="/assets/media/subjective-screen-swipe.jpg" aria-label="Screen recording: a scale row is swiped left and checked in with 5, then a yes-or-no row is swiped and checked in with a tick"><source src="/assets/media/subjective-clip-swipe.mp4" type="video/mp4"/></video></div></div></div><div class="sc-cap"><b>Swipe to check in</b><span>Swipe a row, tap the answer.</span></div></li><li class="sc-card sc-plum" aria-roledescription="slide" aria-label="8 of 12: The dial"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><video muted loop playsinline preload="none" data-managed poster="/assets/media/subjective-screen-dial.jpg" aria-label="Screen recording: Reading Time is swiped open, the dial is scrubbed from 1 to 22 minutes, and Check-in updates the row from 45 to 22"><source src="/assets/media/subjective-clip-dial.mp4" type="video/mp4"/></video></div></div></div><div class="sc-cap"><b>The dial</b><span>Numbers set on a ruler you scrub.</span></div></li><li class="sc-card sc-lilac" aria-roledescription="slide" aria-label="9 of 12: Each type, its own summary"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-variables.jpg" alt="The journal scrolled down, each variable type summarised differently: dots, checkmarks, totals and percentage changes" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Each type, its own summary</b><span>Dots, ticks, totals and changes.</span></div></li><li class="sc-card sc-coral" aria-roledescription="slide" aria-label="10 of 12: Variable detail"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-detail.jpg" alt="Sleep Quality detail: a weekly average of 3.5, all-time peak and average, check-ins and streak, and two AI insights" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Variable detail</b><span>Averages, peak, streak and AI insights.</span></div></li><li class="sc-card sc-sand" aria-roledescription="slide" aria-label="11 of 12: Insights"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-insights.jpg" alt="The Insights tab: Outside Your Norm cards for stress, screen hours, sleep quality and energy, each with a sparkline" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Insights</b><span>What is outside your norm right now.</span></div></li><li class="sc-card sc-night" aria-roledescription="slide" aria-label="12 of 12: Settings"><div class="sc-stage"><div class="sc-dev"><div class="sc-scr"><img src="/assets/media/subjective-screen-settings.jpg" alt="Settings: an Enable Notifications toggle, Connect Apple Health, Apple Watch and Oura Ring, a note on how health data is used, and Log out" loading="lazy" draggable="false"/></div></div></div><div class="sc-cap"><b>Settings</b><span>Notifications and integrations, designed but not wired up.</span></div></li></ul></div><div class="sc-ctl"><button type="button" class="sc-btn" data-dir="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sc-count" aria-hidden="true"><b>01</b> / 12</span><button type="button" class="sc-btn" data-dir="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="sc-btn sc-play" aria-label="Pause the carousel" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div><p class="sc-live" aria-live="polite"></p></div></section><section class="wrap axis" id="outcome" style="border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(80px,10vw,140px)"><div class="shead"><div class="mk"><b>09</b><span>/</span>Outcome</div><div class="mono cnt">Measure <span id="mc"></span></div><h2>What exists, and<br/>what doesn’t yet.</h2><p>Nothing is released, so there is no usage data yet.</p></div><div class="body2"><div></div><div><p>Subjective runs. Sign-in, onboarding, the journal, all five variable types, swipe check-ins, the dial, the detail views and the Insights tab are built, and every screen on this page is a capture of the running app. It is not released, so there is no usage data, and the correlation layer still runs on sample data. What I would measure first, in order:</p></div></div><div class="list types long" data-list="#mc" style="padding-bottom:0"><div class="row"><span class="nm">Do people keep checking in</span><span class="no">01</span><span class="tx"><p class="ln">Check-ins per day after the first two weeks. Every insight depends on this number, so it comes first.</p></span></div><div class="row"><span class="nm">How long a check-in takes</span><span class="no">02</span><span class="tx"><p class="ln">The onboarding promises seconds. Swipe-to-answer is the bet; the timing would say whether it pays.</p></span></div><div class="row"><span class="nm">Which types people create</span><span class="no">03</span><span class="tx"><p class="ln">If nearly everything ends up numeric, five types is too many. If people stretch them, it is too few.</p></span></div><div class="row"><span class="nm">Whether an insight changes anything</span><span class="no">04</span><span class="tx"><p class="ln">Whether people say an insight helped them understand a habit. Understanding is what the app is for, so this one matters most.</p></span></div></div></section><section class="contact" id="contact"><div class="wrap axis" style="padding-top:28px"><div class="shead"><div class="mk"><b>10</b><span>/</span>Next</div><span></span><h2>Next case:<br/>REISift.</h2><p>From a list-stacking tool to a full CRM, as its first designer.</p></div><a class="box" href="/work/sift"><b class="br">Read the next case</b><span>or write directly <u>bruno@bleite.work</u></span></a><footer class="ft mono"><div><span>Bruno Leite © 2026</span><a href="https://www.linkedin.com/in/brunoleitelima/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/brunoleite" target="_blank" rel="noopener">Behance</a><a href="/work/subjective">Current version</a><a href="/_alt/editorial/subjective/">Alt: editorial</a><a href="/_alt/line/">Alt home: line</a></div><div class="where"><span>Based in Brazil</span><span><span data-clock>--:--</span> Florianópolis</span></div></footer></div></section><script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('video:not([data-managed])'));
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? e.target.play().catch(function(){}) : e.target.pause(); });
+  }, { threshold: .25 });
+  vids.forEach(function (v) { io.observe(v); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    vids.forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){});
+    });
+  });
+})();
+
+(function () {
+  // local time, Florianopolis
+  var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  var clocks = [].slice.call(document.querySelectorAll('[data-clock]'));
+  function t() { var s = fmt.format(new Date()); clocks.forEach(function (c) { c.textContent = s; }); }
+  t(); setInterval(t, 20000);
+
+  var wide = matchMedia('(min-width: 861px)');
+  // the row nearest the middle of the screen is active, in each list
+  function lists() {
+    [].forEach.call(document.querySelectorAll('[data-list]'), function (list) {
+      var rows = [].slice.call(list.querySelectorAll('.row'));
+      var mid = innerHeight / 2, best = 0, bd = 1e9;
+      rows.forEach(function (r, i) { var b = r.getBoundingClientRect(); var d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (list._hover != null) best = list._hover;
+      rows.forEach(function (r, i) { r.classList.toggle('on', i === best); });
+      var cnt = document.querySelector(list.getAttribute('data-list'));
+      if (cnt) cnt.textContent = ('0' + (best + 1)).slice(-2) + ' / ' + ('0' + rows.length).slice(-2);
+      var prev = list.querySelector('.prev');
+      if (prev) {
+        var lb = list.getBoundingClientRect(), rb = rows[best].getBoundingClientRect();
+        var inView = lb.top < innerHeight * .7 && lb.bottom > innerHeight * .3;
+        prev.classList.toggle('on', inView && wide.matches);
+        var top = rb.top - lb.top + rb.height / 2 - prev.offsetHeight / 2;
+        prev.style.top = Math.max(0, Math.min(top, list.offsetHeight - prev.offsetHeight)) + 'px';
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        [].forEach.call(prev.children, function (c, i) {
+          c.classList.toggle('on', i === best);
+          var v = c.querySelector('video[data-managed]');
+          if (v) { (i === best && inView && !still) ? v.play().catch(function(){}) : v.pause(); }
+        });
+      }
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-list]'), function (list) {
+    [].forEach.call(list.querySelectorAll('.row'), function (r, i) {
+      r.addEventListener('mouseenter', function () { list._hover = i; lists(); });
+      r.addEventListener('focus', function () { list._hover = i; lists(); });
+    });
+    list.addEventListener('mouseleave', function () { list._hover = null; lists(); });
+  });
+
+  // the about line draws as you scroll
+  var tl = document.querySelector('.tl'), stops = [].slice.call(document.querySelectorAll('.st-row'));
+  function line() {
+    if (!tl) return;
+    var b = tl.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (innerHeight * .6 - b.top) / b.height));
+    tl.style.setProperty('--p', p);
+    stops.forEach(function (s) { var d = s.querySelector('.dot').getBoundingClientRect(); s.classList.toggle('on', d.top < innerHeight * .6); });
+  }
+  var tick = false;
+  function frame() { tick = false; lists(); line(); }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+})();
+
+(function () {
+  [].forEach.call(document.querySelectorAll("[data-screens]"), function (root) {
+    var view = root.querySelector(".sc-view"), cards = [].slice.call(root.querySelectorAll(".sc-card"));
+    var N = cards.length, STEP = 30 * Math.PI / 180, R = 600, W = 300;
+    var count = root.querySelector(".sc-count b"), live = root.querySelector(".sc-live");
+    var playBtn = root.querySelector(".sc-play");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0, target = 0, shown = null, active = -1, idle = 0, last = 0;
+    var inView = false, hover = false, focus = false, paused = reduce, drag = null, raf = 0;
+    if (reduce) playBtn.setAttribute("aria-pressed", "true");
+
+    function measure() { W = cards[0].offsetWidth; R = W * 1.12 / STEP; shown = null; }
+    function wrap(d) { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
+    function idx(p) { return ((Math.round(p) % N) + N) % N; }
+
+    function render() {
+      if (shown !== null && Math.abs(shown - cur) < 1e-4) return;
+      shown = cur;
+      cards.forEach(function (c, i) {
+        var d = wrap(i - cur), th = d * STEP, a = Math.abs(th);
+        if (a > 1.5) { c.style.visibility = "hidden"; c.setAttribute("aria-hidden", "true"); return; }
+        c.style.visibility = ""; c.removeAttribute("aria-hidden");
+        // The inside of a cylinder: cards further out come closer and turn to face the middle.
+        c.style.transform = "translate3d(" + (R * Math.sin(th)).toFixed(1) + "px,0," +
+          (R * (1 - Math.cos(th)) * .55).toFixed(1) + "px) rotateY(" + (-th).toFixed(4) + "rad)";
+        c.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+        c.style.opacity = a > 1.15 ? Math.max(0, (1.5 - a) / .35).toFixed(3) : "";
+        c.style.setProperty("--cap", Math.max(0, 1 - Math.abs(d) * 1.8).toFixed(3));
+      });
+      var k = idx(cur);
+      if (k !== active) { active = k; count.textContent = (k < 9 ? "0" : "") + (k + 1); syncVideo(); }
+    }
+
+    function syncVideo() {
+      cards.forEach(function (c, i) {
+        var v = c.querySelector("video"); if (!v) return;
+        if (i === active && inView && !reduce && document.visibilityState === "visible") {
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) { v.pause(); }
+      });
+    }
+
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(.064, (now - last) / 1000) : .016; last = now;
+      if (!drag && !paused && !hover && !focus) {
+        idle += dt; if (idle > 3.4) { idle = 0; target = Math.round(target) + 1; }
+      }
+      if (!drag) {
+        cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 6.5));
+        if (Math.abs(target - cur) < 1e-3) cur = target;
+      }
+      render();
+      if (inView) raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf && inView) { last = 0; raf = requestAnimationFrame(tick); } }
+
+    function go(t, say) {
+      target = t; idle = 0; start();
+      if (say) { var c = cards[idx(t)]; live.textContent = c.getAttribute("aria-label"); }
+    }
+
+    root.querySelectorAll(".sc-btn[data-dir]").forEach(function (b) {
+      b.addEventListener("click", function () { go(Math.round(target) + +b.dataset.dir, true); });
+    });
+    playBtn.addEventListener("click", function () {
+      paused = !paused; idle = 0;
+      playBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      playBtn.setAttribute("aria-label", paused ? "Play the carousel" : "Pause the carousel");
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); go(Math.round(target) + (e.key === "ArrowRight" ? 1 : -1), true);
+      }
+    });
+    root.addEventListener("focusin", function () { focus = true; });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) focus = false; });
+    view.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    view.addEventListener("pointerleave", function () { hover = false; idle = 0; });
+
+    // Drag moves the cylinder one card per card-width; release snaps with a little throw.
+    view.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      drag = { x: e.clientX, y: e.clientY, c: cur, t: performance.now(), v: 0, lx: e.clientX, moved: false, id: e.pointerId };
+    });
+    view.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+        drag.moved = true; try { view.setPointerCapture(e.pointerId); } catch (_) {} view.classList.add("is-drag");
+      }
+      var now = performance.now(), dt = Math.max(1, now - drag.t);
+      drag.v = .8 * ((e.clientX - drag.lx) / dt) + .2 * drag.v; drag.t = now; drag.lx = e.clientX;
+      cur = drag.c - dx / (W * 1.12); target = cur; start();
+    });
+    function end(e) {
+      if (!drag) return;
+      var d = drag; drag = null; view.classList.remove("is-drag");
+      if (d.moved) { go(Math.round(cur - d.v * 1000 / (W * 1.12) * .18)); return; }
+      // A click on a side card brings it to the middle.
+      var card = e.target.closest && e.target.closest(".sc-card");
+      if (card) { var i = cards.indexOf(card); go(cur + wrap(i - cur), true); }
+    }
+    view.addEventListener("pointerup", end);
+    view.addEventListener("pointercancel", function () { if (drag) { drag = null; view.classList.remove("is-drag"); go(Math.round(cur)); } });
+
+    new IntersectionObserver(function (es) {
+      inView = es[0].isIntersecting; syncVideo(); if (inView) start();
+    }, { threshold: .2 }).observe(root);
+    document.addEventListener("visibilitychange", syncVideo);
+    addEventListener("resize", function () { measure(); render(); });
+    measure(); render();
+  });
+})();
+</script></body></html>

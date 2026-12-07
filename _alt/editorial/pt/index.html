@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Bruno Leite – Product Designer (alt: editorial)</title><meta name="description" content="Product designer de Recife com mais de 15 anos em produtos B2B e SaaS."/><meta name="theme-color" content="#E7E7DB"/><meta name="robots" content="noindex"/><link href="/assets/media/69714a305494104e9be1d7fe_favicon.png" rel="shortcut icon" type="image/x-icon"/><link href="/assets/media/69714a65d523e4c358bef6ad_webclip.png" rel="apple-touch-icon"/><style>
+@font-face { font-family: 'GSF'; font-style: normal; font-weight: 1 1000; font-display: swap;
+  src: url(/assets/fonts/e76e9639ad-t5s6IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4xyRg2eWQTmw.woff2) format('woff2'); }
+
+:root {
+  --paper: #E7E7DB; --paper-2: #DCDCCE; --ink: #161815; --ink-2: #3B3E38; --mute: #74776F;
+  --line: rgba(22, 24, 21, .14); --dark: #161815; --on-dark: #E7E7DB; --on-dark-mute: #8E9188;
+  --line-dark: rgba(231, 231, 219, .14); --green: #29D454; --indigo: #6155F5;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --pad: clamp(16px, 4.5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 'GSF', 'Google Sans Flex', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.label { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.label--green::before { background: var(--green); }
+.btn { display: inline-flex; align-items: center; gap: 14px; padding: 6px 6px 6px 14px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 15px; font-weight: 500; transition: gap .25s; }
+.btn span { display: grid; place-items: center; width: 30px; height: 30px; background: var(--paper); color: var(--ink); }
+.btn:hover { gap: 20px; }
+.btn--light { background: var(--paper); color: var(--ink); }
+.btn--light span { background: var(--ink); color: var(--paper); }
+.link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; color: var(--ink-2); }
+.link:hover { color: var(--ink); }
+
+/* header */
+.hd { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -.02em; text-transform: uppercase; }
+.brand i { width: 24px; height: 28px; background: currentColor; -webkit-mask: url(/assets/media/687d36ffaf47bc39dbb82896_bruno-logo.svg) center / contain no-repeat; mask: url(/assets/media/687d36ffaf47bc39dbb82896_bruno-logo.svg) center / contain no-repeat; }
+.nav { display: flex; align-items: center; gap: 36px; font-size: 15px; }
+.nav a:not(.btn) { text-decoration: none; }
+.nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: end; padding-top: clamp(48px, 9vw, 140px); padding-bottom: clamp(56px, 7vw, 96px); }
+.hero h1 { margin: 0; font-weight: 600; font-size: clamp(48px, 7.4vw, 112px); line-height: .92; letter-spacing: -.035em; }
+.hero h1 em { font-style: normal; color: var(--mute); }
+.hero p { margin: 0 0 28px; font-size: 18px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.hero .meta { display: flex; gap: 20px; margin-top: 28px; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+
+/* names: a marquee rolling right to left */
+.names { position: relative; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.names ul { display: flex; width: max-content; margin: 0; padding: 0; }
+.names li { flex: 0 0 auto; list-style: none; padding: 26px clamp(40px, 5vw, 80px); font-weight: 700; font-size: 20px; letter-spacing: -.02em; color: var(--mute); border-right: 1px solid var(--line); white-space: nowrap; }
+.names.is-marquee ul { animation: names-roll var(--dur, 60s) linear infinite; }
+.names.is-paused ul { animation-play-state: paused; }
+@keyframes names-roll { to { transform: translateX(-50%); } }
+
+/* image strip: square cards rolling left to right; hover stops it and opens a card to 4:3 */
+.strip { --hc: 25vw; --hc-open: 33.333vw; position: relative; z-index: 3; overflow: clip visible; animation: strip-in 1.2s cubic-bezier(.22, 1, .36, 1) .65s both; }
+@keyframes strip-in { from { opacity: 0; transform: translateY(32px); } }
+.strip.is-draggable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.strip.is-dragging, .strip.is-dragging .hc { cursor: grabbing; }
+.strip-track { display: flex; width: max-content; }
+.hc { position: relative; flex: 0 0 auto; display: block; width: var(--hc); height: var(--hc); overflow: hidden; color: inherit; text-decoration: none; -webkit-user-drag: none; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+.hc img { -webkit-user-drag: none; pointer-events: none; }
+.hc-m { position: absolute; top: 0; bottom: 0; left: calc(50% - var(--hc-open) / 2); width: var(--hc-open); display: flex; align-items: center; justify-content: center; }
+.hc-m.photo { background: #2a2a26; }
+.hc-m.photo img { width: 100%; height: 100%; object-fit: cover; }
+.hc-m.shot img { width: 80%; height: auto; border-radius: 6px; box-shadow: 0 24px 60px rgba(8, 10, 20, .35); }
+.hc-m.ph .phone { --w: calc(var(--hc) * .38); }
+.hc-m.duo { gap: 5%; }
+.hc-m.duo .phone { --w: calc(var(--hc) * .33); }
+.hc-m.duo .phone + .phone { transform: translateY(7%); }
+.hc-m.raw { align-items: flex-end; gap: 2%; }
+.hc-m.raw img { flex: none; width: calc(var(--hc) * .42); height: auto; filter: drop-shadow(0 18px 28px rgba(30, 24, 10, .28)); }
+.hc-m.raw img + img { margin-bottom: -6%; }
+.hc::after { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--ink); opacity: .2; pointer-events: none; transition: opacity .4s; }
+.hc-tag { position: absolute; left: 16px; bottom: 16px; z-index: 2; padding: 9px 12px; background: var(--paper); color: var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(100%); transition: opacity .3s, transform .4s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .strip:not(.is-dragging) .hc:hover { width: var(--hc-open); }
+  .strip:not(.is-dragging) .hc:hover::after { opacity: 0; }
+  .strip:not(.is-dragging) .hc:hover .hc-tag { opacity: 1; transform: none; }
+}
+.hc:focus-visible { width: var(--hc-open); outline: 3px solid var(--paper); outline-offset: -6px; box-shadow: inset 0 0 0 9px var(--ink); }
+.hc:focus-visible::after { opacity: 0; }
+.hc:focus-visible .hc-tag { opacity: 1; transform: none; }
+.tn-sift { background: radial-gradient(120% 100% at 30% 0%, #3B47B5 0%, #1C2263 58%, #10143E 100%); }
+.tn-load { background: radial-gradient(120% 100% at 70% 0%, #45555D 0%, #222E33 58%, #151C1F 100%); }
+.tn-cargo { background: radial-gradient(120% 100% at 50% 0%, #2F6E68 0%, #174240 60%, #0D2827 100%); }
+.tn-terra { background: #CFC8B2; }
+.tn-subj { background: radial-gradient(120% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); }
+.tn-paper { background: var(--paper-2); }
+.marq-toggle { position: absolute; top: 0; left: 50%; z-index: 5; display: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transform: translate(-50%, -50%); transition: background-color .2s; }
+.marq-toggle::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.marq-toggle:hover { background: var(--paper-2); }
+.marq-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.marq-toggle svg { width: 12px; height: 12px; }
+.marq-toggle .play, .marq-toggle[aria-pressed="true"] .pause { display: none; }
+.marq-toggle[aria-pressed="true"] .play { display: block; }
+.strip.is-draggable .marq-toggle { display: grid; }
+
+/* phone */
+.phone { --w: 160px; flex: none; width: var(--w); padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .158); background: #0d0d10; box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 40px 80px -30px rgba(18, 8, 60, .55), 0 14px 30px -14px rgba(0, 0, 0, .45); }
+.phone__screen { display: block; width: 100%; height: auto; aspect-ratio: 660 / 1433; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .125); background: #fff; }
+
+/* dark intro */
+.dark { background: var(--dark); color: var(--on-dark); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px); }
+.intro .label { color: var(--on-dark-mute); padding-bottom: 20px; border-bottom: 1px solid var(--line-dark); margin-bottom: 40px; }
+.reveal { margin: 0 0 1em; font-weight: 500; font-size: clamp(26px, 2.7vw, 40px); line-height: 1.18; letter-spacing: -.02em; text-wrap: pretty; }
+.reveal .w { color: var(--on-dark-mute); transition: color .3s; }
+.reveal .w.on { color: var(--on-dark); }
+.side .big { font-weight: 500; font-size: clamp(56px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; }
+.side h3 { margin: 10px 0 12px; font-size: 20px; font-weight: 500; }
+.side p { margin: 0; color: var(--on-dark-mute); font-size: 14px; line-height: 1.55; }
+.side hr { border: 0; border-top: 1px solid var(--line-dark); margin: 36px 0; }
+.who { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.who i { width: 56px; height: 56px; border-radius: 50%; background: #2A2D27; display: grid; place-items: center; }
+.who i::after { content: ''; width: 22px; height: 26px; background: var(--on-dark); -webkit-mask: url(/assets/media/687d36ffaf47bc39dbb82896_bruno-logo.svg) center / contain no-repeat; mask: url(/assets/media/687d36ffaf47bc39dbb82896_bruno-logo.svg) center / contain no-repeat; }
+.who b { display: block; font-size: 18px; font-weight: 500; }
+.who small { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-mute); }
+.side .btn { margin-top: 24px; }
+
+/* numbers band */
+.band { background: var(--paper-2); }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(56px, 7vw, 100px); }
+.nums div { padding: 0 32px; border-left: 1px solid var(--line); }
+.nums div:first-child { padding-left: 0; border-left: 0; }
+.nums b { display: block; font-weight: 600; font-size: clamp(48px, 5.4vw, 80px); line-height: 1; letter-spacing: -.04em; }
+.nums span { display: block; margin-top: 14px; font-size: 16px; line-height: 1.4; color: var(--ink-2); max-width: 22em; }
+.nums small { display: block; margin-top: 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+/* section head */
+.sec { padding-top: clamp(80px, 10vw, 150px); }
+.sec > .label { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: end; padding: 40px 0 clamp(56px, 6vw, 88px); }
+.sec-head h2 { margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 72px); line-height: .98; letter-spacing: -.035em; }
+.sec-head h2 em { font-style: normal; color: var(--mute); }
+.sec-head p { margin: 0; font-size: 18px; color: var(--ink-2); text-wrap: pretty; }
+
+/* cases */
+.case { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); padding: 40px 0; border-top: 1px solid var(--line); }
+.case:first-child { border-top: 0; padding-top: 0; }
+.case__media { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #CFCFC1; }
+.case__media img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.case__media:hover img { transform: scale(1.03); }
+.case__media.stage { background: radial-gradient(110% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); display: grid; place-items: center; }
+.case__media.stage { container-type: inline-size; }
+.case__media.stage .phone { --w: 26cqw; }
+.case__meta { display: flex; flex-direction: column; }
+.tag { align-self: flex-start; padding: 5px 8px; background: var(--paper-2); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.tag--live { background: var(--ink); color: var(--paper); }
+.case h3 { margin: 18px 0 8px; font-weight: 500; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; }
+.case .disc { font: 500 12px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.case .brief { margin: 20px 0; font-size: 15px; color: var(--ink-2); padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.case .res-l { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.case .res { margin: 0 0 24px; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.case .link { margin-top: auto; align-self: flex-start; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.steps div { border-top: 1px solid var(--line); padding-top: 28px; }
+.steps b { display: block; font-weight: 500; font-size: clamp(56px, 5.5vw, 84px); line-height: 1; letter-spacing: -.04em; }
+.steps h3 { margin: 28px 0 10px; font-size: 20px; font-weight: 500; }
+.steps p { margin: 0; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
+
+/* experience accordion */
+.roles { border-bottom: 1px solid var(--line); }
+.roles details { border-top: 1px solid var(--line); }
+.roles summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 120px 40px; gap: 24px; align-items: baseline; padding: 28px 0; }
+.roles summary::-webkit-details-marker { display: none; }
+.roles summary b { font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -.03em; line-height: 1.05; transition: color .2s; }
+.roles summary span { color: var(--ink-2); font-size: 16px; }
+.roles summary small { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
+.roles summary i { justify-self: end; width: 18px; height: 18px; position: relative; }
+.roles summary i::before, .roles summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .25s; }
+.roles summary i::after { transform: rotate(90deg); }
+.roles details[open] summary i::after { transform: rotate(0); }
+.roles summary:hover b { color: var(--ink-2); }
+.roles details p { margin: 0 0 32px calc((100% - 232px) * 1.2 / 2.2 + 24px); max-width: 36em; color: var(--ink-2); font-size: 16px; }
+
+/* footer */
+.ft { margin-top: clamp(80px, 10vw, 150px); padding-top: clamp(72px, 9vw, 130px); padding-bottom: 40px; }
+.ft h2 { margin: 0 0 32px; font-weight: 600; font-size: clamp(48px, 8vw, 128px); line-height: .92; letter-spacing: -.04em; }
+.ft h2 em { font-style: normal; color: var(--on-dark-mute); }
+.ft .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-top: clamp(64px, 8vw, 120px); padding-top: 32px; border-top: 1px solid var(--line-dark); font-size: 15px; }
+.ft .cols small { display: block; margin-bottom: 14px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-mute); }
+.ft .cols a { display: block; text-decoration: none; margin-bottom: 6px; }
+.ft .cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ft .fine { margin-top: 56px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-mute); }
+
+@media (max-width: 991px) {
+  .nav a:not(.btn) { display: none; }
+  .hero, .intro, .sec-head, .case { grid-template-columns: 1fr; }
+  .hero { gap: 32px; }
+  .hero p { max-width: 34em; }
+  .strip { --hc: 33.333vw; --hc-open: 44.444vw; }
+  .sec-head { gap: 20px; }
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .steps div { display: grid; grid-template-columns: 110px 1fr; column-gap: 24px; padding-bottom: 32px; }
+  .steps b { grid-row: span 2; font-size: 56px; }
+  .steps h3 { margin-top: 4px; }
+  .roles summary { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 6px; }
+  .roles summary b { grid-column: 1; }
+  .roles summary span, .roles summary small { grid-column: 1; }
+  .roles summary i { grid-column: 2; grid-row: 1; }
+  .roles details p { margin-left: 0; }
+  .ft .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .names li { font-size: 16px; padding: 20px 32px; }
+  .strip { --hc: 66.667vw; --hc-open: 88.889vw; }
+  .nums { grid-template-columns: 1fr; gap: 36px; }
+  .nums div { padding: 36px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .nums div:first-child { padding-top: 0; border-top: 0; }
+  .case h3 { font-size: 26px; }
+  .case .res { font-size: 16px; }
+  .steps div { grid-template-columns: 1fr; }
+  .steps b { grid-row: auto; font-size: 48px; }
+  .steps h3 { margin-top: 16px; }
+  .hero .meta { flex-wrap: wrap; gap: 8px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .w { color: var(--on-dark); transition: none; }
+  .case__media img, .btn { transition: none; }
+  .strip { animation: none; overflow-x: auto; overflow-y: hidden; }
+  .hc, .hc *, .hc::after { transition: none; }
+  .names ul { width: auto; flex-wrap: wrap; }
+}
+</style><style id="lang-switch">
+.lang { position: relative; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .12em; }
+.lang::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: 40px; border-radius: 999px; background: var(--ink); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.lang.pt::before { transform: translateX(40px); }
+.nav .lang a { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 26px; border-radius: 999px; color: var(--mute); text-decoration: none; transition: color .2s; }
+.nav .lang a:hover { color: var(--ink); text-decoration: none; }
+.nav .lang a[aria-current] { color: var(--paper); }
+.nav .lang a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hd .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 991px) { .nav .lang a { display: inline-flex; } }
+@media (max-width: 767px) {
+  .hd .brand, .hd .nav .btn { white-space: nowrap; }
+  .hd .nav { gap: 12px; }
+}
+@media (max-width: 420px) {
+  .hd .brand { font-size: 18px; gap: 8px; }
+  .hd .nav .btn { font-size: 0; gap: 0; padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .lang::before { transition: none; } }
+</style></head><body><header class="wrap hd"><a class="brand" href="/"><i></i>Bruno Leite</a><nav class="nav"><a href="#work">Trabalhos</a><a href="/_alt/editorial/pt/about/">Sobre</a><span class="lang pt" role="group" aria-label="Language / Idioma"><a href="/_alt/editorial/" lang="en" hreflang="en">EN</a><a href="/_alt/editorial/pt/" lang="pt-BR" hreflang="pt-BR" aria-current="true">PT</a></span><a class="btn" href="mailto:bruno@bleite.work?subject=I%20want%20to%20work%20with%20you!">Me escreva<span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span></a></nav></header><section class="wrap hero"><h1>Produtos digitais que <em>realmente fazem sentido.</em></h1><div><p>Sou Bruno Leite, product designer de Recife com mais de 15 anos em produtos B2B e SaaS. Sou fissurado em resolver problemas, e prototipo no que for preciso para achar a resposta, do papel ao SwiftUI.</p><a class="btn" href="#work">Ver os trabalhos<span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span></a><div class="meta"><span>Florianópolis, Brasil</span><span>Design + front-end</span></div></div></section><div class="names"><ul aria-label="Onde já trabalhei"><li>REISift</li><li>Loadsmart</li><li>CargoSense</li><li>TerraNode</li><li>Guava</li><li>Bemind</li></ul></div><div class="strip" role="region" aria-label="Telas selecionadas dos cases"><button class="marq-toggle" type="button" aria-pressed="false" aria-label="Pausar as faixas em movimento"><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z" fill="currentColor"/></svg></button><div class="strip-track"><a class="hc" href="/_alt/editorial/pt/sift/" aria-label="REISift: Registros"><div class="hc-m photo"><img src="/assets/media/sift-photo-desk.jpg" alt="" loading="lazy" style="object-position:50% 40%"/></div><span class="hc-tag" aria-hidden="true">REISift · Registros</span></a><a class="hc" href="/_alt/editorial/pt/subjective/" aria-label="Subjective: Onboarding"><div class="hc-m ph tn-subj"><div class="phone"><video class="phone__screen" muted loop playsinline autoplay data-managed preload="metadata" poster="/assets/media/subjective-screen-onboarding.jpg"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></div><span class="hc-tag" aria-hidden="true">Subjective · Onboarding</span></a><a class="hc" href="/_alt/editorial/pt/loadsmart/" aria-label="Loadsmart: Detalhe da carga"><div class="hc-m shot tn-paper"><img src="/assets/media/696fb92cf41f7fbf75ff988b_a8b451a75d6deaa3a335904fc69bcce8_Loadboard---Load-Detail-p-800.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">Loadsmart · Detalhe da carga</span></a><a class="hc" href="/_alt/editorial/pt/cargosense/" aria-label="CargoSense: Mapa ao vivo"><div class="hc-m photo"><img src="/assets/media/cargosense-photo-warehouse.jpg" alt="" loading="lazy" style="object-position:56% 50%"/></div><span class="hc-tag" aria-hidden="true">CargoSense · Mapa ao vivo</span></a><a class="hc" href="/_alt/editorial/pt/terranode/" aria-label="TerraNode: App de campo"><div class="hc-m raw tn-terra"><img src="/assets/media/terranode-mobile-collect.png" alt="" loading="lazy"/><img src="/assets/media/terranode-mobile-sync.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">TerraNode · App de campo</span></a><a class="hc" href="/_alt/editorial/pt/sift/" aria-label="REISift: Siftline"><div class="hc-m shot tn-paper"><img src="/assets/media/696bdc113489ad8363e3dfa9_Ui-Siftline-Board-p-800.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">REISift · Siftline</span></a><a class="hc" href="/_alt/editorial/pt/loadsmart/" aria-label="Loadsmart: Loadboard"><div class="hc-m photo"><img src="/assets/media/loadsmart-photo-cab.jpg" alt="" loading="lazy" style="object-position:50% 45%"/></div><span class="hc-tag" aria-hidden="true">Loadsmart · Loadboard</span></a><a class="hc" href="/_alt/editorial/pt/subjective/" aria-label="Subjective: Diário"><div class="hc-m duo tn-subj"><div class="phone"><img class="phone__screen" src="/assets/media/subjective-screen-journal.jpg" alt="" loading="lazy"/></div><div class="phone"><img class="phone__screen" src="/assets/media/subjective-screen-insights.jpg" alt="" loading="lazy"/></div></div><span class="hc-tag" aria-hidden="true">Subjective · Diário</span></a><a class="hc" href="/_alt/editorial/pt/cargosense/" aria-label="CargoSense: Leitura"><div class="hc-m ph tn-cargo"><div class="phone"><img class="phone__screen" src="/assets/media/cargosense-mobile-scan.png" alt="" loading="lazy"/></div></div><span class="hc-tag" aria-hidden="true">CargoSense · Leitura</span></a><a class="hc" href="/_alt/editorial/pt/terranode/" aria-label="TerraNode: App mobile"><div class="hc-m photo"><img src="/assets/media/terranode-photo-phone.jpg" alt="" loading="lazy" style="object-position:45% 50%"/></div><span class="hc-tag" aria-hidden="true">TerraNode · App mobile</span></a><a class="hc" href="/_alt/editorial/pt/sift/" aria-label="REISift: Visão do registro"><div class="hc-m shot tn-sift"><img src="/assets/media/696bdc11d248ee5e5d8f0db8_a2924cb7ade5539ca99b95629bf601a2_UI-Record-Overview-p-800.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">REISift · Visão do registro</span></a><a class="hc" href="/_alt/editorial/pt/subjective/" aria-label="Subjective: Variáveis"><div class="hc-m ph tn-paper"><div class="phone"><img class="phone__screen" src="/assets/media/subjective-screen-variables.jpg" alt="" loading="lazy"/></div></div><span class="hc-tag" aria-hidden="true">Subjective · Variáveis</span></a><a class="hc" href="/_alt/editorial/pt/loadsmart/" aria-label="Loadsmart: Instant loads"><div class="hc-m shot tn-load"><img src="/assets/media/696fb92c3d58231e68fe8383_20cf27c418086593e3f86f9e0303b04a_Instant---Loads-locked-p-800.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">Loadsmart · Instant loads</span></a><a class="hc" href="/_alt/editorial/pt/cargosense/" aria-label="CargoSense: Embarque"><div class="hc-m shot tn-cargo"><img src="/assets/media/cargosense-shipment-detail.png" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">CargoSense · Embarque</span></a><a class="hc" href="/_alt/editorial/pt/terranode/" aria-label="TerraNode: Construtor de formulários"><div class="hc-m shot tn-paper"><img src="/assets/media/terranode-form-builder.jpg" alt="" loading="lazy"/></div><span class="hc-tag" aria-hidden="true">TerraNode · Construtor de formulários</span></a></div></div><section class="dark"><div class="wrap intro"><div><div class="label label--green">Como eu penso</div><p class="reveal">Resolver problemas através do design é o que me faz levantar da cama. Sou obcecado pelo momento em que uma solução se encaixa e você sente que está certa.</p><p class="reveal">Prototipar é como eu chego lá. Guardanapos, mockups de papel, JavaScript, SwiftUI: quanto mais rápido uma ideia chega na frente das pessoas, mais rápido aprendo o que funciona.</p></div><div class="side"><div class="label">Sobre o Bruno</div><div class="big">15+</div><h3>Anos desenhando produtos digitais</h3><p>Mercado imobiliário, frete, cadeia fria, GIS de campo e iOS para consumidor. Normalmente como o primeiro ou único designer do produto.</p><hr/><div class="who"><i></i><div><b>Bruno Leite</b><small>Product designer</small></div></div><p>De Recife, morando em Florianópolis. Ultimamente desenho no próprio material: os mocks do TerraNode viram código em produção, e eu mesmo construí o Subjective em SwiftUI.</p><a class="btn btn--light" href="mailto:bruno@bleite.work?subject=I%20want%20to%20work%20with%20you!">Me escreva<span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span></a></div></div></section><section class="band"><div class="wrap nums"><div><b>1.5K</b><span>contas ativas, partindo de menos de 200, em cerca de dois anos e meio.</span><small>REISift</small></div><div><b>$250K+</b><span>de receita recorrente mensal, partindo de US$ 30–40 mil, antes da aquisição em 2025.</span><small>REISift</small></div><div><b>18%</b><span>de conversão no loadboard, partindo de menos de 5%, quando as transportadoras passaram a reservar sem ligar.</span><small>Loadsmart</small></div></div></section><section class="wrap sec" id="work"><div class="label label--green">Trabalhos selecionados</div><div class="sec-head"><h2>Cinco produtos, do briefing <em>ao que foi lançado.</em></h2><p>Plataformas B2B, ferramentas de campo e um app meu. Cada case mostra o problema como chegou até mim, como ele mudou e o que saiu do outro lado.</p></div><div class="cases"><article class="case"><a class="case__media" href="/_alt/editorial/pt/sift/" tabindex="-1" aria-hidden="true"><img src="/assets/media/687d191476807969dad32373_a285dde5fb8cc4ee6b181d160349239d_records-tn-2-p-1600.png" alt="" loading="lazy"/></a><div class="case__meta"><span class="tag">Case 01/05</span><h3>REISift</h3><div class="disc">Branding / Pesquisa / UI/UX design / Estratégia de UX</div><p class="brief">Uma plataforma para investidores imobiliários que começou como uma ferramenta de list stacking. Entrei em 2020 como o primeiro designer.</p><div class="res-l">Resultado:</div><p class="res">Doze funcionalidades, lançadas uma de cada vez, a transformaram num CRM completo. As contas ativas foram de menos de 200 para 1.500, e o MRR de US$ 30–40 mil para mais de US$ 250 mil. A Dataflik adquiriu a REISift em julho de 2025.</p><a class="link" href="/_alt/editorial/pt/sift/">Ler o case <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article><article class="case"><a class="case__media" href="/_alt/editorial/pt/loadsmart/" tabindex="-1" aria-hidden="true"><img src="/assets/media/689a3206040df35cb37fe408_LoadboardHero.png-p-1600.webp" alt="" loading="lazy"/></a><div class="case__meta"><span class="tag">Case 02/05</span><h3>Loadsmart</h3><div class="disc">UI/UX design / Testes com usuários / Design de interação</div><p class="brief">O loadboard da Loadsmart conectava transportadoras a fretes, mas a maioria das reservas ainda acontecia por telefone, com um representante de vendas.</p><div class="res-l">Resultado:</div><p class="res">Um loadboard e um app mobile em que as transportadoras reservam sem ligar. As visualizações mensais foram de menos de 3 mil para 12 mil, e a conversão de menos de 5% para 18%.</p><a class="link" href="/_alt/editorial/pt/loadsmart/">Ler o case <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article><article class="case"><a class="case__media" href="/_alt/editorial/pt/cargosense/" tabindex="-1" aria-hidden="true"><img src="/assets/media/cargosense-hud-map.png" alt="" loading="lazy"/></a><div class="case__meta"><span class="tag">Case 03/05</span><h3>CargoSense</h3><div class="disc">Pesquisa / UI/UX design / Mobile + web</div><p class="brief">Rastreamento de cargas em que falhar não se resolve com reembolso: medicamentos com temperatura controlada e animais vivos no porão de um voo comercial.</p><div class="res-l">Virada:</div><p class="res">O briefing pedia visibilidade. O produto precisava de evidência: um registro que diga onde a custódia se rompeu, e na janela de quem. Desenhei o app dos sensores e o dashboard em torno desse registro, como único designer.</p><a class="link" href="/_alt/editorial/pt/cargosense/">Ler o case <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article><article class="case"><a class="case__media" href="/_alt/editorial/pt/terranode/" tabindex="-1" aria-hidden="true"><img src="/assets/media/terranode-project-overview.png" alt="" loading="lazy"/></a><div class="case__meta"><span class="tag">Case 04/05</span><h3>TerraNode</h3><div class="disc">Design systems / UI/UX design / Design engineering</div><p class="brief">Uma plataforma de dados de campo baseada em mapas: catálogos, formulários e projetos na web, coleta offline no Android.</p><div class="res-l">Abordagem:</div><p class="res">Uma imagem não dá conta de uma tela que se comporta como um mapa ao vivo, então os mocks vivem no repositório do produto e viram código em produção. Em andamento desde julho de 2026.</p><a class="link" href="/_alt/editorial/pt/terranode/">Ler o case <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article><article class="case"><a class="case__media stage" href="/_alt/editorial/pt/subjective/" tabindex="-1" aria-hidden="true"><div class="phone "><video class="phone__screen" muted loop playsinline preload="metadata" poster="/assets/media/subjective-screen-onboarding.jpg" aria-label="Onboarding do Subjective: uma figura desenhada à mão caminha em loop passando por tags de hábitos"><source src="/assets/media/subjective-clip-onboarding.mp4" type="video/mp4"/></video></div></a><div class="case__meta"><span class="tag tag--live">Em andamento</span><h3>Subjective</h3><div class="disc">Product design / Ilustração / SwiftUI</div><p class="brief">Um app iOS para entender como seus hábitos afetam uns aos outros, em vez de tentar mudá-los.</p><div class="res-l">Status:</div><p class="res">Um conceito antigo de cliente que retomei e construí sozinho em SwiftUI, com IA no fluxo de trabalho e as ilustrações desenhadas e animadas à mão. Ainda não lançado.</p><a class="link" href="/_alt/editorial/pt/subjective/">Ler o case <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article></div></section><section class="wrap sec" id="process"><div class="label label--green">Como eu trabalho</div><div class="sec-head"><h2>Três hábitos <em>por trás de cada projeto.</em></h2><p>Não sigo um método fixo, mas estes três valem seja o produto um CRM, um marketplace de fretes ou um app meu.</p></div><div class="steps"><div><b>01.</b><h3>Achar o problema por trás do briefing</h3><p>Briefings descrevem sintomas. A CargoSense pedia visibilidade e precisava de evidência. A Loadsmart competia com uma ligação para um representante de vendas. Começo descobrindo qual problema o produto existe para resolver.</p></div><div><b>02.</b><h3>Prototipar para pensar</h3><p>Eu penso prototipando. Coloco algo na frente das pessoas cedo e deixo o que elas fazem com aquilo decidir.</p></div><div><b>03.</b><h3>Ficar até o lançamento</h3><p>Trabalho ao lado da engenharia, e ultimamente no próprio código, para que o que vai para produção seja o que foi desenhado. Na REISift isso significou doze funcionalidades lançadas uma de cada vez, cada uma pagando a próxima.</p></div></div></section><section class="wrap sec" id="experience"><div class="label label--green">Experiência</div><div class="sec-head"><h2>Onde eu <em>fiz isso.</em></h2><p>Cinco times, de estúdios de Recife a empresas SaaS americanas.</p></div><div class="roles"><details open><summary><b>TerraNode</b><span>Product Designer</span><small>2026–hoje</small><i></i></summary><p>Desenho uma plataforma de dados de campo baseada em mapas, ao lado de dois engenheiros: o app web, o app de campo para Android e o design system por baixo. Design e implementação front-end, com os mocks vivendo no repositório do produto e indo para produção como código.</p></details><details><summary><b>REISift</b><span>Primeiro designer</span><small>2020–2025</small><i></i></summary><p>Entrei como único designer e transformei o produto, de uma ferramenta de listas com uma só funcionalidade, numa plataforma de CRM completa. Tudo, do branding ao UI/UX, trabalhando direto com engenharia e times de clientes até a aquisição da empresa em 2025.</p></details><details><summary><b>Loadsmart</b><span>Senior Designer, depois Lead Designer</span><small>&nbsp;</small><i></i></summary><p>Lancei o app mobile e o loadboard, e ajudei a escalar o time de design: processos de contratação, cerimônias do time e a base para decisões de design guiadas por dados.</p></details><details><summary><b>Guava</b><span>Senior Designer</span><small>&nbsp;</small><i></i></summary><p>Projetos de clientes nos mercados americano e brasileiro numa software house de Recife, ao lado de um time talentoso.</p></details><details><summary><b>Bemind</b><span>Senior Designer</span><small>&nbsp;</small><i></i></summary><p>Projetos para clientes americanos como a Copa Airlines e para marcas pernambucanas como o próprio Porto Digital, Moura Baterias e Pitú, a partir do polo tecnológico do Porto Digital.</p></details></div></section><footer class="dark ft"><div class="wrap"><div class="label label--green" style="color:var(--on-dark-mute);margin-bottom:32px">Fale comigo</div><h2>Tem um problema <em>que vale a pena resolver?</em></h2><a class="btn btn--light" href="mailto:bruno@bleite.work?subject=I%20want%20to%20work%20with%20you!">bruno@bleite.work<span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span></a><div class="cols"><div><small>Moro em</small>Florianópolis, Brasil<br/>Natural de Recife, Pernambuco</div><div><small>Trabalhos</small><a href="/_alt/editorial/pt/sift/">REISift</a><a href="/_alt/editorial/pt/loadsmart/">Loadsmart</a><a href="/_alt/editorial/pt/cargosense/">CargoSense</a><a href="/_alt/editorial/pt/terranode/">TerraNode</a><a href="/_alt/editorial/pt/subjective/">Subjective</a></div><div><small>Páginas</small><a href="/">Home atual</a><a href="/_alt/editorial/pt/about/">Sobre</a><a href="/_alt/personal/">Alternativa: pessoal</a><a href="/_alt/line/">Alternativa: linha</a></div><div><small>Na rede</small><a href="https://www.linkedin.com/in/brunoleitelima/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/brunoleite" target="_blank" rel="noopener">Behance</a></div></div><div class="fine">© 2026 Bruno Leite</div></div></footer><script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('video:not([data-managed])'));
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? e.target.play().catch(function(){}) : e.target.pause(); });
+  }, { threshold: .25 });
+  vids.forEach(function (v) { io.observe(v); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    vids.forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){});
+    });
+  });
+})();
+
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ps = [].slice.call(document.querySelectorAll('.reveal'));
+  var words = [];
+  ps.forEach(function (p) {
+    var html = p.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    p.innerHTML = html;
+    words = words.concat([].slice.call(p.querySelectorAll('.w')));
+  });
+  if (reduce || !words.length) { words.forEach(function (w) { w.classList.add('on'); }); return; }
+  var box = ps[0].parentNode, tick = false;
+  function paint() {
+    tick = false;
+    var r = box.getBoundingClientRect();
+    var t = (innerHeight * .85 - r.top) / (r.height * .8 + innerHeight * .2);
+    var n = Math.round(Math.max(0, Math.min(1, t)) * words.length);
+    words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+})();
+
+(function () {
+  var strip = document.querySelector('.strip'), names = document.querySelector('.names');
+  if (!strip) return;
+  var vids = [].slice.call(strip.querySelectorAll('video'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    return;
+  }
+  var SPEED = 24, track = strip.querySelector('.strip-track'), btn = strip.querySelector('.marq-toggle');
+
+  function duplicate(t) {
+    var originals = [].slice.call(t.children);
+    if (!originals.length) return;
+    var a = originals[0].getBoundingClientRect(), b = originals[originals.length - 1].getBoundingClientRect();
+    var setW = (b.right - a.left) || 1;
+    var sets = Math.min(6, Math.max(1, Math.ceil(Math.max(innerWidth, screen.width) / setW)));
+    for (var i = 1; i < sets * 2; i++) originals.forEach(function (o) {
+      var c = o.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      if (c.matches('a')) c.tabIndex = -1;
+      t.appendChild(c);
+    });
+  }
+
+  if (names) {
+    var ul = names.querySelector('ul');
+    duplicate(ul);
+    var dur = function () { ul.style.setProperty('--dur', (ul.scrollWidth / 2 / SPEED) + 's'); };
+    dur(); addEventListener('resize', dur);
+    names.classList.add('is-marquee');
+  }
+
+  duplicate(track);
+  var half = track.scrollWidth / 2;
+  addEventListener('resize', function () { half = track.scrollWidth / 2; });
+  var x = -half, velocity = 0, dragging = false, startX = 0, startPos = 0, lastX = 0, lastT = 0;
+  var hovering = false, moved = false, paused = false, last = performance.now(), visible = true;
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    vids.forEach(function (v) { visible && !paused ? v.play().catch(function () {}) : v.pause(); });
+  }).observe(strip);
+  vids = [].slice.call(strip.querySelectorAll('video'));
+
+  function tick(now) {
+    var dt = Math.min(now - last, 100) / 1000;
+    last = now;
+    if (visible && !dragging) {
+      if (Math.abs(velocity) > 5) {
+        x += velocity * dt;
+        velocity *= Math.pow(0.04, dt);
+      } else {
+        velocity = 0;
+        if (!paused && !hovering && !strip.querySelector('.hc:focus-visible')) x += SPEED * dt;
+      }
+    }
+    if (half) { while (x > 0) x -= half; while (x <= -half) x += half; }
+    track.style.transform = 'translate3d(' + x + 'px,0,0)';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  strip.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || e.target.closest('.marq-toggle')) return;
+    dragging = true; moved = false; velocity = 0;
+    startX = lastX = e.clientX; startPos = x; lastT = e.timeStamp;
+  });
+  strip.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (!moved && Math.abs(e.clientX - startX) > 6) {
+      moved = true;
+      strip.classList.add('is-dragging');
+      try { strip.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    x = startPos + (e.clientX - startX);
+    var dt = (e.timeStamp - lastT) / 1000;
+    if (dt > 0) velocity = (e.clientX - lastX) / dt;
+    lastX = e.clientX; lastT = e.timeStamp;
+  });
+  function release(e) {
+    if (!dragging) return;
+    dragging = false;
+    strip.classList.remove('is-dragging');
+    if (e.timeStamp - lastT > 100) velocity = 0;
+    velocity = Math.max(-2500, Math.min(2500, velocity));
+  }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { strip.addEventListener(t, release); });
+  strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  strip.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hovering = false; });
+  strip.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  strip.addEventListener('focusin', function (e) {
+    var card = e.target.closest('.hc');
+    if (!card || !card.matches(':focus-visible')) return;
+    velocity = 0;
+    var items = [].slice.call(track.children);
+    x = -items.indexOf(card) * Math.min.apply(null, items.map(function (i) { return i.offsetWidth; }));
+  });
+
+  btn.addEventListener('click', function () {
+    paused = !paused;
+    btn.setAttribute('aria-pressed', paused);
+    btn.setAttribute('aria-label', paused ? 'Reproduzir as faixas em movimento' : 'Pausar as faixas em movimento');
+    if (names) names.classList.toggle('is-paused', paused);
+    vids.forEach(function (v) { paused ? v.pause() : v.play().catch(function () {}); });
+  });
+  strip.classList.add('is-draggable');
+})();
+</script><script>
+document.querySelectorAll('.lang a:not([aria-current])').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    var sw = a.parentNode;
+    sw.classList.toggle('pt'); sw.classList.toggle('en');
+    setTimeout(function () { location.href = a.href; }, 240);
+  });
+});
+</script></body></html>

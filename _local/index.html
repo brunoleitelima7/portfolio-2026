@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mirror status</title>
+<link rel="icon" href="/assets/media/69714a305494104e9be1d7fe_favicon.png"/>
+<link href="/assets/css/fonts.css" rel="stylesheet" type="text/css"/>
+<style>
+  :root {
+    --bg: #1d2124; --card: #262c31; --line: #353e47;
+    --text: #f2f4f5; --muted: rgba(242,244,245,.55);
+    --accent: #2ecc71; --warn: #e8b339;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 8vh 24px 12vh; }
+  .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+             color: var(--muted); margin: 0 0 12px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 14px; font-weight: 700; }
+  .lede { margin: 0 0 40px; color: var(--muted); line-height: 1.6; font-size: 15px; max-width: 62ch; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+  th { text-align: left; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+       color: var(--muted); font-weight: 500; padding: 0 12px 10px 0;
+       border-bottom: 1px solid var(--line); }
+  td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line);
+       font-size: 14px; vertical-align: top; }
+  td a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  td a:hover { color: var(--accent); border-color: var(--accent); }
+  td code { color: var(--muted); font-size: 12px; }
+  .tag { display: inline-block; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase;
+         border: 1px solid var(--line); border-radius: 99px; padding: 4px 9px; color: var(--muted);
+         white-space: nowrap; }
+  .tag.full { border-color: var(--accent); color: var(--accent); }
+  .tag.part { border-color: var(--warn); color: var(--warn); }
+
+  h2 { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase;
+       color: var(--muted); font-weight: 500; margin: 0 0 14px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  section { margin-bottom: 40px; }
+  section p { color: var(--muted); line-height: 1.65; font-size: 14px; margin: 0 0 10px; max-width: 62ch; }
+  section p a { color: var(--text); }
+  .miss { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Local mirror</p>
+  <h1>Mirror status</h1>
+  <p class="lede">
+    Four pages mirrored from brunoleite.webflow.io so the copy can be edited and
+    reviewed before anything goes back into Webflow, plus two case studies authored
+    here. They run entirely from disk and sit at the same paths the live site uses.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Page</th><th>Source</th><th>Edits</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/">Home</a></td>
+        <td><code>/</code></td>
+        <td><span class="tag part">Mechanical only</span></td>
+      </tr>
+      <tr>
+        <td><a href="/sobre">About</a></td>
+        <td><code>/sobre</code></td>
+        <td><span class="tag part">Mechanical only</span></td>
+      </tr>
+      <tr>
+        <td><a href="/work/loadsmart">Loadsmart</a></td>
+        <td><code>/work/loadsmart</code></td>
+        <td><span class="tag full">Interviewed</span></td>
+      </tr>
+      <tr>
+        <td><a href="/work/sift">Sift</a></td>
+        <td><code>/work/sift</code></td>
+        <td><span class="tag full">Interviewed</span></td>
+      </tr>
+      <tr>
+        <td><a href="/work/cargosense">CargoSense</a></td>
+        <td><code>authored here</code></td>
+        <td><span class="tag full">Built locally</span></td>
+      </tr>
+      <tr>
+        <td><a href="/work/terranode">TerraNode</a></td>
+        <td><code>authored here</code></td>
+        <td><span class="tag full">Built locally</span></td>
+      </tr>
+      <tr>
+        <td><a href="/work/subjective">Subjective</a></td>
+        <td><code>authored here</code></td>
+        <td><span class="tag full">Built locally</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section>
+    <h2>Rebuild</h2>
+    <pre><code>python3 tools/mirror.py</code></pre>
+    <pre><code>python3 tools/build_cargosense.py</code></pre>
+    <pre><code>python3 tools/build_terranode.py</code></pre>
+    <pre><code>python3 tools/build_subjective.py</code></pre>
+    <p>
+      The first re-fetches all four mirrored pages and re-applies the local edits
+      on top; files already downloaded are left alone, so a rebuild after a
+      republish only pulls what changed. The other two recompose the case
+      studies authored here rather than mirrored.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where the edits live</h2>
+    <p>
+      One module per page under <code>tools/</code>, each a list of exact old and
+      new strings. That list is also what to change by hand in Webflow. A pair
+      that stops matching halts the build rather than passing silently.
+    </p>
+    <p>Open questions are in <a href="/REVIEW.md">REVIEW.md</a>.</p>
+  </section>
+
+  <section>
+    <h2>Reference</h2>
+    <p>
+      <a href="/_ref/constructer-ai/">Constructer AI</a>, a case study by Maria
+      João Abrantes, mirrored from her site into <code>_ref/</code> to be read
+      offline. Not part of the portfolio and not linked from any page on it.
+      Rebuild with <code>python3 tools/mirror_reference.py</code>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Not mirrored</h2>
+    <p class="miss">
+      <code>/br/home</code> and <code>/br/about</code>, the Portuguese pages.
+      Links to them from the nav and footer will 404.
+    </p>
+  </section>
+
+</div>
+</body>
+</html>
