@@ -36,7 +36,7 @@ PROBLEM = ("Turn a monitoring product into one that produces evidence. A record 
            "custody broke, and in whose window, built on top of a scan that nobody is paid to perform.")
 META = [
     ("Role", "Sole designer, end to end"),
-    ("Responsibilities", "Research, IA, flows and UI, across both the mobile app and the web dashboard."),
+    ("Responsibilities", "Research, information architecture, flows and UI, across both the mobile app and the web dashboard."),
     ("Collaborators", "Engineering, firmware, ops, and client stakeholders."),
     ("Timeline", "About six months"),
 ]
@@ -45,20 +45,19 @@ QUESTIONS = [
     "“Live” was conditional. Some trucks had a signal. Most flights had none. The tracker logged "
     "everything internally and gave it up only when it found a connection, which usually meant "
     "someone at the destination physically recovered the device and read it with the app.",
-    "So the data wasn’t missing, only late. By the time it arrived the shipment was "
-    "already sitting on a dock, already fine or already ruined. Nothing about the "
-    "temperature curve could be changed by looking at it.",
-    "What could still be decided was who was responsible. When cargo arrives dead or "
-    "degraded, the argument skips the temperature and goes straight to where custody "
-    "broke, and in whose window.",
-    "And at both ends it depended on a warehouse worker with no stake in the outcome bothering to "
-    "scan a device.",
+    "So the data wasn’t missing, only late. By the time it answered the first question, what "
+    "happened to the cargo, the shipment was already sitting on a dock, already fine or already "
+    "ruined. Nothing about the temperature curve could be changed by looking at it.",
+    "What could still be decided was the second question: who was responsible. When cargo "
+    "arrives dead or degraded, the argument skips the temperature and goes straight to custody, "
+    "to who was holding it when it failed.",
+    "And at both ends, that record depended on a warehouse worker with no stake in the outcome "
+    "bothering to scan a device.",
 ]
 
-CONTEXT = ("I was the only designer, working end to end for about six months. I did the research, "
-           "the flows and the interface for both products, alongside the engineers building them, "
-           "the firmware team who set the limits on what a sensor could do, the ops staff who ran "
-           "shipments daily, and the clients whose cargo was at stake.")
+CONTEXT = ("I worked alongside the engineers building both products, the firmware team who set "
+           "the limits on what a sensor could do, the ops staff who ran shipments daily, and the "
+           "clients whose cargo was at stake. The people using the products fell into three groups.")
 USERS = [
     ("Warehouse workers", "At both origin and destination. On their feet, moving fast, and employed "
      "by whoever owned the building, not by our client. The app interrupted their actual job."),
@@ -87,21 +86,13 @@ LEAST_INVESTED = [
     "workers do both. They are fast, busy, usually employed by a third party, and indifferent to "
     "whether someone else can later prove their cargo stayed cold. Scanning a device is unpaid work "
     "in service of another company’s liability.",
-    "Ops already knew this. They had filed it as friction, annoying and low priority. "
-    "What changed was the argument, not the information. If the record is what clients "
-    "are paying for, a skipped scan means there is no product.",
+    "Ops already knew this. They had filed it as friction, annoying and low priority. I argued "
+    "it was the biggest risk in the product: if the record is what clients are paying for, a "
+    "skipped scan means there is no product.",
 ]
 
 DASHBOARD = ("The event timeline is the main column. The map and the temperature chart sit beside "
              "it, keyed to the same events.")
-POINTS = [
-    ("Events name a party", "“Overdue at BioRad Warehouse, Leipzig” names who was holding the cargo "
-     "when the clock ran out."),
-    ("One shared axis", "Temperature shares a time axis with the event track, so an excursion lands "
-     "inside a specific custodian’s window."),
-    ("The full spread", "Readings from every sensor plot as a spread, with no averaged line."),
-    ("Seal and send", "Finalize locks the record. Share sends it to the other side of the dispute."),
-]
 DECISIONS = [
     ("Every event names a party and a place", [
         "An event reads <em>Overdue at BioRad Warehouse, Leipzig</em>, flagged red, with "
@@ -130,7 +121,8 @@ MOCKUP_NOTE = ("Every screen here is a design mockup, so the counts and readings
 
 MOBILE = [
     "The mobile app had one job. Bind a physical sensor to a shipment before it left, and read it "
-    "when it arrived. Enter the HAWB, scan the sensor, associate the two, load the cargo.",
+    "when it arrived. Enter the HAWB (the house air waybill number), scan the sensor, associate "
+    "the two, load the cargo.",
     "This was a first build, so there was no existing flow to trim. The simplicity came "
     "from the journey map. Laying out every step from packing to receiving made one thing "
     "obvious. The pre-ship scan was the thinnest point in the chain, the moment with the "
@@ -143,8 +135,7 @@ MOBILE = [
     "browsing, no shipment list, no fields beyond the one number already in the worker’s hand.",
 ]
 LIMIT_OF_WORK = ("The same map showed the limit of that work. The scan wasn’t difficult. It was "
-                 "unrewarded, unpaid effort in service of another company’s liability, and no amount "
-                 "of interface quality creates a reason to care.")
+                 "unrewarded and unpaid, and no amount of interface quality creates a reason to care.")
 PROPOSAL = "So I proposed paying for it. A bonus fee to the workers performing the scans."
 AFTER = [
     "It was discussed during the trial phase. I left the project before launch, so I can’t tell you "
@@ -159,13 +150,12 @@ OUTCOME = ("Both products shipped. The mobile app for binding and recovering sen
            "tower dashboard for the record they produce. I’m not able to share client specifics "
            "beyond that.")
 OUTCOME_2 = ("I left before launch. I have no adoption figures, no compliance rate, no "
-             "claim-resolution data. The screens here are design mockups, so the numbers in them "
-             "are illustrative. I would rather show you that than dress up a prototype as "
-             "production evidence.")
+             "claim-resolution data.")
 MEASURES = [
     ("Pre-ship binding rate", "The share of shipments with a sensor correctly associated at origin. "
      "This one decides whether anything else matters, and it is what the bonus fee was aimed at."),
-    ("Recovery rate at destination", "A logged shipment nobody reads is a shipment nobody logged."),
+    ("Recovery rate at destination", "If nobody recovers and reads the sensor, the shipment has no "
+     "record."),
     ("Time to available record", "Measured from arrival. How late “late” actually is."),
     ("Attribution rate", "Of shipments sent to review, how many could be resolved to a responsible "
      "party from the record alone, without further investigation."),
@@ -179,7 +169,7 @@ FLOW = [
     ("cargosense-mobile-empty.jpg", "No sensors yet", "The app's home before any scan: an empty state "
      "whose only content points at the scan button"),
     ("cargosense-mobile-camera.jpg", "Scan", "The camera scanner, asking for the QR or bar code inside the frame"),
-    ("cargosense-mobile-bind.jpg", "HAWB and sensors", "A scanned HAWB and MAWB, with sensor serials "
+    ("cargosense-mobile-bind.jpg", "HAWB and sensors", "A scanned house and master air waybill (HAWB and MAWB), with sensor serials "
      "being added before the shipment starts"),
     ("cargosense-mobile-created.jpg", "Shipment created", "Shipment successfully created, with its "
      "route and the sensors bound to it"),
@@ -233,7 +223,7 @@ def build():
     a('<section class="wrap hero"><div><div class="crumb cs"><a href="/_alt/editorial/#work">Selected work</a>'
       '<span>/</span><span>Case 03/05</span></div>'
       '<h1>The record <em>was the product.</em></h1></div>'
-      '<div><p>Designing a cold-chain platform that turned out to be an evidence system.</p>'
+      '<div><p>Designing a sensor app and a control-tower dashboard for cold-chain shipments.</p>'
       '<a class="btn" href="#overview">Read the case<span>' + ARROW + '</span></a>'
       '<div class="meta"><span>Cold chain / IoT</span><span>About six months</span>'
       '<span>Sole designer</span></div></div></section>')
@@ -270,7 +260,7 @@ def build():
           '<div><b>%02d.</b><h3>%s</h3><p>%s</p></div>' % (i + 1, t, d)
           for i, (t, d) in enumerate(USERS)) + '</div>' +
       '<div class="two frames"><div><div class="frame t-cs">' +
-      img("cargosense-huds-list.jpg", "The organization HUDs list: each HUD named and described, with whether it shows a title and if it is active") + '</div><p class="cap">Organization HUDs: each one groups shipments for the control tower to watch.</p></div>'
+      img("cargosense-huds-list.jpg", "The organization HUDs list: each HUD named and described, with whether it shows a title and if it is active") + '</div><p class="cap">Organization HUDs (heads-up displays): each one groups shipments for the control tower to watch.</p></div>'
       '<div><div class="frame t-csl">' +
       img("cargosense-new-hud.jpg", "The New HUD modal: a name and description, a shipment status filter and a choice of stat buckets") + '</div><p class="cap">Creating a HUD: a status filter and up to four stat buckets.</p></div></div>' +
       '<p class="pull">' + FOCUS + '</p></section>')
@@ -298,9 +288,6 @@ def build():
       '<div class="full"><div class="frame wide t-cs">' +
       img("cargosense-shipment-detail.png", "Shipment detail view: event timeline in the main column, "
           "map and temperature chart keyed to the same events") + '</div></div>'
-      '<div class="steps four" style="margin-top:clamp(48px,6vw,80px)">' + ''.join(
-          '<div><b>%02d.</b><h3>%s</h3><p>%s</p></div>' % (i + 1, t, d)
-          for i, (t, d) in enumerate(POINTS)) + '</div>'
       '<div class="two text">' + ''.join(
           '<div><h3>%s</h3>%s</div>' % (t, paras(ps)) for t, ps in DECISIONS) + '</div>' +
       '<div class="two frames"><div><div class="frame t-cs">' +
@@ -309,9 +296,6 @@ def build():
       img("cargosense-event-selection.jpg", "A shipment detail with several events selected on its timeline, highlighted on the map and the chart") + '</div><p class="cap">Selecting events on a shipment’s timeline.</p></div></div>' +
       '<p class="cap" style="margin-top:clamp(32px,4vw,48px)">' + MOCKUP_NOTE + '</p></section>')
 
-    a('<section class="quote" style="margin-top:clamp(80px,10vw,150px)"><div '
-      'class="wrap"><p>Seal it, then hand it to the opposition: that is what you do with a '
-      'case file.</p><div class="label">What that makes it</div></div></section>')
 
     # ---- the public page
     a('<section class="wrap sec" id="public"><div class="label label--green">Outside the platform</div>'
