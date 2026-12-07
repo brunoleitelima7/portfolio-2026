@@ -300,6 +300,42 @@ STRIP_JS = """
 })();
 """
 
+# The three figures in the band count up from zero the first time the band comes into
+# view, staggered, each landing on its exact text ("1.5K", "$250K+", "18%"). Without
+# script, or with reduced motion, they simply show their final values.
+COUNT_JS = """
+(function () {
+  var nums = [].slice.call(document.querySelectorAll('.band .nums b'));
+  if (!nums.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var parts = nums.map(function (b) {
+    var m = b.textContent.match(/^(\\D*)(\\d+(?:[.,]\\d+)?)(.*)$/);
+    if (!m) return null;
+    var dec = m[2].match(/[.,](\\d+)$/);
+    return { b: b, pre: m[1], post: m[3], end: parseFloat(m[2].replace(',', '.')),
+             places: dec ? dec[1].length : 0, sep: dec ? m[2].charAt(m[2].length - dec[1].length - 1) : '.',
+             final: b.textContent };
+  }).filter(Boolean);
+  function show(p, v) { p.b.textContent = p.pre + v.toFixed(p.places).replace('.', p.sep) + p.post; }
+  parts.forEach(function (p) { show(p, 0); });
+  var io = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    var t0 = performance.now(), DUR = 1600, STAGGER = 140;
+    function frame(now) {
+      var running = false;
+      parts.forEach(function (p, i) {
+        var t = Math.min(1, Math.max(0, (now - t0 - i * STAGGER) / DUR));
+        if (t < 1) { running = true; show(p, p.end * (1 - Math.pow(1 - t, 4))); }
+        else p.b.textContent = p.final;
+      });
+      if (running) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }, { threshold: 0.5 });
+  io.observe(nums[0].closest('.nums'));
+})();
+"""
+
 ARROW = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 '
          '4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" '
          'stroke-linecap="square"/></svg>')
@@ -413,7 +449,6 @@ img, video { display: block; max-width: 100%; }
 .tn-terra { background: #CFC8B2; }
 .tn-subj { background: radial-gradient(120% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); }
 .tn-paper { background: var(--paper-2); }
-.strip.is-draggable 
 /* phone */
 .phone { --w: 160px; flex: none; width: var(--w); padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .158); background: #0d0d10; box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 40px 80px -30px rgba(18, 8, 60, .55), 0 14px 30px -14px rgba(0, 0, 0, .45); }
 .phone__screen { display: block; width: 100%; height: auto; aspect-ratio: 660 / 1433; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .125); background: #fff; }
@@ -769,7 +804,7 @@ def build_a():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STRIP_JS + '</script></body></html>')
+    a('<script>' + JS_A + STRIP_JS + COUNT_JS + '</script></body></html>')
     return ''.join(o)
 
 
