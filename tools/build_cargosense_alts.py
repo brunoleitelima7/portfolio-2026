@@ -174,6 +174,19 @@ LAST = ("Attribution rate matters most. Everything I designed was a bet that a "
         "whether the bet paid.")
 
 
+FLOW = [
+    ("cargosense-mobile-empty.jpg", "No sensors yet", "The app's home before any scan: an empty state "
+     "whose only content points at the scan button"),
+    ("cargosense-mobile-camera.jpg", "Scan", "The camera scanner, asking for the QR or bar code inside the frame"),
+    ("cargosense-mobile-bind.jpg", "HAWB and sensors", "A scanned HAWB and MAWB, with sensor serials "
+     "being added before the shipment starts"),
+    ("cargosense-mobile-created.jpg", "Shipment created", "Shipment successfully created, with its "
+     "route and the sensors bound to it"),
+]
+FLOW_CAP = ("The binding flow from the mobile design file: an empty home that points at the scan "
+            "button, the scanner, a HAWB with its sensor serials, and the created shipment.")
+
+
 CSS = CSS_LS + """
 /* CargoSense stages: a deep cold-chain teal for the dashboard, an icy mint for the phone. */
 .t-cs { background: radial-gradient(120% 100% at 50% 0%, #2F6E68 0%, #174240 60%, #0D2827 100%); color: #E7E7DB; }
@@ -196,7 +209,12 @@ CSS = CSS_LS + """
 .pub { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 24px); margin-top: clamp(40px, 5vw, 64px); }
 .pub .frame, .pub .dev-stage { height: 100%; }
 .pub .dev-stage .dev { --w: clamp(180px, 17vw, 250px); }
-@media (max-width: 767px) { .two.text, .two.frames, .pub { grid-template-columns: 1fr; } }
+.flow4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); margin-top: clamp(40px, 5vw, 64px); padding: clamp(28px, 4vw, 56px); }
+.flow4 figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; container-type: inline-size; }
+.flow4 .dev { --w: min(220px, 100cqw); }
+.flow4 figcaption { text-align: center; font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.flow4 figcaption small { display: block; margin-bottom: 4px; color: var(--mute); }
+@media (max-width: 767px) { .two.text, .two.frames, .pub { grid-template-columns: 1fr; } .flow4 { grid-template-columns: 1fr 1fr; } }
 """
 
 
@@ -315,6 +333,10 @@ def build():
               "Sensor button and an empty state pointing at it")) + '</div></div>'
       '<div class="case__meta"><span class="tag">One action per screen</span>'
       '<h3>Designed for the worst realistic conditions</h3>' + paras(MOBILE[1:]) + '</div></article>'
+      '<div class="flow4 t-csl">' + ''.join(
+          '<figure>' + phone(img(f, alt)) + '<figcaption><small>%02d</small>%s</figcaption></figure>'
+          % (i + 1, label) for i, (f, label, alt) in enumerate(FLOW)) + '</div>'
+      '<p class="cap">' + FLOW_CAP + '</p>'
       '<div class="sub-h top" style="margin-top:clamp(48px,6vw,80px);padding-bottom:0">'
       '<div><p style="margin:0 0 1em;font-size:17px;color:var(--ink-2)">' + LIMIT_OF_WORK + '</p>'
       '<p class="pull" style="margin:0"><small>The proposal</small>' + PROPOSAL + '</p></div>'
