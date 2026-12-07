@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A, write  # noqa: E402
 from build_loadsmart_alts import CSS as CSS_LS, img, paras, phone  # noqa: E402
+from cs_hero_hud import HUD_CSS, HUD_JS, hud_html  # noqa: E402
 
 DESC = ("CargoSense case study: designing a cold-chain platform that turned out to be an evidence "
         "system.")
@@ -187,7 +188,7 @@ FLOW_CAP = ("The binding flow from the mobile design file: an empty home that po
             "button, the scanner, a HAWB with its sensor serials, and the created shipment.")
 
 
-CSS = CSS_LS + """
+CSS = CSS_LS + HUD_CSS + """
 /* CargoSense stages: a deep cold-chain teal for the dashboard, an icy mint for the phone. */
 .t-cs { background: radial-gradient(120% 100% at 50% 0%, #2F6E68 0%, #174240 60%, #0D2827 100%); color: #E7E7DB; }
 .t-csl { background: radial-gradient(110% 100% at 50% 0%, #EEF8F6 0%, #D3ECE7 62%, #BBDFD8 100%); }
@@ -237,8 +238,9 @@ def build():
       '<div class="meta"><span>Cold chain / IoT</span><span>About six months</span>'
       '<span>Sole designer</span></div></div></section>')
     a('<div class="hero-shot t-cs">' +
-      img("cargosense-hud-map.png", "CargoSense fleet view showing active shipments on a map, with "
-          "counts for shipments in review and being triaged", lazy=False) + '</div>')
+      hud_html("CargoSense fleet view showing active shipments on a map, with "
+               "counts for shipments in review and being triaged",
+               "/assets/media/cargosense-hud-basemap.jpg") + '</div>')
 
     # ---- overview
     a('<section class="wrap ov" id="overview"><div>'
@@ -369,7 +371,7 @@ def build():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + '</script></body></html>')
+    a('<script>' + JS_A + HUD_JS + '</script></body></html>')
     return ''.join(o)
 
 
