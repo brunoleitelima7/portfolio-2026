@@ -10,11 +10,14 @@ a custom domain. The Pages workflow passes the value GitHub reports.
 
 On the way it drops what only makes sense next to the other versions here:
 the footer links to the Webflow pages and the alternative homepages, the
-"(alt: editorial)" in titles and the noindex. Only the assets the pages use
-are copied. Links that would still point outside the editorial set fail the
+"(alt: editorial)" in titles and the noindex. Each page gets Open Graph and
+Twitter tags for link previews, pointing at its share image from
+tools/render_og.py (assets/media/og/). Only the assets the pages use are
+copied. Links that would still point outside the editorial set fail the
 build instead of shipping broken.
 """
 import argparse
+import html as H
 import os
 import re
 import shutil
@@ -22,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import ROOT  # noqa: E402
+from render_og import og_name  # noqa: E402
 
 SRC = os.path.join(ROOT, "_alt", "editorial")
 ED = "/_alt/editorial/"
@@ -48,7 +52,35 @@ def footer(doc):
     return re.sub(r"<div><small>(Pages|Páginas)</small>(.*?)</div>", pages, doc)
 
 
-def page(doc, pt, base):
+def share_tags(doc, rel, url):
+    """Link preview tags: the page's title, description and share image, as absolute URLs."""
+    title = H.escape(H.unescape(re.search(r"<title>([^<]*)</title>", doc).group(1)), quote=True)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', doc).group(1)  # already an attribute
+    page_url = url + "/" + rel.replace("index.html", "").replace(os.sep, "/")
+    image = "%s/assets/media/og/%s.jpg" % (url, og_name(rel))
+    pt = rel.startswith("pt" + os.sep)
+    tags = [
+        '<link rel="canonical" href="%s"/>' % page_url,
+        '<meta property="og:type" content="website"/>',
+        '<meta property="og:site_name" content="Bruno Leite"/>',
+        '<meta property="og:locale" content="%s"/>' % ("pt_BR" if pt else "en_US"),
+        '<meta property="og:title" content="%s"/>' % title,
+        '<meta property="og:description" content="%s"/>' % desc,
+        '<meta property="og:url" content="%s"/>' % page_url,
+        '<meta property="og:image" content="%s"/>' % image,
+        '<meta property="og:image:width" content="1200"/>',
+        '<meta property="og:image:height" content="630"/>',
+        '<meta property="og:image:alt" content="%s"/>' % title,
+        '<meta name="twitter:card" content="summary_large_image"/>',
+        '<meta name="twitter:title" content="%s"/>' % title,
+        '<meta name="twitter:description" content="%s"/>' % desc,
+        '<meta name="twitter:image" content="%s"/>' % image,
+    ]
+    return doc.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+
+
+def page(doc, rel, base, url):
+    pt = rel.startswith("pt" + os.sep)
     doc = footer(doc)
     home = ED + ("pt/" if pt else "")
     doc = doc.replace('href="/"', 'href="%s"' % home)
@@ -58,7 +90,8 @@ def page(doc, pt, base):
     if stray:
         raise SystemExit("links outside the editorial site: %s" % ", ".join(stray))
     doc = doc.replace(ED, base + "/")
-    return ASSET.sub(lambda m: base + m.group(0), doc)
+    doc = ASSET.sub(lambda m: base + m.group(0), doc)
+    return share_tags(doc, rel, url)
 
 
 def css_assets(rel, seen):
@@ -78,9 +111,12 @@ def css_assets(rel, seen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="", help="path the site is served under, e.g. /portfolio-2026")
+    ap.add_argument("--url", default="", help="the site's absolute URL, for link previews; "
+                    "defaults to localhost:4321 plus --base")
     ap.add_argument("--out", default="_site")
     args = ap.parse_args()
     base = args.base.rstrip("/")
+    url = (args.url or "http://localhost:4321" + base).rstrip("/")
     out = os.path.join(ROOT, args.out)
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -92,13 +128,15 @@ def main():
             continue
         rel = os.path.relpath(os.path.join(d, "index.html"), SRC)
         doc = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+        og = "/assets/media/og/%s.jpg" % og_name(rel)
+        assets.add(og)
         for a in ASSET.findall(doc):
             assets.add(a)
             if a.endswith(".css"):
                 css_assets(a, assets)
         dest = os.path.join(out, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        open(dest, "w", encoding="utf-8").write(page(doc, rel.startswith("pt" + os.sep), base))
+        open(dest, "w", encoding="utf-8").write(page(doc, rel, base, url))
         pages += 1
 
     missing = []

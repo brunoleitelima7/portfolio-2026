@@ -28,8 +28,11 @@ Every push to `main` runs `.github/workflows/pages.yml`, which calls
 `tools/build_pages.py`. That script takes `_alt/editorial/` as committed and
 moves it to the site root. It also rewrites the paths for the `/portfolio-2026`
 base, drops the footer links to the Webflow pages and the alternative homepages,
-and copies only the assets the pages use. So rebuild and commit the editorial
-pages before pushing. To check the published copy locally:
+and copies only the assets the pages use. It also adds the link preview tags
+(Open Graph, Twitter), pointing each page at its share image in
+`assets/media/og/`. `python3 tools/render_og.py` renders those images from each
+page's hero, so run it again when a hero changes. Rebuild and commit the
+editorial pages before pushing. To check the published copy locally:
 
 ```bash
 python3 tools/build_pages.py --base /_site --out _site

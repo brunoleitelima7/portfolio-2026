@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v5
       - id: pages
         uses: actions/configure-pages@v5
-      - run: python3 tools/build_pages.py --base "${{ steps.pages.outputs.base_path }}" --out _site
+      - run: python3 tools/build_pages.py --base "${{ steps.pages.outputs.base_path }}" --url "${{ steps.pages.outputs.base_url }}" --out _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
