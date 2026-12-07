@@ -46,7 +46,6 @@ img, video { display: block; max-width: 100%; }
 .names ul { display: flex; width: max-content; margin: 0; padding: 0; }
 .names li { flex: 0 0 auto; list-style: none; padding: 26px clamp(40px, 5vw, 80px); font-weight: 700; font-size: 20px; letter-spacing: -.02em; color: var(--mute); border-right: 1px solid var(--line); white-space: nowrap; }
 .names.is-marquee ul { animation: names-roll var(--dur, 60s) linear infinite; }
-.names.is-paused ul { animation-play-state: paused; }
 @keyframes names-roll { to { transform: translateX(-50%); } }
 
 /* image strip: square cards rolling left to right; hover stops it and opens a card to 4:3 */
@@ -84,15 +83,7 @@ img, video { display: block; max-width: 100%; }
 .tn-terra { background: #CFC8B2; }
 .tn-subj { background: radial-gradient(120% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); }
 .tn-paper { background: var(--paper-2); }
-.marq-toggle { position: absolute; top: 0; left: 50%; z-index: 5; display: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transform: translate(-50%, -50%); transition: background-color .2s; }
-.marq-toggle::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
-.marq-toggle:hover { background: var(--paper-2); }
-.marq-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.marq-toggle svg { width: 12px; height: 12px; }
-.marq-toggle .play, .marq-toggle[aria-pressed="true"] .pause { display: none; }
-.marq-toggle[aria-pressed="true"] .play { display: block; }
-.strip.is-draggable .marq-toggle { display: grid; }
-
+.strip.is-draggable 
 /* phone */
 .phone { --w: 160px; flex: none; width: var(--w); padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .158); background: #0d0d10; box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 40px 80px -30px rgba(18, 8, 60, .55), 0 14px 30px -14px rgba(0, 0, 0, .45); }
 .phone__screen { display: block; width: 100%; height: auto; aspect-ratio: 660 / 1433; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .125); background: #fff; }

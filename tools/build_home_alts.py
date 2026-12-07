@@ -154,7 +154,7 @@ STRIP = [
     ("/work/sift", "REISift · Records", "", "photo", (M + "sift-photo-desk.jpg", "50% 40%")),
     ("/work/subjective", "Subjective · Onboarding", "subj", "clip", ""),
     ("/work/loadsmart", "Loadsmart · Load detail", "paper", "shot", M + "696fb92cf41f7fbf75ff988b_a8b451a75d6deaa3a335904fc69bcce8_Loadboard---Load-Detail-p-800.png"),
-    ("/work/cargosense", "CargoSense · Live map", "", "photo", (M + "cargosense-photo-warehouse.jpg", "56% 50%")),
+    ("/work/cargosense", "CargoSense · Live map", "", "photo", (M + "cargosense-photo-hangar.jpg", "50% 62%")),
     ("/work/terranode", "TerraNode · Field app", "terra", "raw", [M + "terranode-mobile-collect.png", M + "terranode-mobile-sync.png"]),
     ("/work/sift", "REISift · Siftline", "paper", "shot", M + "696bdc113489ad8363e3dfa9_Ui-Siftline-Board-p-800.png"),
     ("/work/loadsmart", "Loadsmart · Load board", "", "photo", (M + "loadsmart-photo-cab.jpg", "50% 45%")),
@@ -167,10 +167,6 @@ STRIP = [
     ("/work/cargosense", "CargoSense · Shipment", "cargo", "shot", M + "cargosense-shipment-detail.png"),
     ("/work/terranode", "TerraNode · Form builder", "paper", "shot", M + "terranode-form-builder.jpg"),
 ]
-
-PAUSE = '<svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>'
-PLAY = '<svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z" fill="currentColor"/></svg>'
-
 
 def strip():
     cards = []
@@ -193,13 +189,12 @@ def strip():
                      '<div class="hc-m ' + kind + (' tn-' + tone if tone else '') + '">' + inner + '</div>'
                      '<span class="hc-tag" aria-hidden="true">' + tag + '</span></a>')
     return ('<div class="strip" role="region" aria-label="Selected screens from the case studies">'
-            '<button class="marq-toggle" type="button" aria-pressed="false" aria-label="Pause the moving strips">'
-            + PAUSE + PLAY + '</button><div class="strip-track">' + ''.join(cards) + '</div></div>')
+            '<div class="strip-track">' + ''.join(cards) + '</div></div>')
 
 
 # Both strips roll at the same speed: the names right to left on a CSS animation, the
 # image strip left to right by script so it can be grabbed and flung. Hover or focus
-# stops the image strip; one button pauses both. Copies are hidden from screen readers.
+# stops the image strip. Copies are hidden from screen readers.
 STRIP_JS = """
 (function () {
   var strip = document.querySelector('.strip'), names = document.querySelector('.names');
@@ -209,7 +204,7 @@ STRIP_JS = """
     vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
     return;
   }
-  var SPEED = 24, track = strip.querySelector('.strip-track'), btn = strip.querySelector('.marq-toggle');
+  var SPEED = 24, track = strip.querySelector('.strip-track');
 
   function duplicate(t) {
     var originals = [].slice.call(t.children);
@@ -237,11 +232,11 @@ STRIP_JS = """
   var half = track.scrollWidth / 2;
   addEventListener('resize', function () { half = track.scrollWidth / 2; });
   var x = -half, velocity = 0, dragging = false, startX = 0, startPos = 0, lastX = 0, lastT = 0;
-  var hovering = false, moved = false, paused = false, last = performance.now(), visible = true;
+  var hovering = false, moved = false, last = performance.now(), visible = true;
 
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
-    vids.forEach(function (v) { visible && !paused ? v.play().catch(function () {}) : v.pause(); });
+    vids.forEach(function (v) { visible ? v.play().catch(function () {}) : v.pause(); });
   }).observe(strip);
   vids = [].slice.call(strip.querySelectorAll('video'));
 
@@ -254,7 +249,7 @@ STRIP_JS = """
         velocity *= Math.pow(0.04, dt);
       } else {
         velocity = 0;
-        if (!paused && !hovering && !strip.querySelector('.hc:focus-visible')) x += SPEED * dt;
+        if (!hovering && !strip.querySelector('.hc:focus-visible')) x += SPEED * dt;
       }
     }
     if (half) { while (x > 0) x -= half; while (x <= -half) x += half; }
@@ -264,7 +259,7 @@ STRIP_JS = """
   requestAnimationFrame(tick);
 
   strip.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || e.target.closest('.marq-toggle')) return;
+    if (e.button !== 0) return;
     dragging = true; moved = false; velocity = 0;
     startX = lastX = e.clientX; startPos = x; lastT = e.timeStamp;
   });
@@ -300,13 +295,6 @@ STRIP_JS = """
     x = -items.indexOf(card) * Math.min.apply(null, items.map(function (i) { return i.offsetWidth; }));
   });
 
-  btn.addEventListener('click', function () {
-    paused = !paused;
-    btn.setAttribute('aria-pressed', paused);
-    btn.setAttribute('aria-label', paused ? 'Play the moving strips' : 'Pause the moving strips');
-    if (names) names.classList.toggle('is-paused', paused);
-    vids.forEach(function (v) { paused ? v.pause() : v.play().catch(function () {}); });
-  });
   strip.classList.add('is-draggable');
 })();
 """
@@ -387,7 +375,6 @@ img, video { display: block; max-width: 100%; }
 .names ul { display: flex; width: max-content; margin: 0; padding: 0; }
 .names li { flex: 0 0 auto; list-style: none; padding: 26px clamp(40px, 5vw, 80px); font-weight: 700; font-size: 20px; letter-spacing: -.02em; color: var(--mute); border-right: 1px solid var(--line); white-space: nowrap; }
 .names.is-marquee ul { animation: names-roll var(--dur, 60s) linear infinite; }
-.names.is-paused ul { animation-play-state: paused; }
 @keyframes names-roll { to { transform: translateX(-50%); } }
 
 /* image strip: square cards rolling left to right; hover stops it and opens a card to 4:3 */
@@ -425,15 +412,7 @@ img, video { display: block; max-width: 100%; }
 .tn-terra { background: #CFC8B2; }
 .tn-subj { background: radial-gradient(120% 90% at 50% 0%, #8379FD 0%, #4B3FD8 55%, #1F1773 100%); }
 .tn-paper { background: var(--paper-2); }
-.marq-toggle { position: absolute; top: 0; left: 50%; z-index: 5; display: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transform: translate(-50%, -50%); transition: background-color .2s; }
-.marq-toggle::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
-.marq-toggle:hover { background: var(--paper-2); }
-.marq-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.marq-toggle svg { width: 12px; height: 12px; }
-.marq-toggle .play, .marq-toggle[aria-pressed="true"] .pause { display: none; }
-.marq-toggle[aria-pressed="true"] .play { display: block; }
-.strip.is-draggable .marq-toggle { display: grid; }
-
+.strip.is-draggable 
 /* phone */
 .phone { --w: 160px; flex: none; width: var(--w); padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .158); background: #0d0d10; box-shadow: inset 0 0 0 1.5px #2c2c31, inset 0 0 0 3px #0d0d10, 0 40px 80px -30px rgba(18, 8, 60, .55), 0 14px 30px -14px rgba(0, 0, 0, .45); }
 .phone__screen { display: block; width: 100%; height: auto; aspect-ratio: 660 / 1433; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .125); background: #fff; }

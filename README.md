@@ -152,8 +152,7 @@ are not linked from the site.
   Under the hero, the names roll one way and a strip of fifteen images from
   the five case studies rolls the other, as on Manna: four photographed
   mockups (`assets/media/*-photo-*.jpg`) between screens and phone frames. Hovering stops the strip
-  and opens a card from square to 4:3, you can drag it, and one button pauses
-  both. Its screens are the `STRIP` list in `tools/build_home_alts.py`.
+  and opens a card from square to 4:3, and you can drag it. Its screens are the `STRIP` list in `tools/build_home_alts.py`.
 - http://localhost:4321/_alt/personal/ after hiartem.com: a black hero with
   tilted cards, a narrow column, a dial for how you work, and your career told
   as a short story.
