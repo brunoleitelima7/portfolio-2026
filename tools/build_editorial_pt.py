@@ -27,6 +27,11 @@ from build_home_alts import ROOT, add_lang_switch  # noqa: E402
 PAGES = ["home", "sift", "loadsmart", "cargosense", "terranode", "subjective", "about"]
 I18N = os.path.join(ROOT, "i18n", "pt-BR")
 ATTRS = ("alt", "aria-label", "title", "placeholder")
+# Images with English set in the picture, and their Portuguese versions
+# (tools/render_cs_card.py makes the CargoSense card's).
+MEDIA = {
+    "/assets/media/cargosense-hud-card.jpg": "/assets/media/cargosense-hud-card-pt.jpg",
+}
 
 
 def src_rel(page):
@@ -139,6 +144,8 @@ def build():
         for en in script_strings(doc):
             if tr.get(en):
                 doc = doc.replace("'%s'" % en, "'%s'" % tr[en].replace("'", "\\'")).replace('"%s"' % en, '"%s"' % tr[en])
+        for en, pt in MEDIA.items():
+            doc = doc.replace('"%s"' % en, '"%s"' % pt)
         doc = doc.replace('<html lang="en"', '<html lang="pt-BR"', 1)
         doc = re.sub(r'href="/_alt/editorial/(?!pt/)', 'href="/_alt/editorial/pt/', doc)
         out = out_rel(page)
