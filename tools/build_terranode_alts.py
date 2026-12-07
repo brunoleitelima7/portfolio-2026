@@ -32,8 +32,8 @@ OVERVIEW = [
     "Three surfaces: a web app for the people who configure the work, an Android app for the "
     "people who do it, an API for the people who automate around both.",
 ]
-PROBLEM = ("Screens that behave like a live map. Find a way to specify an interface that can be "
-           "run and tested, and that cannot drift from what ships.")
+PROBLEM = ("Find a way to specify an interface that can be run and tested, and that cannot drift "
+           "from what ships.")
 META = [
     ("Role", "Product designer. Design and front-end implementation."),
     ("Responsibilities", "Design system, web app, field app. Designs ship as code."),
@@ -57,39 +57,36 @@ SURFACES = [
      "in QGIS."),
 ]
 TWO_ENGINEERS = ("With two engineers, any design that needed translating into code would wait. So I "
-                 "stopped handing work over and started landing it: 242 of the web repository’s 567 "
-                 "commits are mine, and 44 of the Android app’s 201.")
+                 "stopped handing work over and started landing it myself.")
 
-MOCKS = ("A mock is a working screen built from the product’s own design system, on fixture "
+MOCKS = ("A mock is a working screen built from the product’s own design system, on sample "
          "data: the same components the app ships, the same tokens, the same MapLibre engine "
          "on the same basemaps. Six exist so far.")
 RULES = [
     ("The map is the proof", "Every control repaints MapLibre. One that changes nothing is "
      "visible as such."),
-    ("The numbers agree", "Counts and chart geometry are tested helpers, so the tab and the donut "
-     "cannot disagree."),
-    ("The hard cases get built", "A switcher runs the layer picker through an empty org, a failed "
-     "connection, a slow network."),
-    ("The baseline is measured", "A script measures the screen in the browser and checks it "
-     "against a stored baseline."),
+    ("The numbers agree", "Counts and charts come from the same tested code, so the tab’s number "
+     "and the donut chart cannot disagree."),
+    ("The hard cases get built", "A state switcher shows the layer picker with an empty "
+     "organization, a failed connection and a slow network."),
+    ("The baseline is measured", "A script measures the screen’s layout in the browser and "
+     "checks it against a stored baseline."),
 ]
-SOURCE = ("Each one carries a <em>SOURCE.md</em>: what diverged from the design, the decisions "
+SOURCE = ("Each one carries a notes file, <em>SOURCE.md</em>: what diverged from the design, the decisions "
           "taken, the open questions, the API it would need.")
-SOURCE_2 = ["The styling screen’s runs to 742 lines, because it is the only place that reasoning "
+SOURCE_2 = ["The styling screen’s notes run to 742 lines, because it is the only place that reasoning "
             "exists.",
             "Then the mock gets deleted once its screen ships. Two versions of one interaction "
             "drift, and the mock is the one nobody re-checks."]
-MOCKS_CAP = ("The form builder, argued out as a mock before anyone wrote a query. Underneath it, a "
-             "thirty-seven component design system with generated tokens and a dark theme that "
-             "reaches the basemap.")
+MOCKS_CAP = ("The form builder, argued out as a mock before anyone wrote a query. Underneath it, the "
+             "design system, with generated tokens and a dark theme that reaches the basemap.")
 
 FINDING_CAP = "Twenty-seven classes drawn from one field, repainting live as the panel is edited."
 SCOPE = ("Click a feature and the inspector asks what the change reaches: this feature, its class, "
          "or the layer. On a canvas a color picker is a color picker. On a live map with "
          "twenty-seven classes, clicking one polygon is ambiguous.")
-NOWHERE = ["The style recipe holds a single symbol, a categorized classification or a graduated "
-           "one. It has no room for an exception.",
-           "So a designer found a backend gap in a screen nobody had built yet."]
+NOWHERE = ["The layer’s style holds a single symbol, a categorized classification or a graduated "
+           "one. It has no room for an exception."]
 
 FIELD = ("The backend compiles the form, so what to ask was settled. The design question was "
          "how to walk someone through thirty-one questions while they stand on the shoulder of "
@@ -98,12 +95,13 @@ FIELD_2 = ("A section to a screen, or one question to a screen? I could not tell
            "both shipped, derived from one schema, so they provably ask the same thirty-one "
            "questions and any difference a collector notices is the walk.")
 FIXES = [
-    ("A lone question owns the page", "Type, inset, corner and touch target read from one scale "
-     "with two values: the card’s, and the page’s."),
+    ("A lone question owns the page", "Text size, padding, corner radius and tap area all come from "
+     "one scale with two steps: one for a card, one for a full page."),
     ("A switch cannot say “unanswered”", "Alone on a page, a boolean offers both answers. A switch "
-     "at Não reads the same whether it was chosen or never touched."),
-    ("An arbitrary cap", "Six options hid in a menu while eight checkboxes sat open. The line was a "
-     "constant: five. It became a judgment about room."),
+     "set to No reads the same whether it was chosen or never touched."),
+    ("An arbitrary cap", "A fixed cut-off of five decided when options went into a menu, which hid six "
+     "options on one screen while eight checkboxes sat open on another. Now the room on the screen "
+     "decides."),
     ("A failed send looked like a dead button", "A refused send left the count unchanged, so the "
      "bar redrew itself identical. Now it says so, in red, with the retry beside it."),
 ]
@@ -123,7 +121,7 @@ MEASURES = [
     ("Gaps found before build", "The inspector found a hole in the data model inside a screen "
      "nobody had built. That should be countable, not anecdotal."),
 ]
-LAST = "The last one tests everything on this page: one good catch proves little, and a count would settle it."
+LAST = "One catch proves little; a count would show whether mocks find gaps reliably."
 
 
 def rec(name, label):
@@ -230,10 +228,6 @@ def build():
       '<p class="pull" style="margin:0">' + SOURCE + '</p><div>' + paras(SOURCE_2, "margin:0 0 1em;font-size:17px;color:var(--ink-2)") +
       '</div></div></section>')
 
-    a('<section class="quote" style="margin-top:clamp(80px,10vw,150px)"><div '
-      'class="wrap"><p>With a mock, the design has already been tested by running '
-      'it.</p><div class="label">Why it pays</div></div></section>')
-
     # ---- the finding
     a('<section class="wrap sec" id="finding"><div class="label label--green">The finding</div>'
       '<div class="sec-head"><h2>What the live map said <em>that a canvas could not.</em></h2>'
@@ -255,7 +249,7 @@ def build():
           "form’s questions in cards, with Salvar Ponto pinned at the bottom") +
       img("terranode-mobile-sync.png", "The field app’s sync screen: a progress ring, points listed "
           "by project with their state, and a bar showing how many are pending") + '</div>'
-      '<p class="cap">Collecting a point, and the send that has to explain itself.</p></div>'
+      '<p class="cap">Collecting a point, and the sync screen, which now explains a failed send.</p></div>'
       '<div class="case__meta"><span class="tag">Two walks, one schema</span>'
       '<h3>A section to a screen, or one question to a screen?</h3>'
       '<p>' + FIELD_2.split("? ", 1)[1] + '</p></div></article>'
