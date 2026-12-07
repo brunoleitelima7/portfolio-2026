@@ -22,7 +22,9 @@ ORIGIN = (671, 459)                         # Kansas City
 DEST = (1201, 126)                          # Québec
 ROUTE = "M671 459Q790 170 1201 126"
 MAP_H = 880                                 # the map card; the stats bar fills the rest
-CARD = "M0 0H1400V%dA50 50 0 0 1 1350 %dH50A50 50 0 0 1 0 %dZ" % (MAP_H - 50, MAP_H, MAP_H - 50)
+R = 32                                      # one corner radius for the card and the outer frame
+CARD = "M0 0H1400V%dA%d %d 0 0 1 %d %dH%dA%d %d 0 0 1 0 %dZ" % (
+    MAP_H - R, R, R, 1400 - R, MAP_H, R, R, R, MAP_H - R)
 
 # Material Icons "flight" and "local_shipping" (Apache 2.0), on a 24px grid.
 PLANE = ("M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 "
@@ -117,7 +119,8 @@ HUD_CSS = """
 /* The animated fleet HUD in the hero (tools/cs_hero_hud.py). Unlike the other
    heroes it shows whole, stats bar included, so the stage grows to fit it. */
 .hero-shot.t-cs { height: auto; padding-bottom: clamp(40px, 6vw, 96px); }
-.hero-shot .hud { width: min(1100px, 100%); margin: 0 auto; aspect-ratio: 1400 / 1000; border-radius: 12px;
+.hero-shot .hud { width: min(1100px, 100%); margin: 0 auto; aspect-ratio: 1400 / 1000;
+  border-radius: """ + "%.4g%% / %.4g%%" % (R / 14, R / 10) + """;  /* R in viewBox units, so it scales with the card */
   overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7); }
 .hud svg { display: block; width: 100%; height: 100%; }
 .hud text { font-family: inherit; }
