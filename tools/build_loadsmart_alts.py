@@ -17,8 +17,9 @@ from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A  # noqa:
 from build_subjective_alts import CSS_E, STORY_JS, write  # noqa: E402
 
 M = "/assets/media/"
-DESC = ("Carrier Loadboard: Loadsmart's redesign. Replacing a phone call with a better "
-        "experience for carriers booking freight.")
+DESC = ("Replacing a phone call with a better experience: a redesign of Loadsmart’s carrier "
+        "load board that moved bookings from phone calls into the app.")
+HERO = ("A redesign of Loadsmart’s carrier load board that moved bookings from phone calls into the app, taking conversion from under 5% to 18%.")
 
 # --------------------------------------------------------------------------
 # Copy, from work/loadsmart/index.html
@@ -49,25 +50,25 @@ META = [
     ("Timeline", "Nov 19 - Jun 20"),
 ]
 
-BEFORE = ("Our loadboard was a very feature-dry application. Carriers could log in, view and "
+BEFORE = ("Our load board was a very feature-dry application. Carriers could log in, view and "
           "filter a list of loads, and accept one. Nothing more. While it served its basic "
           "purpose, it lacked the depth needed to drive engagement and traction. Carriers would "
-          "<strong>often</strong> visit the loadboard, <strong>eye</strong> some loads, and then "
+          "<strong>often</strong> visit the load board, <strong>eye</strong> some loads, and then "
           "call a sales rep to negotiate the load or maybe be offered another one.")
 USER_NEED = ("Carriers need a self-service experience that gives them the confidence and "
              "capability to evaluate and book loads without relying on sales reps.")
-BUSINESS_NEED = ("In order to scale digitally, the company needed carriers to browse and book "
-                 "loads entirely through the loadboard.")
+BUSINESS_NEED = ("To scale digitally, the company needed carriers to browse and book loads "
+                 "entirely through the load board.")
 PROBLEM = [
-    "Carriers were not booking loads through the loadboard because the experience was too "
+    "Carriers were not booking loads through the load board because the experience was too "
     "shallow. Without detailed information or negotiation tools, carriers would browse and then "
     "call a sales rep to finalize.",
     "This dependency on human intervention undermined the company’s ability to scale digitally.",
 ]
 
-RESEARCH = ("I reviewed several platforms to identify best practices for Load browsing, booking, "
-            "onboarding and mobile experience, focusing on 100% online experiences, load details "
-            "information grouping and ease of use.")
+RESEARCH = ("I reviewed several platforms to identify best practices for load browsing, booking, "
+            "onboarding and the mobile experience, focusing on fully online booking, how load "
+            "details were grouped, and ease of use.")
 QUESTIONS = [
     ("Load details", "What essential details should shippers provide to make booking a "
      "question-free experience?"),
@@ -121,19 +122,18 @@ JOURNEY_2 = ("The map made the pattern hard to miss. Every step that carried rea
 JOURNEY_3 = ("Two reasons came up in almost every interview. Paraphrasing: my rep knows my usual "
              "lanes and finds me a backhaul, and I would rather deal with a person.")
 INSIGHTS = [
-    ("Personal bonds first", "Carriers build relationships with sales reps from day one. Their first experience of "
-                             "the platform is onboarding, which makes the rep their main point of contact."),
+    ("Personal bonds first", "Carriers build relationships with sales reps from day one. "
+     "Onboarding ran through a rep, so that rep became their main point of contact."),
     ("Small asks, big value", "Carriers often negotiate small rate changes, but what they value most is what reps "
                               "offer in return: connecting loads or return hauls that make the trip worthwhile."),
-    ("Thick as thieves", "Sales reps learn carrier preferences over time. They proactively offer "
+    ("Reps know your lanes", "Sales reps learn carrier preferences over time. They proactively offer "
      "loads on preferred lanes, sometimes before the carrier even searches."),
     ("The app gets skipped", "Carriers skip the app entirely. Limited features and less load "
      "information than a phone call make it easier to just call their rep."),
 ]
 
 IDEATION = ("Using insights from the competitive analysis and journey mapping sessions, I defined "
-            "three core themes to guide the design. These principles shaped a new carrier "
-            "experience that brings the best of our sales team into a fully digital platform.")
+            "three core themes to guide the design.")
 PRINCIPLES = [
     ("The app as your rep", "It feels like a dedicated sales rep in your pocket. It learns your preferences, "
                             "suggests relevant loads, and guides you through every step without a phone call."),
@@ -142,36 +142,35 @@ PRINCIPLES = [
 ]
 JOURNEY_STEPS = [
     ("Onboarding", "User-friendly, 100% digital sign-up. No paperwork, no waiting."),
-    ("Preferred Lanes", "Carriers set preferred lanes and get notified when matching loads "
+    ("Preferred lanes", "Carriers set preferred lanes and get notified when matching loads "
      "appear."),
     ("Booking", "See a load and book it instantly, or place a bid and get a quick response."),
     ("Tracking", "Real-time notifications keep carriers updated on every booking status."),
 ]
-IDEATION_END = ("These ideas shaped the designs we tested next. The goal: make the app as helpful "
-                "as a good sales rep.")
+IDEATION_END = "These became the designs we tested next."
 
-TESTING = ("Before moving to development, we needed to validate the concepts with real users. "
-           "This meant finding creative ways to reach carriers and test complex features without "
-           "heavy engineering investment.")
+TESTING = ("Before development, I had to get the concepts in front of real carriers, and test "
+           "the riskiest one, bidding, without building the pricing algorithm behind it.")
 REACH = [
     "Carriers were the hardest users to reach, because they’re almost always driving. "
     "Testing prototypes only with dispatchers would give us false positives since they’re "
     "not the ones on the road making quick booking decisions.",
     "I tried everything: cold calls that went to voicemail, Hotjar surveys with low response "
     "rates, even Amazon gift card incentives. Nothing worked well enough.",
-    "What finally got results: joining live sales calls and borrowing 10-15 minutes at the end "
+    "What finally got results: joining live sales calls and borrowing 10–15 minutes at the end "
     "for quick unmoderated tests. I ran more than 50 of those, plus a dozen remote sessions "
-    "through Lookback with carriers who had downtime between hauls. It wasn’t scalable, but it "
-    "gave us real feedback from real drivers.",
+    "through Lookback with carriers who had downtime between hauls. It didn’t scale, but it "
+    "reached the drivers themselves.",
 ]
 FAKE = [
     "Internal documents said carriers would not bid on loads. The shadowing sessions and "
     "interviews said the opposite, and bidding ended up at the center of the new experience. "
     "Building a full pricing algorithm to support it was a major engineering effort. We didn’t "
-    "want to invest months of development on an unproven concept.",
+    "want to invest months of development in an unproven concept.",
     "So we faked it. Carriers could place bids through the app like normal, but instead of "
     "running through an algorithm, a Slack bot pinged a sales rep who manually approved or "
-    "rejected each bid behind the scenes. Carriers got a real experience; we got real data.",
+    "rejected each bid behind the scenes. From the carrier’s side it was a real feature, and every "
+    "decision a rep made became data.",
     "We ran it for a few weeks, first to 5% of carriers and then to 25%. Reps rejected about a "
     "third of the bids by hand.",
 ]
@@ -182,9 +181,8 @@ FINDING = ("The bids they rejected told us the most. They rejected bids on loads
            "have to get right. We would not have known to look for it without watching them "
            "work.")
 
-FINAL = ("After multiple rounds of testing and refinement, these are the interfaces that were "
-         "created. Each screen represents either a complete workflow or part of a larger feature, "
-         "designed to handle complexity without creating friction.")
+FINAL = ("After several rounds of testing, these six screens made up the new carrier "
+         "experience. Each is a complete workflow or part of a larger feature.")
 SCREENS = [
     ("696fb92c3d58231e68fe8383_20cf27c418086593e3f86f9e0303b04a_Instant---Loads-locked.png",
      "Load board", "The redesigned load board: a new information structure, load types, requirements "
@@ -209,32 +207,30 @@ SCREENS = [
      "Booking confirmation modal with options to save the lane as preferred and view related "
      "loads"),
     ("696fb92c2582cac1a74fa33a_dd5a7685983d8a8ef28caf5546ffeaab_Preferred-Lane-Email.png",
-     "Load offer email", "A turning point for us: we redesigned the emails, measured how they performed and "
-                         "iterated on those numbers.",
+     "Load offer email", "This was a turning point: we redesigned the emails, measured how they "
+                         "performed and iterated on those numbers.",
      "Load offer email sent when a load matches a carrier’s preferred lane"),
 ]
 
 MOBILE = ("The mobile app lets carriers run their business away from a desk. It’s built for "
-          "drivers who are always moving, and it uses the phone’s own features, GPS and push "
-          "notifications, to show what matters where they are.")
+          "drivers who are always moving, and uses the phone’s GPS and push notifications to show "
+          "what matters where they are.")
 INTENTIONAL = [
-    "The mobile experience takes advantage of built-in smartphone features to provide carriers "
-    "with more relevant and timely information. GPS localization surfaces available loads near "
-    "the driver’s current position, reducing empty miles and helping them find freight quickly.",
+    "GPS surfaces available loads near the driver’s current position, reducing empty miles and "
+    "helping them find freight quickly.",
     "Push notifications deliver real-time alerts for new loads on preferred lanes, bid status "
     "updates, and booking confirmations, keeping carriers informed without requiring them to "
     "constantly check the app.",
 ]
 NATIVE = [
-    "On mobile, heavy data tables and complex workflows were redesigned for the small "
-    "screen, showing only the information carriers needed on the go.",
-    "That kept desktop complexity, which didn’t work on small screens, away from mobile users.",
+    "On mobile, heavy data tables and complex workflows were redesigned for the small screen, "
+    "showing only what carriers needed on the go and leaving desktop complexity on the desktop.",
 ]
 
 RESULTS = [
-    "We shipped in four releases between December and April: Shopkeeper 2.0, the loadboard "
+    "We shipped in four releases between December and April: Shopkeeper 2.0, the load board "
     "redesign, preferred lanes with the new emails, and bidding with Mobile App 2.0. The chart "
-    "below plots product views against load conversion rate across that window, with each release "
+    "plots product views against load conversion rate across that window, with each release "
     "marked. Both lines climb through every release, and the steepest run comes after preferred "
     "lanes and bidding ship, which is the point where the app starts doing the work the sales reps "
     "had been doing by phone.",
@@ -253,7 +249,7 @@ RESULTS = [
     "teams that worked on carrier-facing products full time.",
 ]
 NUMBERS = [("12K", "Monthly views, from under 3K"), ("18%", "Conversion rate, from under 5%"),
-           ("64%", "App users incr. over 6 months"), ("2.5x", "Carrier revenue, all channels")]
+           ("64%", "Growth in app users over 6 months"), ("2.5x", "Carrier revenue, all channels")]
 
 LEARNED = ("This project changed how I approach research, stakeholders and validation. These are "
            "the lessons I took into later work.")
@@ -262,15 +258,16 @@ LESSONS = [
      "people closest to them. Sales reps knew carrier habits, frustrations, and preferences better "
      "than anyone. Dispatchers could speak to daily workflows even if they weren’t behind the "
      "wheel. These proxies filled the gaps when direct access wasn’t possible."),
-    ("Measure with purpose", "Tracking everything sounds smart until you’re buried in meaningless data. I learned "
-                             "to define what success looks like before testing. Clear metrics made it easier to "
-                             "iterate quickly and connect user feedback to real outcomes."),
-    ("Test the concept before the code", "The fake bidding tool proved we didn’t need a finished "
-     "product to validate an idea. A simple workaround gave us real user behavior and real data. "
-     "Building just enough to learn saved months of development on features that might not work."),
-    ("Design for trust", "Carriers wanted an app they could rely on the way they relied on their sales rep. "
-                                         "Features only mattered if they felt dependable, so trust had to be designed in from "
-                                         "the start."),
+    ("Measure with purpose", "Tracking everything sounds smart until you’re buried in meaningless "
+     "data. Here, conversion meant one thing: a page visit that ended in a booked load. Defining "
+     "that before testing made it easier to iterate quickly, and to tell this project’s effect "
+     "apart from growth across every channel."),
+    ("Test the concept before the code", "A Slack bot and a few sales reps stood in for a pricing "
+     "algorithm, and showed what that algorithm would have to get right. Building just enough to "
+     "learn saved months of development on features that might not have worked."),
+    ("Design for trust", "Carriers wanted an app they could rely on the way they relied on their "
+     "sales rep. That meant showing what a rep would have told them on the phone: the requirements "
+     "upfront, a price breakdown, a DAT rate comparison, and a quick answer to a bid."),
 ]
 
 
@@ -444,8 +441,7 @@ def build():
     a('<section class="wrap hero"><div><div class="crumb ls"><a href="/_alt/editorial/#work">Selected work</a>'
       '<span>/</span><span>Case 02/05</span></div>'
       '<h1>Replacing a phone call with <em>a better experience.</em></h1></div>'
-      '<div><p>Carrier Loadboard: Loadsmart’s Redesign. Loadsmart’s load board connected carriers '
-      'with freight, but most bookings still happened over the phone.</p>'
+      '<div><p>' + HERO + '</p>'
       '<a class="btn" href="#overview">Read the case<span>' + ARROW + '</span></a>'
       '<div class="meta"><span>Freight / Marketplace</span><span>Nov 19 - Jun 20</span>'
       '<span>Squad designer</span></div></div></section>')
@@ -492,7 +488,7 @@ def build():
       '<div class="cols3">' + ''.join(
           '<div><h4>%s</h4><p>%s</p></div>' % (t, d) for t, d in THEMES) + '</div></div></section>')
     track = ''.join(img(b, "") for b in BENCHMARKS)
-    a('<div class="marquee" aria-label="Load boards reviewed in the competitive analysis">'
+    a('<div class="marquee" role="img" aria-label="Load boards reviewed in the competitive analysis">'
       '<div class="marquee__track">' + track + track.replace('alt=""', 'alt="" aria-hidden="true"') +
       '</div></div>')
     a('<section class="wrap" style="padding-top:clamp(72px,9vw,120px)">'
@@ -513,7 +509,7 @@ def build():
           "Journey map of a carrier booking a load, showing every step that ran through a phone "
           "call with a sales rep") + '</div></div>'
       '<div class="sub-h" style="margin-top:clamp(48px,6vw,80px);padding-bottom:0">'
-      '<p class="pull" style="margin:0"><small>Almost every interview</small>' + JOURNEY_3 + '</p>'
+      '<p class="pull" style="margin:0"><small>Why carriers called</small>' + JOURNEY_3 + '</p>'
       '<p>' + JOURNEY_2 + '</p></div>'
       '<div class="insights4">' + ''.join(
           '<div><h4>%s</h4><p>%s</p></div>' % (t, d) for t, d in INSIGHTS) + '</div></section>')
@@ -557,7 +553,7 @@ def build():
 
     # ---- final design: scroll story over the six screens
     a('<section class="wrap sec" id="final"><div class="label label--green">Final design</div>'
-      '<div class="sec-head"><h2>Loadboard <em>2.0.</em></h2><p>' + FINAL + '</p></div>'
+      '<div class="sec-head"><h2>Load board <em>2.0.</em></h2><p>' + FINAL + '</p></div>'
       '<div class="story story--wide"><div class="story__steps">')
     for i, (f, t, d, alt) in enumerate(SCREENS):
         a('<div class="story__step' + (' is-on' if i == 0 else '') + '">'
@@ -588,7 +584,7 @@ def build():
           img("6970e4ee737abc3b385aeb30_Simulator-Screenshot---iPhone-17-Pro---2026-01-21-at-11.38.18.png",
               "Mobile app screen adapted from the desktop tables for one-handed use on the road")) +
       '</div></div><div class="case__meta"><span class="tag">Redesigned for the '
-      'road</span><h3>Native app performance</h3>' +
+      'road</span><h3>Built for the small screen</h3>' +
       paras(NATIVE) + '</div></article>'
       '<article class="case"><div class="media-col"><div class="dev-stage t-ls">' + phone(
           video("6970e6adc288192145269e77_final-flow", "Screen recording: searching for loads, "

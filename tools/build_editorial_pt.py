@@ -146,6 +146,8 @@ def build():
                 doc = doc.replace("'%s'" % en, "'%s'" % tr[en].replace("'", "\\'")).replace('"%s"' % en, '"%s"' % tr[en])
         for en, pt in MEDIA.items():
             doc = doc.replace('"%s"' % en, '"%s"' % pt)
+        # Stats with no words in them are not translated; a decimal multiplier takes a comma.
+        doc = re.sub(r"<b>(\d+)\.(\d+)([x×])</b>", r"<b>\1,\2\3</b>", doc)
         doc = doc.replace('<html lang="en"', '<html lang="pt-BR"', 1)
         doc = re.sub(r'href="/_alt/editorial/(?!pt/)', 'href="/_alt/editorial/pt/', doc)
         out = out_rel(page)
