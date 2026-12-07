@@ -20,6 +20,24 @@ need the server. Opening the files directly with `file://` will not work.
 http://localhost:4321/_local/ is a status page listing what is mirrored and how
 far each page has been edited.
 
+## Published site
+
+The editorial version is the one published, at
+https://brunoleitelima7.github.io/portfolio-2026/ (Portuguese under `/pt/`).
+Every push to `main` runs `.github/workflows/pages.yml`, which calls
+`tools/build_pages.py`. That script takes `_alt/editorial/` as committed and
+moves it to the site root. It also rewrites the paths for the `/portfolio-2026`
+base, drops the footer links to the Webflow pages and the alternative homepages,
+and copies only the assets the pages use. So rebuild and commit the editorial
+pages before pushing. To check the published copy locally:
+
+```bash
+python3 tools/build_pages.py --base /_site --out _site
+```
+
+Then open http://localhost:4321/_site/. On a custom domain the base is empty,
+and the workflow picks that up from GitHub on its own.
+
 ## Layout
 
 ```

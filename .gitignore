@@ -5,3 +5,5 @@ _ref/
 .DS_Store
 __pycache__/
 *.pyc
+# GitHub Pages build output (tools/build_pages.py)
+_site/
