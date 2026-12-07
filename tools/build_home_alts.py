@@ -50,7 +50,7 @@ FONT = """
 
 CASES = [
     dict(key="sift", href="/work/sift", name="REISift",
-         title="Growth Through Adaptation, Community, and Strategic UX",
+         title="Turning a list stacker into a real estate CRM",
          tags=["Branding", "Research", "UI/UX design", "UX strategy"],
          kind="Real estate / SaaS B2B",
          brief="A platform for real estate investors that started out as a list-stacking tool. "
@@ -60,7 +60,7 @@ CASES = [
                 "accounts went from under 200 to 1,500 and MRR from $30–40K to $250K+. "
                 "Dataflik acquired REISift in July 2025."),
     dict(key="load", href="/work/loadsmart", name="Loadsmart",
-         title="Carrier Loadboard: Redesigning Loadsmart’s Carrier Experience",
+         title="Replacing a phone call with a better experience",
          tags=["UI/UX design", "User testing", "Interaction design"],
          kind="Freight / Marketplace",
          brief="Loadsmart’s load board connected carriers with freight, but most bookings "
@@ -69,7 +69,7 @@ CASES = [
          result="A load board and mobile app that carriers book from without calling. Monthly "
                 "views went from under 3K to 12K, and conversion from under 5% to 18%."),
     dict(key="cargo", href="/work/cargosense", name="CargoSense",
-         title="The Record Was the Product",
+         title="The record was the product",
          tags=["Research", "UI/UX design", "Mobile + web"],
          kind="Cold chain / IoT",
          brief="Tracking for cargo where failure isn’t a refund: temperature-controlled "
@@ -79,7 +79,7 @@ CASES = [
                 "where custody broke, and in whose window. I designed the sensor app and the "
                 "dashboard around that record, as the only designer."),
     dict(key="terra", href="/work/terranode", name="TerraNode",
-         title="The Mock Is the Spec",
+         title="The mock is the spec",
          tags=["Design systems", "UI/UX design", "Design engineering"],
          kind="GIS / Field data",
          brief="A map-based field data platform: catalogs, forms and projects on the web, "
@@ -88,7 +88,7 @@ CASES = [
          result="A picture cannot hold a screen that behaves like a live map, so the mocks live "
                 "in the product’s repository and ship as code. Ongoing since July 2026."),
     dict(key="subj", href="/work/subjective", name="Subjective",
-         title="Connect the Dots",
+         title="A habit tracker that doesn’t try to change your habits",
          tags=["Product design", "Illustration", "SwiftUI"],
          kind="Personal / iOS", progress=True,
          brief="An iOS app for understanding how your habits affect each other, rather than "

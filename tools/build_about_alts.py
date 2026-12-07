@@ -24,17 +24,16 @@ DESC = ("About Bruno Leite: a product designer from Recife, Pernambuco, with ove
 # --------------------------------------------------------------------------
 
 ABOUT = [
-    "I'm a product designer from Recife, Pernambuco with over 15 years creating digital "
-    "products. Solving problems through design is what gets me out of bed. I'm obsessed "
-    "with that moment when a solution clicks into place and you can feel it's right.",
-    "I'm a prototype fanatic. I'll sketch on napkins, build paper mockups, code "
-    "JavaScript prototypes, or dive into SwiftUI if that's what it takes to test an idea. "
+    "Solving problems through design is what gets me out of bed. I’m obsessed with that "
+    "moment when a solution clicks into place and you can feel it’s right.",
+    "I’m a prototype fanatic. I’ll sketch on napkins, build paper mockups, code "
+    "JavaScript prototypes, or dive into SwiftUI if that’s what it takes to test an idea. "
     "Prototyping is how I think through problems: the faster I can get something in front "
     "of people, the faster I learn what actually works.",
-    "Outside of design, I make food and music. Both taught me that great work comes from the same "
+    "I make food and music. Both taught me that great work comes from the same "
     "place: start with solid fundamentals, iterate relentlessly, trust your instincts, and know when "
-    "something needs more time to develop. Whether I'm designing an interface, perfecting a recipe, "
-    "or working through a melody, it's all about refining until it feels effortless.",
+    "something needs more time to develop. Whether I’m designing an interface, perfecting a recipe, "
+    "or working through a melody, it’s all about refining until it feels effortless.",
 ]
 EXPERIENCE = [
     ("TerraNode", "Product Designer", "2026–now",
@@ -44,7 +43,7 @@ EXPERIENCE = [
     ("REISift", "First Designer", "2020–2025",
      "Joined as the sole designer and built the product from a single-feature list tool into a "
      "complete CRM platform. Handled everything from branding to UI/UX, working directly with "
-     "engineering and customer teams through the company's acquisition in 2025."),
+     "engineering and customer teams through the company’s acquisition in 2025."),
     ("Loadsmart", "Senior Designer, then Lead Designer", "",
      "Started as Senior Designer and grew into the Lead role, shipping major products including the "
      "mobile app and loadboard. Helped scale the design team by establishing hiring processes, "
@@ -53,7 +52,7 @@ EXPERIENCE = [
      "Senior Designer at this Recife software house, on client projects for the US and "
      "Brazilian markets, alongside a talented team."),
     ("Bemind", "Senior Designer", "",
-     "Worked at this Recife-based company in Porto Digital's tech hub, delivering projects for US "
+     "Worked at this Recife-based company in the Porto Digital tech hub, delivering projects for US "
      "clients like Copa Airlines and major Pernambuco brands including Porto Digital itself, Moura "
      "Baterias, and Pitú."),
 ]
@@ -61,7 +60,7 @@ FACTS = [
     ("Based in", "Florianópolis, Brazil"),
     ("From", "Recife, Pernambuco"),
     ("Experience", "15+ years creating digital products"),
-    ("Practice", "Design + front-end, prototyping in whatever it takes"),
+    ("Practice", "Design + front-end, prototyping in whatever medium the problem needs"),
     ("Outside of design", "Food and music"),
 ]
 
@@ -101,10 +100,9 @@ def build():
 
     # ---- hero
     a('<section class="wrap hero"><div><div class="crumb about"><a href="/_alt/editorial/">Home</a>'
-      '<span>/</span><span>About me</span></div>'
+      '<span>/</span><span>About</span></div>'
       '<h1>A product designer <em>from Recife, Pernambuco.</em></h1></div>'
-      '<div><p>Over 15 years creating digital products, and obsessed with the moment a solution clicks '
-      'into place.</p>'
+      '<div><p>I’ve spent over 15 years creating digital products, most of them B2B and SaaS.</p>'
       '<a class="btn" href="' + EMAIL + '">Get in touch<span>' + ARROW + '</span></a>'
       '<div class="meta"><span>Florianópolis, Brazil</span><span>Design + front-end</span></div>'
       '</div></section>')
