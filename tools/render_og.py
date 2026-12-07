@@ -22,6 +22,7 @@ import tempfile
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_pages import og_name  # noqa: E402
 from render_cs_card import CHROME, ROOT, serve  # noqa: E402
 
 SRC = os.path.join(ROOT, "_alt", "editorial")
@@ -30,14 +31,6 @@ W, H = 1200, 630
 # The page as served, minus the menu bar and the blur under it: at thumbnail size the
 # headline is the preview. The bar keeps its space, so the hero sits where it does on the page.
 NO_NAV = "<style>body > header { visibility: hidden !important; } .pblur { display: none !important; }</style></head>"
-
-
-def og_name(rel):
-    """_alt/editorial/pt/cargosense/index.html -> pt-cargosense; the home page is home."""
-    parts = [p for p in os.path.dirname(rel).split(os.sep) if p]
-    if not parts or parts == ["pt"]:
-        parts = parts + ["home"]
-    return "-".join(parts)
 
 
 def pages():

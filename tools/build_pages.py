@@ -25,7 +25,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import ROOT  # noqa: E402
-from render_og import og_name  # noqa: E402
 
 SRC = os.path.join(ROOT, "_alt", "editorial")
 ED = "/_alt/editorial/"
@@ -33,6 +32,15 @@ ED = "/_alt/editorial/"
 # (srcset), never inside a longer URL.
 ASSET = re.compile(r"(?<=[\"'(\s,])/assets/[^\"'()\s,?#]+")
 LABELS = {"Alt home: editorial": "Home", "Home alternativa: editorial": "Início"}
+
+
+def og_name(rel):
+    """The share image tools/render_og.py writes for a page: pt/cargosense/index.html is
+    pt-cargosense, and the home page is home. Here so the build needs no PIL."""
+    parts = [p for p in os.path.dirname(rel).split(os.sep) if p]
+    if not parts or parts == ["pt"]:
+        parts = parts + ["home"]
+    return "-".join(parts)
 
 
 def footer(doc):
