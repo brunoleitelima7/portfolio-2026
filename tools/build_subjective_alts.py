@@ -81,8 +81,8 @@ STEPS = [
      "You scrub a ruler, with a haptic tick on every value and a number that rolls as you "
      "go. No keyboard comes up."),
     ("variables", "The row answers back",
-     "Each type summarises itself. Numbers show the change since last time, counts a "
-     "running total, booleans a check, scales a coloured dot, so you can read the whole "
+     "Each type summarizes itself. Numbers show the change since last time, counts a "
+     "running total, booleans a check, scales a colored dot, so you can read the whole "
      "list without opening a variable."),
 ]
 PROMISES = [
@@ -141,7 +141,7 @@ WHY_NOW = ("Subjective started as a client idea years ago and stalled on the ana
            "build that then.")
 WHY_NOW_2 = ("AI changed two things. It put the analysis within reach, and it let a designer "
              "build the whole front end without waiting on engineers. So I brought the project "
-             "back and organised it around the three promises the onboarding makes.")
+             "back and organized it around the three promises the onboarding makes.")
 MODEL = ("The first problem was the data model. Hours of sleep is a number. A workout is yes or "
          "no. Energy is a feeling on a scale. Mood is a label. Coffees are a count. Forcing all "
          "of them into one input would make the tracking dishonest and the comparisons "
@@ -169,7 +169,7 @@ OUTCOME = ("Subjective runs. Sign-in, onboarding, the journal, all five variable
            "is no usage data, and the correlation layer still runs on sample data. What I would "
            "measure first, in order:")
 REFRAME = "The goal changed from building a better habit to understanding the ones you already have."
-PRINCIPLE = "Insights are built from check-ins. If checking in is slow, there is nothing to analyse."
+PRINCIPLE = "Insights are built from check-ins. If checking in is slow, there is nothing to analyze."
 LESSON = "AI took the handoff out of the process: the person who designed it also built it."
 
 

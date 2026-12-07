@@ -85,9 +85,9 @@ MOCKS_CAP = ("The form builder, argued out as a mock before anyone wrote a query
 
 FINDING_CAP = "Twenty-seven classes drawn from one field, repainting live as the panel is edited."
 SCOPE = ("Click a feature and the inspector asks what the change reaches: this feature, its class, "
-         "or the layer. On a canvas a colour picker is a colour picker. On a live map with "
+         "or the layer. On a canvas a color picker is a color picker. On a live map with "
          "twenty-seven classes, clicking one polygon is ambiguous.")
-NOWHERE = ["The style recipe holds a single symbol, a categorised classification or a graduated "
+NOWHERE = ["The style recipe holds a single symbol, a categorized classification or a graduated "
            "one. It has no room for an exception.",
            "So a designer found a backend gap in a screen nobody had built yet."]
 
@@ -103,7 +103,7 @@ FIXES = [
     ("A switch cannot say “unanswered”", "Alone on a page, a boolean offers both answers. A switch "
      "at Não reads the same whether it was chosen or never touched."),
     ("An arbitrary cap", "Six options hid in a menu while eight checkboxes sat open. The line was a "
-     "constant: five. It became a judgement about room."),
+     "constant: five. It became a judgment about room."),
     ("A failed send looked like a dead button", "A refused send left the count unchanged, so the "
      "bar redrew itself identical. Now it says so, in red, with the retry beside it."),
 ]
@@ -240,10 +240,10 @@ def build():
       '<p>' + FINDING_CAP + '</p></div>'
       '<div class="full"><div class="frame t-tn">' +
       img("terranode-catalog-styles.jpg", "The catalog Estilos tab: the FUNAI indigenous lands "
-          "layer on a live map of Brazil, categorised by state, with the symbology panel listing its "
+          "layer on a live map of Brazil, categorized by state, with the symbology panel listing its "
           "classes") +
       '</div></div>'
-      '<div class="two text"><div><h3>It asks the scope before the colour</h3><p>' + SCOPE + '</p></div>'
+      '<div class="two text"><div><h3>It asks the scope before the color</h3><p>' + SCOPE + '</p></div>'
       '<div><h3>And the answer had nowhere to go</h3>' + paras(NOWHERE) + '</div></div></section>')
 
     # ---- the field app

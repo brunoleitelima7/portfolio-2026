@@ -38,7 +38,7 @@ META = [
     ("Role", "Sole designer, end to end"),
     ("Responsibilities", "Research, information architecture, flows and UI, across both the mobile app and the web dashboard."),
     ("Collaborators", "Engineering, firmware, ops, and client stakeholders."),
-    ("Timeline", "About six months"),
+    ("Timeline", "2019, about six months"),
 ]
 
 QUESTIONS = [
@@ -139,17 +139,17 @@ LIMIT_OF_WORK = ("The same map showed the limit of that work. The scan wasn’t 
 PROPOSAL = "So I proposed paying for it. A bonus fee to the workers performing the scans."
 AFTER = [
     "It was discussed during the trial phase. I left the project before launch, so I can’t tell you "
-    "whether anyone implemented it or whether it changed behaviour. I would rather say that than "
+    "whether anyone implemented it or whether it changed behavior. I would rather say that than "
     "imply a result I didn’t see.",
     "What I can say is what the analysis was worth. I had designed a system whose integrity rested on "
-    "thirty seconds of someone else’s labour, and at that moment the constraint wasn’t interface "
+    "thirty seconds of someone else’s labor, and at that moment the constraint wasn’t interface "
     "quality. It was economic.",
 ]
 
-OUTCOME = ("Both products shipped. The mobile app for binding and recovering sensors, and the control "
-           "tower dashboard for the record they produce. I’m not able to share client specifics "
+OUTCOME = ("Both products were built and in trial when I left: the mobile app for binding and "
+           "recovering sensors, and the control tower dashboard for the record they produce. I’m not able to share client specifics "
            "beyond that.")
-OUTCOME_2 = ("I left before launch. I have no adoption figures, no compliance rate, no "
+OUTCOME_2 = ("I didn’t see them launch, so I have no adoption figures, no compliance rate, no "
              "claim-resolution data.")
 MEASURES = [
     ("Pre-ship binding rate", "The share of shipments with a sensor correctly associated at origin. "
@@ -225,7 +225,7 @@ def build():
       '<h1>The record <em>was the product.</em></h1></div>'
       '<div><p>Designing a sensor app and a control-tower dashboard for cold-chain shipments.</p>'
       '<a class="btn" href="#overview">Read the case<span>' + ARROW + '</span></a>'
-      '<div class="meta"><span>Cold chain / IoT</span><span>About six months</span>'
+      '<div class="meta"><span>Cold chain / IoT</span><span>2019, about six months</span>'
       '<span>Sole designer</span></div></div></section>')
     a('<div class="hero-shot t-cs">' +
       hud_html("CargoSense fleet view showing active shipments on a map, with "
@@ -334,7 +334,7 @@ def build():
 
     # ---- outcome
     a('<section class="wrap sec" id="outcome"><div class="label label--green">Outcome</div>'
-      '<div class="sec-head"><h2>What shipped, <em>and what I don’t know.</em></h2><p>' + OUTCOME + '</p></div>'
+      '<div class="sec-head"><h2>What was built, <em>and what I don’t know.</em></h2><p>' + OUTCOME + '</p></div>'
       '<p class="outcome-lead">' + OUTCOME_2 + '</p>'
       '<p class="cap" style="margin:0 0 24px">What I would have measured, in priority order:</p>'
       '<ol class="lessons">')

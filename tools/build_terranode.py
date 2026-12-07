@@ -142,7 +142,7 @@ def build():
       'an Android app for the people who do it, an API for the people who automate around '
       'both.<br/></div>'
       '<div class="insight-box border m-bottom"><div class="insight-header">PROBLEM TO '
-      'SOLVE<br/></div><div class="smaller-copy">Screens whose behaviour is a live map, '
+      'SOLVE<br/></div><div class="smaller-copy">Screens whose behavior is a live map, '
       'not a layout. Find a way to specify an interface that can be run and tested, and '
       'that cannot drift from what ships.</div></div>'
       '</div><div class="div-block-2">'
@@ -242,18 +242,18 @@ def build():
       '<h4 class="heading-5">What the Live Map Said That a Canvas Could Not<br/></h4></div>'
       + img("terranode-catalog-styles.jpg",
             "The catalog Estilos tab: the FUNAI indigenous lands layer on a live map of "
-            "Brazil, categorised by state, with the symbology panel listing its classes")
+            "Brazil, categorized by state, with the symbology panel listing its classes")
       + '<div class="statement-wrapper"><div class="caption">Twenty-seven classes drawn '
       'from one field, repainting live as the panel is edited.</div></div>'
       '<div class="grid-2-horizontal _50-50"><div>'
-      '<h3 class="heading-3">It asks the scope before the colour<br/></h3>'
+      '<h3 class="heading-3">It asks the scope before the color<br/></h3>'
       '<div class="copy-regular-h">Click a feature and the inspector asks what the change '
-      'reaches: this feature, its class, or the layer. On a canvas a colour picker is a '
-      'colour picker. On a live map with twenty-seven classes, clicking one polygon is '
+      'reaches: this feature, its class, or the layer. On a canvas a color picker is a '
+      'color picker. On a live map with twenty-seven classes, clicking one polygon is '
       'ambiguous.<br/></div>'
       '</div><div>'
       '<h3 class="heading-3">And the answer had nowhere to go<br/></h3>'
-      '<div class="copy-regular-h">The style recipe holds a single symbol, a categorised '
+      '<div class="copy-regular-h">The style recipe holds a single symbol, a categorized '
       'classification or a graduated one. It has no room for an exception.<br/><br/>A '
       'backend gap, found by a designer, in a screen nobody had built.<br/></div>'
       '</div></div>'
@@ -290,7 +290,7 @@ def build():
             "same whether it was chosen or never touched.")
       + box("3 AN ARBITRARY CAP",
             "Six options hid in a menu while eight checkboxes sat open. The line was a "
-            "constant: five. It became a judgement about room.")
+            "constant: five. It became a judgment about room.")
       + box("4 A FAILED SEND LOOKED LIKE A DEAD BUTTON",
             "A refused send left the count unchanged, so the bar redrew itself identical. "
             "Now it says so, in red, with the retry beside it.")

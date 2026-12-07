@@ -312,10 +312,10 @@ def build():
       'quality creates a reason to care.<br/><br/>So I proposed paying for it. A bonus fee '
       'to the workers performing the scans.<br/><br/>It was discussed during the trial '
       'phase. I left the project before launch, so I can&#x27;t tell you whether anyone '
-      'implemented it or whether it changed behaviour. I would rather say that than imply a '
+      'implemented it or whether it changed behavior. I would rather say that than imply a '
       'result I didn&#x27;t see.<br/><br/>What I can say is what the analysis was worth. I '
       'had designed a system whose integrity rested on thirty seconds of someone '
-      'else&#x27;s labour, and at that moment the constraint wasn&#x27;t interface quality. '
+      'else&#x27;s labor, and at that moment the constraint wasn&#x27;t interface quality. '
       'It was economic.<br/></div></div>'
       '</div></div></section>')
 

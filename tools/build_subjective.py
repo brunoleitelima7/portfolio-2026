@@ -104,10 +104,10 @@ ALT = {
     "empty-state": "The empty journal: a hand-drawn face, the line Wow, it's quiet in "
                    "here, and buttons to create a first variable or start with presets",
     "journal": "The journal: a week strip, then variables with their latest value as "
-               "a coloured dot, a check or cross, an emoji, or a number with its change",
+               "a colored dot, a check or cross, an emoji, or a number with its change",
     "swipe": "A journal row swiped left, revealing three round buttons, 1, 3 and 5, "
              "in red, yellow and blue",
-    "variables": "The journal scrolled down, each variable type summarised differently: "
+    "variables": "The journal scrolled down, each variable type summarized differently: "
                  "dots, checkmarks, totals and percentage changes",
     "dial": "The numeric check-in sheet: Reading Time at 25 minutes, set on a "
             "horizontal ruler dial, with a Check-in button",
@@ -529,7 +529,7 @@ def build():
       'result in plain language. A small team could not build that then.<br/><br/>AI '
       'changed two things. It put the analysis within reach, and it let a designer '
       'build the whole front end without waiting on engineers. So I brought the '
-      'project back and organised it around the three promises the onboarding '
+      'project back and organized it around the three promises the onboarding '
       'makes:<br/></div></div>'
       '<div class="grid-4 horizontal sj-three">'
       + box("1 TRACK YOUR HABITS",
@@ -590,15 +590,15 @@ def build():
            "You scrub a ruler, with a haptic tick on every value and a number that "
            "rolls as you go. No keyboard comes up."),
           ("variables", "The row answers back",
-           "Each type summarises itself. Numbers show the change since last time, "
-           "counts a running total, booleans a check, scales a coloured dot, so you "
+           "Each type summarizes itself. Numbers show the change since last time, "
+           "counts a running total, booleans a check, scales a colored dot, so you "
            "can read the whole list without opening a variable."),
       ])
       + '</div></div></section>')
 
     a(statement("THE PRINCIPLE",
                 "Insights are built from check-ins. If checking in is slow, there is "
-                "nothing to analyse."))
+                "nothing to analyze."))
 
     # ---------------- the payoff ----------------
     a('<section class="section"><div class="container"><div class="research-wrapper">'
