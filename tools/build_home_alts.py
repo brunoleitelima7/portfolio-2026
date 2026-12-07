@@ -596,11 +596,59 @@ JS_A = VIDEO_JS + """
 """
 
 
+# Hero entrance (GSAP + SplitText, mirrored in assets/js/gsap). The heading rises line by
+# line out of a mask, then the intro, the button and the meta follow. The head script
+# hides those elements before first paint, only when motion is allowed; the entrance
+# script shows them in the same task that sets their start state, and a timeout shows
+# them anyway if GSAP never loads.
+HERO_IN_HEAD = """<style id="hero-in-css">
+html.hero-in .hero h1, html.hero-in .hero p, html.hero-in .hero .btn, html.hero-in .hero .meta span { visibility: hidden; }
+.hero h1 .ln-mask { padding-bottom: .08em; margin-bottom: -.08em; }
+</style>
+<script id="hero-in-flag">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('hero-in');
+  setTimeout(function () { document.documentElement.classList.remove('hero-in'); }, 3000);
+}
+</script>"""
+
+HERO_IN_JS = """<script src="/assets/js/gsap/gsap.min.js"></script>
+<script src="/assets/js/gsap/SplitText.min.js"></script>
+<script id="hero-in-js">
+(function () {
+  var root = document.documentElement, hero = document.querySelector('.hero');
+  function show() { root.classList.remove('hero-in'); }
+  if (!hero || !root.classList.contains('hero-in') || !window.gsap || !window.SplitText) { show(); return; }
+  gsap.registerPlugin(SplitText);
+  // Split after the fonts load, so the lines break where they will stay.
+  document.fonts.ready.then(function () {
+    if (!root.classList.contains('hero-in')) return;  // the fallback already showed it
+    var h1 = hero.querySelector('h1'), p = hero.querySelector('p'), btn = hero.querySelector('.btn'),
+        meta = hero.querySelectorAll('.meta span');
+    var split = SplitText.create(h1, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
+    split.masks.forEach(function (m) { m.classList.add('ln-mask'); });
+    show();  // same task as the start states below, so nothing paints in between
+    gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      // Back to plain text, so the heading reflows on resize.
+      onComplete: function () { split.revert(); gsap.set([p, btn, btn.querySelector('span'), meta], { clearProps: 'all' }); }
+    })
+      .from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.11 })
+      .from(p, { autoAlpha: 0, y: 28, duration: 1.1 }, 0.35)
+      .from(btn, { autoAlpha: 0, y: 20, duration: 1 }, 0.5)
+      .from(btn.querySelector('span'), { xPercent: -60, autoAlpha: 0, duration: 0.9 }, 0.7)
+      .from(meta, { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, 0.62);
+  });
+})();
+</script>"""
+
+
 def build_a():
     o = []
     a = o.append
     a(head("Bruno Leite – Product Designer (alt: editorial)",
-           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A, "#E7E7DB"))
+           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A, "#E7E7DB")
+      .replace("</head>", HERO_IN_HEAD + "</head>", 1))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="#work">Work</a>'
@@ -698,7 +746,7 @@ def build_a():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STRIP_JS + '</script></body></html>')
+    a('<script>' + JS_A + STRIP_JS + '</script>' + HERO_IN_JS + '</body></html>')
     return ''.join(o)
 
 
