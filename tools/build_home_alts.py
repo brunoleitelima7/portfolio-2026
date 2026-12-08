@@ -111,6 +111,9 @@ ROLES = [
     ("Loadsmart", "Senior Designer, then Lead Designer", "2019–2022",
      "Shipped the mobile app and the load board, and helped scale the design team: hiring "
      "processes, team ceremonies, and the groundwork for data-driven design decisions."),
+    ("CargoSense", "Product Designer (contract)", "2019",
+     "Six months as the only designer on a cold-chain platform for pharmaceuticals and live "
+     "animals in transit: the sensor app and the dashboard that tracked custody along the way."),
     ("Guava", "Senior Designer", "",
      "Client projects across US and Brazilian markets at a Recife software house, alongside a "
      "talented team."),
