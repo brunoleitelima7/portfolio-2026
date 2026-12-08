@@ -108,7 +108,7 @@ ROLES = [
      "Joined as the sole designer and built the product from a single-feature list tool into a "
      "complete CRM platform. Everything from branding to UI/UX, working directly with "
      "engineering and customer teams through the company’s acquisition in 2025."),
-    ("Loadsmart", "Senior Designer, then Lead Designer", "",
+    ("Loadsmart", "Senior Designer, then Lead Designer", "2019–2022",
      "Shipped the mobile app and the load board, and helped scale the design team: hiring "
      "processes, team ceremonies, and the groundwork for data-driven design decisions."),
     ("Guava", "Senior Designer", "",
@@ -117,6 +117,8 @@ ROLES = [
     ("Bemind", "Senior Designer", "",
      "Projects for international clients like Copa Airlines and for Pernambuco brands including Porto "
      "Digital itself, Moura Baterias and Pitú, from Porto Digital’s tech hub."),
+    ("Earlier work", "Ad agencies and a software studio", "",
+     "Before Bemind, I worked at several smaller ad agencies and at a small local software studio."),
 ]
 
 
@@ -703,11 +705,124 @@ def add_entrance(html):
     return html.replace("</head>", ENTRANCE_HEAD + "</head>", 1).replace("</body>", ENTRANCE_JS + "</body>", 1)
 
 
+# The experience list as a timeline, on the editorial home and About pages: newest first,
+# years on the left, a rail that fills as you scroll and a dot per role that pops as the rail
+# reaches it. Roles with no dates on record (Guava, Bemind, the earlier agencies) sit
+# together under "Before 2019".
+TIMELINE_CSS = """
+.tl { --y: 168px; position: relative; list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+.tl::before, .tl .fill { content: ''; position: absolute; left: calc(var(--y) + 24px); top: 14px; bottom: var(--end, 14px); width: 1px; background: var(--line); }
+.tl .fill { bottom: auto; height: 0; background: var(--ink); }
+.tl li { position: relative; display: grid; grid-template-columns: var(--y) 48px minmax(0, 1fr); grid-template-areas: "yr dot body"; padding-bottom: clamp(48px, 5vw, 72px); }
+.tl li:last-child { padding-bottom: 0; }
+.tl .yr { grid-area: yr; padding-top: 12px; text-align: right; font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
+.tl .dot { grid-area: dot; justify-self: center; position: relative; width: 11px; height: 11px; margin-top: 9px; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color .3s; }
+.tl li.on .dot { background: var(--ink); }
+.tl li.now .dot { border-color: var(--green); background: var(--green); }
+.tl li.now .dot::after { content: ''; position: absolute; inset: -6px; border: 1px solid var(--green); border-radius: 50%; animation: tl-ping 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
+@keyframes tl-ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.tl .body { grid-area: body; max-width: 40em; }
+.tl b { display: block; font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.tl span { display: block; margin-top: 10px; color: var(--ink); font-size: 16px; }
+.tl p { margin: 14px 0 0; color: var(--ink-2); font-size: 16px; }
+.tl li.era { padding-bottom: clamp(32px, 3.5vw, 48px); }
+.tl li.era .yr { padding-top: 0; color: var(--ink); }
+.tl li.era .dot { width: 23px; height: 1px; margin-top: 6px; border: 0; border-radius: 0; background: var(--ink); }
+@media (max-width: 767px) {
+  .tl { --y: 0px; }
+  .tl::before, .tl .fill { left: 11px; }
+  .tl li { grid-template-columns: 23px minmax(0, 1fr); grid-template-areas: "dot yr" "dot body"; column-gap: 16px; }
+  .tl .yr { text-align: left; padding-top: 10px; }
+  .tl .body { margin-top: 12px; }
+  .tl li.era .yr { padding-top: 0; }
+}
+/* Entrance: each place rises in quickly as it comes into view, its years and lines a beat
+   apart, and its dot scales up. Only when the script has marked the list (.anim), so the
+   text is never hidden without it. */
+.tl.anim li > .yr, .tl.anim li .body > * { opacity: 0; transform: translateY(14px); }
+.tl.anim li .dot { transform: scale(0); }
+.tl.anim li.era .dot { transform: scaleX(0); transform-origin: left; }
+.tl.anim li.in > .yr, .tl.anim li.in .body > * { opacity: 1; transform: none;
+  transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1); }
+.tl.anim li.in .dot { transform: none; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), background-color .3s; }
+.tl.anim li.in > .yr { transition-delay: .04s; }
+.tl.anim li.in .body > :nth-child(2) { transition-delay: .06s; }
+.tl.anim li.in .body > :nth-child(3) { transition-delay: .12s; }
+/* Pop: when the rail reaches a dot it swells and settles, easing out, while two waves ripple
+   out of it: a soft halo first, then a thin ring a beat later that travels further. */
+.tl .dot { color: var(--ink); }
+.tl li.now .dot { color: var(--green); }
+.tl .dot::before { content: ''; position: absolute; inset: -1px; border: 1px solid currentColor; border-radius: 50%; opacity: 0; pointer-events: none; }
+.tl.anim li.on:not(.era) .dot { animation: tl-pop .8s, tl-halo 1s cubic-bezier(.22, 1, .36, 1); }
+.tl.anim li.on:not(.era) .dot::before { animation: tl-ring 1.3s cubic-bezier(.16, 1, .3, 1) .12s both; }
+.tl li.era .dot::before { content: none; }
+@keyframes tl-pop {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  30% { transform: scale(1.5); animation-timing-function: cubic-bezier(.33, 0, .2, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tl-halo {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 30%, transparent); }
+  to { box-shadow: 0 0 0 14px color-mix(in srgb, currentColor 0%, transparent); }
+}
+@keyframes tl-ring { from { transform: scale(1); opacity: .55; } to { transform: scale(4.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tl li.now .dot::after { animation: none; } }
+"""
+TIMELINE_JS = """
+(function () {
+  var tl = document.querySelector('.tl');
+  if (!tl) return;
+  var fill = tl.querySelector('.fill'), items = [].slice.call(tl.querySelectorAll('li'));
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, queued = false;
+  if (!still && window.IntersectionObserver) {
+    tl.classList.add('anim');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (li) { io.observe(li); });
+  }
+  function update() {
+    queued = false;
+    var r = tl.getBoundingClientRect(), line = still ? Infinity : innerHeight * 0.6;
+    // The rail stops at the last dot, not at the bottom of the last description.
+    var last = items[items.length - 1].querySelector('.dot').getBoundingClientRect();
+    var end = r.bottom - (last.top + last.height / 2);
+    tl.style.setProperty('--end', end + 'px');
+    var top = r.top + 14, len = r.height - 14 - end;
+    fill.style.height = Math.max(0, Math.min(len, line - top)) + 'px';
+    items.forEach(function (li) {
+      var d = li.querySelector('.dot').getBoundingClientRect();
+      li.classList.toggle('on', d.top + d.height / 2 <= line);
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+"""
+
+
+def experience_timeline(entries):
+    out = ['<ol class="tl"><i class="fill" aria-hidden="true"></i>']
+    era = False
+    for co, role, yrs, txt in entries:
+        if not yrs and not era:
+            era = True
+            out.append('<li class="era" aria-hidden="true"><small class="yr">Before 2019</small><i class="dot"></i></li>')
+        out.append('<li' + (' class="now"' if yrs.endswith("now") else '') + '>'
+                   '<small class="yr">' + (yrs.replace("–", " – ") if yrs else '') + '</small>'
+                   '<i class="dot" aria-hidden="true"></i>'
+                   '<div class="body"><b>' + co + '</b><span>' + role + '</span><p>' + txt + '</p></div></li>')
+    out.append('</ol>')
+    return ''.join(out)
+
+
 def build_a():
     o = []
     a = o.append
     a(head("Bruno Leite – Product Designer (alt: editorial)",
-           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A, "#E7E7DB"))
+           "Product designer from Recife with 15+ years on B2B and SaaS products.", CSS_A + TIMELINE_CSS, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="#work">Work</a>'
@@ -789,11 +904,7 @@ def build_a():
 
     a('<section class="wrap sec" id="experience"><div class="label label--green">Experience</div>'
       '<div class="sec-head"><h2>Where I’ve <em>done it.</em></h2>'
-      '<p>Five teams, from Recife studios to US SaaS companies.</p></div><div class="roles">')
-    for i, (co, role, yrs, txt) in enumerate(ROLES):
-        a('<details' + (' open' if i == 0 else '') + '><summary><b>' + co + '</b><span>' + role +
-          '</span><small>' + (yrs or '&nbsp;') + '</small><i></i></summary><p>' + txt + '</p></details>')
-    a('</div></section>')
+      '<p>From Recife ad agencies and studios to US SaaS companies.</p></div>' + experience_timeline(ROLES) + '</section>')
 
     a('<footer class="dark ft"><div class="wrap">'
       '<div class="label label--green" style="color:var(--on-dark-mute);margin-bottom:32px">Get in touch</div>'
@@ -805,7 +916,7 @@ def build_a():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STRIP_JS + COUNT_JS + '</script></body></html>')
+    a('<script>' + JS_A + STRIP_JS + COUNT_JS + TIMELINE_JS + '</script></body></html>')
     return ''.join(o)
 
 

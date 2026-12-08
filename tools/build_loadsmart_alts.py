@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A  # noqa: E402
 from build_subjective_alts import CSS_E, STORY_JS, write  # noqa: E402
+from results_chart import CHART_CSS, CHART_JS, chart_html  # noqa: E402
 
 M = "/assets/media/"
 DESC = ("Replacing a phone call with a better experience: a redesign of Loadsmart’s carrier "
@@ -432,7 +433,7 @@ CSS = CSS_E + """
 def build():
     o = []
     a = o.append
-    a(head("Loadsmart – Bruno Leite (alt: editorial)", DESC, CSS, "#E7E7DB"))
+    a(head("Loadsmart – Bruno Leite (alt: editorial)", DESC, CSS + CHART_CSS, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/_alt/editorial/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="/_alt/editorial/#work">Work</a>'
@@ -601,10 +602,7 @@ def build():
       '<h2>The <em>results.</em></h2>'
       '<div class="nums">' + ''.join(
           '<div><b>%s</b><small>%s</small></div>' % (n, t) for n, t in NUMBERS) + '</div>'
-      '<div class="res-grid"><div>' +
-      img("69711d3cf567584710267fe4_Map-Results.png",
-          "Line chart from December to April plotting product views against load conversion "
-          "rate, with the four releases marked") + '</div><div>' + paras(RESULTS) +
+      '<div class="res-grid"><div>' + chart_html() + '</div><div>' + paras(RESULTS) +
       '</div></div></div></section>')
 
     # ---- learned
@@ -628,7 +626,7 @@ def build():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STORY_JS + '</script></body></html>')
+    a('<script>' + JS_A + STORY_JS + CHART_JS + '</script></body></html>')
     return ''.join(o)
 
 

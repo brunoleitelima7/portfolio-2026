@@ -13,7 +13,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, NE, head, JS_A, write, CASES  # noqa: E402
+from build_home_alts import (EMAIL, LINKEDIN, BEHANCE, ARROW, NE, head, JS_A, write, CASES,  # noqa: E402
+                             TIMELINE_CSS, TIMELINE_JS, experience_timeline)
 from build_loadsmart_alts import CSS as CSS_LS  # noqa: E402
 
 DESC = ("About Bruno Leite: a product designer from Recife, Pernambuco, with over 15 years creating "
@@ -60,6 +61,8 @@ EXPERIENCE = [
      "Worked at this Recife-based company in the Porto Digital tech hub, delivering projects for "
      "international clients like Copa Airlines and major Pernambuco brands including Porto Digital itself, Moura "
      "Baterias, and Pitú."),
+    ("Earlier work", "Ad agencies and a software studio", "",
+     "Before Bemind, I worked at several smaller ad agencies and at a small local software studio."),
 ]
 FACTS = [
     ("Based in", "Florianópolis, Brazil"),
@@ -96,7 +99,7 @@ CSS = CSS_LS + """
 def build():
     o = []
     a = o.append
-    a(head("About – Bruno Leite (alt: editorial)", DESC, CSS, "#E7E7DB"))
+    a(head("About – Bruno Leite (alt: editorial)", DESC, CSS + TIMELINE_CSS, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/_alt/editorial/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="/_alt/editorial/#work">Work</a>'
@@ -126,11 +129,9 @@ def build():
     # ---- experience
     a('<section class="wrap sec" id="experience"><div class="label label--green">Experience</div>'
       '<div class="sec-head"><h2>Where I’ve <em>worked.</em></h2>'
-      '<p>Six teams, from Recife studios to US SaaS companies.</p></div><div class="roles">')
-    for i, (co, role, yrs, txt) in enumerate(EXPERIENCE):
-        a('<details' + (' open' if i == 0 else '') + '><summary><b>' + co + '</b><span>' + role +
-          '</span><small>' + (yrs or '&nbsp;') + '</small><i></i></summary><p>' + txt + '</p></details>')
-    a('</div></section>')
+      '<p>From Recife ad agencies and studios to US SaaS companies.</p></div>')
+    a(experience_timeline(EXPERIENCE))
+    a('</section>')
 
     # ---- selected work
     a('<section class="wrap sec" id="work"><div class="label label--green">Selected work</div>'
@@ -152,7 +153,7 @@ def build():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + '</script></body></html>')
+    a('<script>' + JS_A + TIMELINE_JS + '</script></body></html>')
     return ''.join(o)
 
 
