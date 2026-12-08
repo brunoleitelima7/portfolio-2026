@@ -18,6 +18,7 @@ typeface (Google Sans Flex, already bundled, here declared with its full
 from the existing homepage, the About page and the five case studies.
 """
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = "/assets/media/"
@@ -1734,9 +1735,33 @@ def add_sticky_nav(html):
                 .replace("</body>", STICKY_JS + "</body>", 1))
 
 
+# One footer for every editorial page: where Bruno is, the five cases, the two other pages,
+# and his profiles. It replaces whatever columns a builder wrote, so the pages can't drift.
+FOOTER_COLS = (
+    '<div class="cols">'
+    '<div><small>Based in</small>Florianópolis, Brazil<br/>From Recife, Pernambuco</div>'
+    '<div><small>Work</small>' + ''.join(
+        '<a href="/_alt/editorial/%s/">%s</a>' % (slug, name) for slug, name in
+        [("sift", "REISift"), ("loadsmart", "Loadsmart"), ("cargosense", "CargoSense"),
+         ("terranode", "TerraNode"), ("subjective", "Subjective")]) + '</div>'
+    '<div><small>Pages</small><a href="/_alt/editorial/">Home</a><a href="/_alt/editorial/about/">About</a></div>'
+    '<div><small>Elsewhere</small>'
+    '<a href="https://www.linkedin.com/in/brunoleitelima/" target="_blank" rel="noopener">LinkedIn</a>'
+    '<a href="https://www.behance.net/brunoleite" target="_blank" rel="noopener">Behance</a></div>'
+    '</div>')
+
+
+def unify_footer(html):
+    html, n = re.subn(r'<div class="cols">(?:<div>.*?</div>)+</div>(?=<div class="fine">)', FOOTER_COLS, html, count=1)
+    if n != 1:
+        raise SystemExit("no footer columns to replace")
+    return html
+
+
 def write(rel, html):
     if rel.startswith("_alt/editorial/"):
         html = editorialize(html, rel)
+        html = unify_footer(html)
         html = add_lang_switch(html, rel, "en")
         html = add_sticky_nav(html)
         html = add_entrance(html)

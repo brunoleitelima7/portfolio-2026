@@ -27,8 +27,7 @@ https://brunoleitelima7.github.io/portfolio-2026/ (Portuguese under `/pt/`).
 Every push to `main` runs `.github/workflows/pages.yml`, which calls
 `tools/build_pages.py`. That script takes `_alt/editorial/` as committed and
 moves it to the site root. It also rewrites the paths for the `/portfolio-2026`
-base, drops the footer links to the Webflow pages and the alternative homepages,
-and copies only the assets the pages use. It also adds the link preview tags
+base, and copies only the assets the pages use. It also adds the link preview tags
 (Open Graph, Twitter), pointing each page at its share image in
 `assets/media/og/`. `python3 tools/render_og.py` renders those images from each
 page's hero, so run it again when a hero changes. Rebuild and commit the
@@ -199,7 +198,9 @@ REISift and Loadsmart final designs use the same scroll story as Subjective's
 check-in, and TerraNode plays Bruno's screen recordings. The links between them
 come from the `EDITORIAL` map in `tools/build_home_alts.py`: any editorial page
 written through its `write()` has its `/work/...` and `/sobre` links pointed at
-the editorial versions, except its own "current version" link. Each builder
+the editorial versions, and its footer replaced by the one shared footer
+(`FOOTER_COLS`): where Bruno is based, the five cases, Home and About, and his
+profiles. Each builder
 borrows from the ones before it, so build in this order:
 
 ```bash

@@ -95,6 +95,5 @@
  "Gaps found before build": "Lacunas encontradas antes de construir",
  "The inspector found a hole in the data model inside a screen nobody had built. That should be countable, not anecdotal.": "O inspetor encontrou um buraco no modelo de dados dentro de uma tela que ninguém tinha construído. Isso deveria ser contável, não anedótico.",
  "One catch proves little; a count would show whether mocks find gaps reliably.": "Uma descoberta prova pouco; uma contagem mostraria se os mocks encontram lacunas de forma consistente.",
- "Loadsmart, editorial": "Loadsmart, editorial",
- "Subjective, editorial": "Subjective, editorial"
+ "Home": "Início"
 }

@@ -9,8 +9,7 @@ name on a project site (brunoleitelima7.github.io/portfolio-2026/), empty on
 a custom domain. The Pages workflow passes the value GitHub reports.
 
 On the way it drops what only makes sense next to the other versions here:
-the footer links to the Webflow pages and the alternative homepages, the
-"(alt: editorial)" in titles and the noindex. Each page gets Open Graph and
+the "(alt: editorial)" in titles and the noindex. Each page gets Open Graph and
 Twitter tags for link previews, pointing at its share image from
 tools/render_og.py (assets/media/og/). Only the assets the pages use are
 copied. Links that would still point outside the editorial set fail the
@@ -31,7 +30,6 @@ ED = "/_alt/editorial/"
 # An asset path starts right after a quote, a bracket, a space or a comma
 # (srcset), never inside a longer URL.
 ASSET = re.compile(r"(?<=[\"'(\s,])/assets/[^\"'()\s,?#]+")
-LABELS = {"Alt home: editorial": "Home", "Home alternativa: editorial": "Início"}
 
 
 def og_name(rel):
@@ -41,23 +39,6 @@ def og_name(rel):
     if not parts or parts == ["pt"]:
         parts = parts + ["home"]
     return "-".join(parts)
-
-
-def footer(doc):
-    # The column pointing at this page's Webflow version (and the line alt).
-    doc = re.sub(r"<div><small>(?:This case|This page|Este case|Esta página)</small>.*?</div>", "", doc)
-
-    def pages(m):
-        links = []
-        for a in re.finditer(r'<a href="([^"]+)">([^<]+)</a>', m.group(2)):
-            href, text = a.groups()
-            if not href.startswith(ED):
-                continue
-            text = LABELS.get(text, re.sub(r", editorial$", "", text))
-            links.append('<a href="%s">%s</a>' % (href, text))
-        return "<div><small>%s</small>%s</div>" % (m.group(1), "".join(links)) if links else ""
-
-    return re.sub(r"<div><small>(Pages|Páginas)</small>(.*?)</div>", pages, doc)
 
 
 def share_tags(doc, rel, url):
@@ -89,7 +70,6 @@ def share_tags(doc, rel, url):
 
 def page(doc, rel, base, url):
     pt = rel.startswith("pt" + os.sep)
-    doc = footer(doc)
     home = ED + ("pt/" if pt else "")
     doc = doc.replace('href="/"', 'href="%s"' % home)
     doc = re.sub(r"(<title>[^<]*?)\s*\(alt: [^)]*\)", r"\1", doc)
