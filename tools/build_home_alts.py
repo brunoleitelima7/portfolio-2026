@@ -715,19 +715,20 @@ def add_entrance(html):
 # reaches it. Roles with no dates on record (Guava, Bemind, the earlier agencies) sit
 # together under "Before 2019".
 TIMELINE_CSS = """
-.tl { --y: 168px; position: relative; list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
-.tl::before, .tl .fill { content: ''; position: absolute; left: calc(var(--y) + 24px); top: 14px; bottom: var(--end, 14px); width: 1px; background: var(--line); }
+/* --nh is the role name's size; dots and years sit on the middle of its first line (--mid). */
+.tl { --y: 168px; --nh: clamp(28px, 3.2vw, 44px); --mid: calc(var(--nh) * .525); position: relative; list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+.tl::before, .tl .fill { content: ''; position: absolute; left: calc(var(--y) + 24px); top: var(--start, var(--mid)); bottom: var(--end, 14px); width: 1px; background: var(--line); }
 .tl .fill { bottom: auto; height: 0; background: var(--ink); }
 .tl li { position: relative; display: grid; grid-template-columns: var(--y) 48px minmax(0, 1fr); grid-template-areas: "yr dot body"; padding-bottom: clamp(48px, 5vw, 72px); }
 .tl li:last-child { padding-bottom: 0; }
-.tl .yr { grid-area: yr; padding-top: 12px; text-align: right; font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
-.tl .dot { grid-area: dot; justify-self: center; position: relative; width: 11px; height: 11px; margin-top: 9px; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color .3s; }
+.tl .yr { grid-area: yr; padding-top: calc(var(--mid) - 6px); text-align: right; font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--mute); }
+.tl .dot { grid-area: dot; justify-self: center; position: relative; width: 11px; height: 11px; margin-top: calc(var(--mid) - 5.5px); border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color .3s; }
 .tl li.on .dot { background: var(--ink); }
 .tl li.now .dot { border-color: var(--green); background: var(--green); }
 .tl li.now .dot::after { content: ''; position: absolute; inset: -6px; border: 1px solid var(--green); border-radius: 50%; animation: tl-ping 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
 @keyframes tl-ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 .tl .body { grid-area: body; max-width: 40em; }
-.tl b { display: block; font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.tl b { display: block; font-weight: 500; font-size: var(--nh); letter-spacing: -.03em; line-height: 1.05; }
 .tl span { display: block; margin-top: 10px; color: var(--ink); font-size: 16px; }
 .tl p { margin: 14px 0 0; color: var(--ink-2); font-size: 16px; }
 .tl li.era { padding-bottom: clamp(32px, 3.5vw, 48px); }
@@ -737,8 +738,14 @@ TIMELINE_CSS = """
   .tl { --y: 0px; }
   .tl::before, .tl .fill { left: 11px; }
   .tl li { grid-template-columns: 23px minmax(0, 1fr); grid-template-areas: "dot yr" "dot body"; column-gap: 16px; }
-  .tl .yr { text-align: left; padding-top: 10px; }
+  /* On phones the years sit above the name, so the dot drops past them to the name. Roles
+     with no dates skip the empty year row. */
+  .tl .yr { text-align: left; padding-top: 0; }
   .tl .body { margin-top: 12px; }
+  .tl .dot { margin-top: calc(24px + var(--mid) - 5.5px); }
+  .tl li.nd .yr { display: none; }
+  .tl li.nd .body { margin-top: 0; }
+  .tl li.nd .dot { margin-top: calc(var(--mid) - 5.5px); }
   .tl li.era .yr { padding-top: 0; }
 }
 /* Entrance: each place rises in quickly as it comes into view, its years and lines a beat
@@ -793,7 +800,9 @@ TIMELINE_JS = """
     var last = items[items.length - 1].querySelector('.dot').getBoundingClientRect();
     var end = r.bottom - (last.top + last.height / 2);
     tl.style.setProperty('--end', end + 'px');
-    var top = r.top + 14, len = r.height - 14 - end;
+    var first = items[0].querySelector('.dot').getBoundingClientRect(), start = first.top + first.height / 2 - r.top;
+    tl.style.setProperty('--start', start + 'px');
+    var top = r.top + start, len = r.height - start - end;
     fill.style.height = Math.max(0, Math.min(len, line - top)) + 'px';
     items.forEach(function (li) {
       var d = li.querySelector('.dot').getBoundingClientRect();
@@ -815,7 +824,8 @@ def experience_timeline(entries):
         if not yrs and not era:
             era = True
             out.append('<li class="era" aria-hidden="true"><small class="yr">Before 2019</small><i class="dot"></i></li>')
-        out.append('<li' + (' class="now"' if yrs.endswith("now") else '') + '>'
+        cls = "now" if yrs.endswith("now") else ("" if yrs else "nd")
+        out.append('<li' + (' class="%s"' % cls if cls else '') + '>'
                    '<small class="yr">' + (yrs.replace("–", " – ") if yrs else '') + '</small>'
                    '<i class="dot" aria-hidden="true"></i>'
                    '<div class="body"><b>' + co + '</b><span>' + role + '</span><p>' + txt + '</p></div></li>')
