@@ -27,9 +27,9 @@ AXIS_MAX = max(-(-max(v) // v[0]) for _, _, _, v in SERIES)
 # (position in months from December, name)
 RELEASES = [
     (0.13, "Shopkeeper 2.0"),
-    (1.08, "Load board redesign"),
-    (1.84, "Preferred lanes + emails"),
-    (2.35, "Bidding + Mobile App 2.0"),
+    (1.08, "Redesign"),
+    (1.84, "Pref. Lanes + Emails"),
+    (2.35, "App 2.0"),
 ]
 
 
@@ -115,14 +115,18 @@ CHART_CSS = """
 .lchart-tip .tn { font-size: 12px; color: var(--on-dark-mute); }
 .lchart-tip .tx { margin-left: 6px; font: 500 11px var(--mono); color: var(--on-dark-mute); font-variant-numeric: tabular-nums; }
 /* The key: one button per release, numbered like its marker. */
-.lchart-key { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
-.lchart-key small { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-mute); }
-.lchart-rel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.lchart-rel button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border: 1px solid var(--line-dark); border-radius: 999px; background: none; color: var(--on-dark); font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; transition: border-color .2s, background-color .2s; }
-.lchart-rel button i { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--green); border-radius: 50%; font: 600 10px var(--mono); font-style: normal; transition: background-color .2s, color .2s; }
+/* The key: one pill per release, numbered like its marker, in a single row under its label.
+   The pills size off the key's width (down to 11px text), so the row holds in a narrow
+   column; on phones they wrap. */
+.lchart-key { margin-top: 18px; container-type: inline-size; }
+.lchart-key small { display: block; margin-bottom: 10px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-mute); }
+.lchart-rel { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lchart-rel button { display: inline-flex; align-items: center; gap: .6em; padding: .38em .9em .38em .38em; border: 1px solid var(--line-dark); border-radius: 999px; background: none; color: var(--on-dark); font: inherit; font-size: 13px; font-size: clamp(11px, 2.45cqi, 13px); line-height: 1.2; white-space: nowrap; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.lchart-rel button i { display: grid; place-items: center; width: 2em; height: 2em; border: 1.5px solid var(--green); border-radius: 50%; font: 600 .77em var(--mono); font-style: normal; transition: background-color .2s, color .2s; }
 .lchart-rel button:hover, .lchart-rel button.hot { border-color: var(--green); }
 .lchart-rel button.hot i { background: var(--green); color: var(--dark); }
 .lchart-rel button:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 2px; }
+@container (max-width: 420px) { .lchart-rel button { font-size: 12.5px; } }
 """
 
 CHART_JS = """
