@@ -869,8 +869,7 @@ def build_a():
       '<p>Real estate, freight, cold chain, field GIS and consumer iOS. Usually as the first or '
       'only designer on the product.</p><hr/>'
       '<div class="who"><i></i><div><b>Bruno Leite</b><small>Product designer</small></div></div>'
-      '<p>From Recife, based in Florianópolis. Lately I design in the material too: '
-      'TerraNode’s mocks ship as code, and I built Subjective in SwiftUI myself.</p>'
+      '<p>Recife-born, Florianópolis-based. At TerraNode I take my designs all the way into code.</p>'
       '<a class="btn btn--light" href="' + EMAIL + '">Email me<span>' + ARROW + '</span></a>'
       '</div></div></section>')
 
