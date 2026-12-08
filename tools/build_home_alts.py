@@ -20,6 +20,8 @@ from the existing homepage, the About page and the five case studies.
 import os
 import re
 
+from footer_motion import add_footer_motion
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = "/assets/media/"
 
@@ -1893,6 +1895,7 @@ def write(rel, html):
     if rel.startswith("_alt/editorial/"):
         html = editorialize(html, rel)
         html = unify_footer(html)
+        html = add_footer_motion(html, IMG["logo"])
         html = add_lang_switch(html, rel, "en")
         html = add_sticky_nav(html)
         html = add_entrance(html)

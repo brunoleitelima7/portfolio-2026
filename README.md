@@ -200,7 +200,8 @@ come from the `EDITORIAL` map in `tools/build_home_alts.py`: any editorial page
 written through its `write()` has its `/work/...` and `/sobre` links pointed at
 the editorial versions, and its footer replaced by the one shared footer
 (`FOOTER_COLS`): where Bruno is based, the five cases, Home and About, and his
-profiles. Each builder
+profiles. `tools/footer_motion.py` then adds the milk carton to the footer's last
+row and an entrance that follows the scroll. Each builder
 borrows from the ones before it, so build in this order:
 
 ```bash
