@@ -258,7 +258,7 @@ CSS_E = CSS_A + DEV_CSS + sc.CSS + """
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); margin-top: clamp(40px, 5vw, 64px); }
 .two h3 { margin: 0 0 14px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
-.two p { margin: 0; color: var(--ink-2); font-size: 16px; text-wrap: pretty; }
+.two p:not(.cap) { margin: 0; color: var(--ink-2); font-size: 16px; text-wrap: pretty; }
 .full { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
 
 .measures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }

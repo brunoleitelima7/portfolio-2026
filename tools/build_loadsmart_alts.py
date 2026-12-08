@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A  # noqa: E402
 from build_subjective_alts import CSS_E, STORY_JS, write  # noqa: E402
 from results_chart import CHART_CSS, CHART_JS, chart_html  # noqa: E402
+from flow_diagram import FLOW_CSS, FLOW_JS, flow_html  # noqa: E402
 
 M = "/assets/media/"
 DESC = ("Replacing a phone call with a better experience: a redesign of Loadsmart’s carrier "
@@ -433,7 +434,7 @@ CSS = CSS_E + """
 def build():
     o = []
     a = o.append
-    a(head("Loadsmart – Bruno Leite (alt: editorial)", DESC, CSS + CHART_CSS, "#E7E7DB"))
+    a(head("Loadsmart – Bruno Leite (alt: editorial)", DESC, CSS + CHART_CSS + FLOW_CSS, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/_alt/editorial/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="/_alt/editorial/#work">Work</a>'
@@ -521,10 +522,9 @@ def build():
     a('<section class="wrap sec journey" id="ideation"><div class="label label--green">Ideation</div>'
       '<div class="sec-head"><h2>Developing <em>concepts.</em></h2><p>' + IDEATION + '</p></div>'
       '<article class="case" style="padding-top:0;border-top:0"><div class="media-col">'
-      '<div class="frame tall" style="background:#101010">' +
-      img("696eb84938551122aee8769b_ab6859a60941f6fd5611cd21dd72c7eb_Flow-LOAD.png",
-          "Flow diagram of the proposed carrier journey from onboarding through preferred lanes, "
-          "booking and tracking") + '</div></div>'
+      '<div class="frame flowf" style="background:#101010">' +
+      flow_html("Flow diagram of the proposed carrier journey from onboarding through preferred lanes, "
+                "booking and tracking") + '</div></div>'
       '<div class="case__meta"><span class="tag">The new carrier journey</span>' + ''.join(
           '<h3>%s</h3><p>%s</p>' % (t, d) for t, d in PRINCIPLES) +
       '<ol class="goals" style="margin-top:12px">' + ''.join(
@@ -626,7 +626,7 @@ def build():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STORY_JS + CHART_JS + '</script></body></html>')
+    a('<script>' + JS_A + STORY_JS + CHART_JS + FLOW_JS + '</script></body></html>')
     return ''.join(o)
 
 
