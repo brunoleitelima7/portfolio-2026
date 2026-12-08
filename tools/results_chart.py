@@ -55,9 +55,11 @@ def chart_html():
             'aria-label="Results chart. Use the left and right arrow keys to read each month."></div>'
             '<div class="lchart-tip" role="status" aria-live="polite" hidden></div>'
             '<div class="lchart-key"><small>Releases</small><ol class="lchart-rel">' + rels + '</ol></div>'
-            '<table class="sr-only"><caption>Load conversion rate and product views by month, '
+            # The 1px clip sits on a wrapper: a table won't shrink below its content, so on the
+            # table itself it stayed ~500px wide and let phones pan sideways.
+            '<div class="sr-only"><table><caption>Load conversion rate and product views by month, '
             'December to April</caption><thead><tr><th scope="col">Month</th>' + head + '</tr></thead>'
-            '<tbody>' + rows + '</tbody></table>'
+            '<tbody>' + rows + '</tbody></table></div>'
             '</figure>')
 
 
