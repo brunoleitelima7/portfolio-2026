@@ -104,7 +104,7 @@ ROLES = [
      "Designing a map-based field data platform alongside two engineers: the web app, the "
      "Android field app and the design system underneath. Design and front-end "
      "implementation, with the mocks living in the product’s repository and shipping as code."),
-    ("REISift", "First Designer", "2020–2025",
+    ("REISift", "Lead Designer", "2020–2025",
      "Joined as the sole designer and built the product from a single-feature list tool into a "
      "complete CRM platform. Everything from branding to UI/UX, working directly with "
      "engineering and customer teams through the company’s acquisition in 2025."),
@@ -1594,7 +1594,7 @@ def build_c():
          "Client projects for US and Brazilian markets at a Recife software house.", 1),
         ("Loadsmart", "Senior, then Lead Designer",
          "Shipped the load board and the mobile app, and helped grow the design team.", 0),
-        ("REISift", "First Designer · 2020–2025",
+        ("REISift", "Lead Designer · 2020–2025",
          "The only designer, from list tool to full CRM, through the 2025 acquisition.", 1),
         ("TerraNode & Subjective", "Now",
          "Designs that ship as code, and an iOS app I built myself in SwiftUI.", 0),
