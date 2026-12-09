@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A, write  # noqa: E402
 from build_subjective_alts import STORY_JS  # noqa: E402
 from build_loadsmart_alts import CSS as CSS_LS, img, paras  # noqa: E402
+from flow_diagram import FLOW_JS  # noqa: E402
+from cycle_diagram import CYCLE_CSS, cycle_html, loop_html  # noqa: E402
 
 DESC = ("REISift case study: turning a list-stacking tool into a real estate CRM, from under 200 "
         "active accounts to 1,500 and an acquisition.")
@@ -295,7 +297,7 @@ CSS = CSS_LS + """
 def build():
     o = []
     a = o.append
-    a(head("REISift – Bruno Leite (alt: editorial)", DESC, CSS, "#E7E7DB"))
+    a(head("REISift – Bruno Leite (alt: editorial)", DESC, CSS + CYCLE_CSS, "#E7E7DB"))
     a('<body>')
     a('<header class="wrap hd"><a class="brand" href="/_alt/editorial/"><i></i>Bruno Leite</a>'
       '<nav class="nav"><a href="/_alt/editorial/#work">Work</a>'
@@ -394,20 +396,20 @@ def build():
     a('<section class="wrap sec" id="testing"><div class="label label--green">User testing</div>'
       '<div class="sec-head"><h2>Death by a <em>thousand versions.</em></h2><p>' + TESTING + '</p></div>'
       '<article class="case" style="padding-top:0;border-top:0"><div class="media-col">'
-      '<div class="frame tall t-siftl">' +
-      img("696911fab3b88997cfa327ac_flow-proccess-2x.png", "The validation cycle: written "
-          "specification, controlled rollout, then metrics and session recordings feeding the next "
-          "round") + '</div></div>'
+      '<div class="frame cycf t-siftl">' +
+      cycle_html("The validation cycle: written specification, controlled rollout, then metrics "
+                 "and session recordings feeding the next round") + '</div></div>'
       '<div class="case__meta"><span class="tag">Every feature, three steps</span>'
       '<h3>Methodologies used</h3><p>Every feature ran through the same three steps before it reached '
       'everyone.</p><ol class="goals" style="margin-top:12px">' + ''.join(
           '<li><span><b>%s:</b> %s</span></li>' % (t, d) for t, d in METHODS) + '</ol>'
       '<p class="closing">' + CYCLE + '</p></div></article>'
-      '<div class="sub-h top" style="margin-top:clamp(48px,6vw,80px);padding-bottom:0">'
-      '<p class="pull long" style="margin:0"><small>Where it hurt</small>' + DIRECT_MAIL + '</p>'
-      '<div class="frame" style="background:#0b0b0d">' +
-      img("695bed940d545e2986eeab0c_ite2.png", "The design and rollout loop: design, partial rollout, "
-          "then continuous validation feeding back into design") + '</div></div></section>')
+      # The quote and the loop are stacked, not side by side: beside a paragraph this
+      # short the diagram had a third of the row and ran three times its height.
+      '<p class="pull long"><small>Where it hurt</small>' + DIRECT_MAIL + '</p>'
+      '<div class="frame loopf t-siftl">' +
+      loop_html("The design and rollout loop: design, partial rollout, then continuous "
+                "validation feeding back into design") + '</div></section>')
 
     # ---- final design: scroll story over the eight screens
     a('<section class="wrap sec" id="final"><div class="label label--green">Product</div>'
@@ -461,7 +463,7 @@ def build():
       '<div><small>Elsewhere</small><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>'
       '<a href="' + BEHANCE + '" target="_blank" rel="noopener">Behance</a></div></div>'
       '<div class="fine">© 2026 Bruno Leite</div></div></footer>')
-    a('<script>' + JS_A + STORY_JS + '</script></body></html>')
+    a('<script>' + JS_A + STORY_JS + FLOW_JS + '</script></body></html>')
     return ''.join(o)
 
 

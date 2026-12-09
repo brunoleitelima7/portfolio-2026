@@ -53,7 +53,7 @@ def flow_html(alt):
     for nid, kind, text, row, col in NODES:
         if kind == "card":
             if nid == "board":
-                body.append('<div class="fl-n fl-tray" data-n="tray" style="grid-row:%d;grid-column:1/4">%s</div>'
+                body.append('<div class="fl-n fl-tray" data-n="tray" data-stagger style="grid-row:%d;grid-column:1/4">%s</div>'
                             % (row, cards))
             continue
         body.append('<div class="fl-n fl-%s" data-n="%s" style="grid-row:%d;grid-column:%s">%s</div>'
@@ -100,9 +100,10 @@ FLOW_JS = """
     var nodes = {};
     [].forEach.call(fig.querySelectorAll('[data-n]'), function (n) { nodes[n.dataset.n] = n; });
     var edges = [].map.call(fig.querySelectorAll('[data-e]'), function (lab) {
-      var p = lab.dataset.e.split(' ');
+      var p = lab.dataset.e.split(' '), q = lab.dataset.eNarrow;
       if (lab.textContent) lab.classList.add('has');
-      return { a: p[0], sa: p[1], b: p[2], sb: p[3], dashed: p[4] === 'd', lab: lab };
+      return { a: p[0], sa: p[1], b: p[2], sb: p[3], dashed: p[4] === 'd', lab: lab,
+               narrow: q === 'none' ? 'none' : q ? q.split(' ') : null };
     });
     var shown = still, playing = false, lastW = 0;
     var N = { t: [0, -1], b: [0, 1], l: [-1, 0], r: [1, 0] };
@@ -154,13 +155,18 @@ FLOW_JS = """
 
     function draw() {
       lastW = fig.offsetWidth;
+      // Under 560px the figure is one column, where a sideways edge would cut across it.
+      var thin = lastW < 560;
       svg.textContent = '';
       var defs = el('defs', {}, svg), mid = 'fl' + fi + '-arrow';
       var mk = el('marker', { id: mid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9,
                               orient: 'auto', markerUnits: 'userSpaceOnUse' }, defs);
       el('path', { d: 'M2,1.5 L9,5 L2,8.5' }, mk);
       edges.forEach(function (e, i) {
-        var d = route(nodes[e.a], e.sa, nodes[e.b], e.sb);
+        var w = thin && e.narrow ? e.narrow : [e.a, e.sa, e.b, e.sb];
+        e.off = w === 'none';
+        if (e.off) { e.len = 0; e.mask = null; return; }
+        var d = route(nodes[w[0]], w[1], nodes[w[2]], w[3]);
         var path = el('path', { d: d, 'class': e.dashed ? 'd' : '', 'marker-end': 'url(#' + mid + ')' }, svg);
         e.len = path.getTotalLength();
         // Each wire draws through a mask, so dashed wires and arrowheads reveal the same way.
@@ -179,15 +185,21 @@ FLOW_JS = """
     // Journey order: a step appears when the first wire into it arrives.
     function play() {
       playing = true;
-      var EDGE = 440, POP = 90, at = { start: 0 }, ease = 'cubic-bezier(.45, 0, .25, 1)';
+      // A node enters when the first edge into it arrives; the first edge's own source
+      // has nothing pointing at it yet, so it is the one that starts at zero. In a cycle
+      // that matters: every node is some edge's target, the first one only at the end.
+      var EDGE = 440, POP = 90, at = {}, ease = 'cubic-bezier(.45, 0, .25, 1)';
+      at[edges[0].a] = 0;
       edges.forEach(function (e) {
         var t0 = (at[e.a] || 0) + POP;
-        e.mask.animate([{ strokeDashoffset: e.len + 42 }, { strokeDashoffset: 0 }],
-                       { duration: EDGE, delay: t0, easing: ease, fill: 'both' });
+        if (e.mask) e.mask.animate([{ strokeDashoffset: e.len + 42 }, { strokeDashoffset: 0 }],
+                                   { duration: EDGE, delay: t0, easing: ease, fill: 'both' });
         if (e.lab.textContent) e.lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: t0 + EDGE * .5, easing: 'ease-out', fill: 'backwards' });
         if (!(e.b in at)) at[e.b] = t0 + EDGE * .8;
-        // The tray's cards come in one after another.
-        if (e.b === 'tray') [].forEach.call(nodes.tray.children, function (c, j) { at[c.dataset.n] = at.tray + 80 + j * 90; });
+        // A node marked data-stagger lets the pieces inside it come in one after another.
+        var into = nodes[e.b];
+        if (into && into.hasAttribute('data-stagger'))
+          [].forEach.call(into.querySelectorAll('[data-n]'), function (c, j) { at[c.dataset.n] = at[e.b] + 80 + j * 90; });
       });
       Object.keys(nodes).forEach(function (id) {
         var n = nodes[id], t = at[id] || 0;
