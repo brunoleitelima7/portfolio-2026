@@ -284,7 +284,10 @@ CSS_E = CSS_A + DEV_CSS + sc.CSS + """
   .tbl > div { grid-template-columns: 1fr; gap: 6px; }
   .measures { grid-template-columns: 1fr; }
   .stagebar { height: 360px; }
+  /* One column stacks the button under the title; without this the grid
+     stretches it edge to edge and it reads as a bar, not a button. */
   .next { grid-template-columns: 1fr; }
+  .next .btn { justify-self: start; }
 }
 """
 

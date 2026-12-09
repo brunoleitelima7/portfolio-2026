@@ -391,16 +391,22 @@ img, video { display: block; max-width: 100%; }
   .tbl > div { grid-template-columns: 1fr; gap: 6px; }
   .measures { grid-template-columns: 1fr; }
   .stagebar { height: 360px; }
+  /* One column stacks the button under the title; without this the grid
+     stretches it edge to edge and it reads as a bar, not a button. */
   .next { grid-template-columns: 1fr; }
+  .next .btn { justify-self: start; }
 }
 
 /* Loadsmart stages: a dark slate for desktop screens, a pale green for phones. */
 .t-ls { background: radial-gradient(120% 100% at 50% 0%, #3A4651 0%, #1E262C 58%, #13181B 100%); color: #E7E7DB; }
 .t-lsg { background: radial-gradient(110% 100% at 50% 0%, #E4F7E9 0%, #C4EBCF 60%, #A9DDB8 100%); }
 
-.hero-shot { position: relative; overflow: hidden; height: clamp(300px, 46vw, 680px); padding: clamp(40px, 6vw, 96px) var(--pad) 0; }
-.hero-shot img { display: block; width: min(1180px, 100%); margin: 0 auto; border-radius: 10px 10px 0 0;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7); }
+/* The shot sits on the bottom edge and runs off it, so the window keeps going
+   past the stage. The stage is as tall as the shot rather than a fixed height:
+   a fixed one left the shot stranded mid-stage once a phone made it short. */
+.hero-shot { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 96px) var(--pad) 0; }
+.hero-shot img { display: block; width: min(1180px, 100%); margin: 0 auto calc(-1 * clamp(20px, 3.85vw, 56px));
+  border-radius: 10px 10px 0 0; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7); }
 
 .goals { margin: 36px 0 0; padding: 0; list-style: none; counter-reset: g; }
 .goals li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; color: var(--ink-2); }
