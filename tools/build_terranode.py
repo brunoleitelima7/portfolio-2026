@@ -142,9 +142,8 @@ def build():
       'an Android app for the people who do it, an API for the people who automate around '
       'both.<br/></div>'
       '<div class="insight-box border m-bottom"><div class="insight-header">PROBLEM TO '
-      'SOLVE<br/></div><div class="smaller-copy">Screens whose behavior is a live map, '
-      'not a layout. Find a way to specify an interface that can be run and tested, and '
-      'that cannot drift from what ships.</div></div>'
+      'SOLVE<br/></div><div class="smaller-copy">Find a way to specify an interface that '
+      'can be run and tested, and that cannot drift from what ships.</div></div>'
       '</div><div class="div-block-2">'
       '<div class="overview-row"><div class="overview-bio-header">Role</div>'
       '<div class="copy-regular-h">Product designer. Design and front-end implementation.</div></div>'
@@ -161,17 +160,15 @@ def build():
     a('<section class="section"><div class="container"><div class="research-wrapper">'
       '<div class="statement-wrapper">' + pill("THE PROBLEM", "IDEATION") +
       '<h4 class="heading-5">A Picture Cannot Hold a Map<br/></h4>'
-      '<div class="copy-regular-h">These screens do not lay out. They behave. Styling a '
-      'GIS layer means classifying twenty-seven values and watching the map repaint '
+      '<div class="copy-regular-h">What defines these screens is how they behave. Styling '
+      'a GIS layer means classifying twenty-seven values and watching the map repaint '
       'underneath. A field form renders from a schema, with questions that open and close '
       'as the ones above them are answered.<br/><br/>A design file can draw the panel. It '
       'cannot tell you whether a control that holds state changes anything on the '
       'map.<br/></div>'
       '</div></div></div></section>')
 
-    a(statement("THE REFRAME",
-                "The deliverable stopped being a file that described a screen. "
-                "It became a screen."))
+    a(statement("THE REFRAME", "So the deliverable became a working screen."))
 
     # ---------------- context ----------------
     a('<section class="section"><div class="container"><div class="research-wrapper">'
@@ -188,10 +185,10 @@ def build():
             "A CLI and an API, for scripted imports and for reading the data back out "
             "in QGIS.")
       + '</div>'
-      '<div class="statement-wrapper"><div class="copy-regular-h m-top">At two engineers, '
-      'a design that needs translating is a design that waits. So I stopped handing work '
-      'over and started landing it: 242 of the web repository&#x27;s 567 commits are mine, '
-      'and 44 of the Android app&#x27;s 201.<br/></div></div>'
+      '<div class="statement-wrapper"><div class="copy-regular-h m-top">With two '
+      'engineers, any design that needed translating into code would wait. So I stopped '
+      'handing work over and started landing it myself: 242 of the web repository&#x27;s '
+      '567 commits are mine, and 44 of the Android app&#x27;s 201.<br/></div></div>'
       '</div></div></section>')
 
     # ---------------- the practice ----------------
@@ -199,27 +196,28 @@ def build():
       '<div class="statement-wrapper">' + pill("THE PRACTICE", "RESEARCH") +
       '<h4 class="heading-5">Mocks<br/></h4>'
       '<div class="copy-regular-h">A mock is a working screen built from the product&#x27;s '
-      'own design system, on fixture data. Not a prototype in a design tool — the same '
-      'components the app ships, the same tokens, the same MapLibre engine on the same '
-      'basemaps. Six exist so far.<br/></div></div>'
+      'own design system, on sample data: the same components the app ships, the same '
+      'tokens, the same MapLibre engine on the same basemaps. Six exist so '
+      'far.<br/></div></div>'
       '<div class="grid-4 horizontal">'
       + box("1 THE MAP IS THE PROOF",
             "Every control repaints MapLibre. One that changes nothing is visible as "
             "such.")
       + box("2 THE NUMBERS AGREE",
-            "Counts and chart geometry are tested helpers, so the tab and the donut "
-            "cannot disagree.")
+            "Counts and charts come from the same tested code, so the tab&#x27;s number "
+            "and the donut chart cannot disagree.")
       + box("3 THE HARD CASES GET BUILT",
-            "A switcher runs the layer picker through an empty org, a failed connection, "
-            "a slow network.")
+            "A state switcher shows the layer picker with an empty organization, a "
+            "failed connection and a slow network.")
       + box("4 THE BASELINE IS MEASURED",
-            "A script measures the screen in the browser and checks it against a stored "
-            "baseline.")
+            "A script measures the screen&#x27;s layout in the browser and checks it "
+            "against a stored baseline.")
       + '</div>'
       '<div class="statement-wrapper"><div class="copy-regular-h m-top">Each one carries a '
-      '<em>SOURCE.md</em>: what diverged from the design, the decisions taken, the open '
-      'questions, the API it would need. The styling screen&#x27;s runs to 742 lines, '
-      'because it is the only place that reasoning exists.<br/><br/>Then the mock gets '
+      'notes file, <em>SOURCE.md</em>: what diverged from the design, the decisions taken, '
+      'the open questions, the API it would need. The styling screen&#x27;s notes run to '
+      '742 lines, because it is the only place that reasoning exists.<br/><br/>Then the '
+      'mock gets '
       'deleted once its screen ships. Two versions of one interaction drift, and the mock '
       'is the one nobody re-checks.<br/></div></div>'
       '<div class="grid-2-horizontal _50-50">'
@@ -229,7 +227,7 @@ def build():
             "form being assembled, and the selected field's properties")
       + '</div>'
       '<div class="statement-wrapper"><div class="caption">Two screens argued out as mocks '
-      'before anyone wrote a query. Underneath both, a thirty-seven component design '
+      'before anyone wrote a query. Underneath both, a thirty-seven-component design '
       'system with generated tokens and a dark theme that reaches the basemap.</div></div>'
       '</div></div></section>')
 
@@ -253,9 +251,9 @@ def build():
       'ambiguous.<br/></div>'
       '</div><div>'
       '<h3 class="heading-3">And the answer had nowhere to go<br/></h3>'
-      '<div class="copy-regular-h">The style recipe holds a single symbol, a categorized '
-      'classification or a graduated one. It has no room for an exception.<br/><br/>A '
-      'backend gap, found by a designer, in a screen nobody had built.<br/></div>'
+      '<div class="copy-regular-h">The layer&#x27;s style holds a single symbol, a '
+      'categorized classification or a graduated one. It has no room for an '
+      'exception.<br/></div>'
       '</div></div>'
       '</div></div></section>')
 
@@ -263,9 +261,10 @@ def build():
     a('<section class="section"><div class="container"><div class="research-wrapper">'
       '<div class="statement-wrapper">' + pill("THE FIELD APP", "USER TESTING") +
       '<h4 class="heading-5">Two Cuts of the Same Form<br/></h4>'
-      '<div class="copy-regular-h">The question is not what to ask — the backend compiles '
-      'the form. It is how to walk someone through thirty-one questions while they stand '
-      'on the shoulder of a highway.<br/><br/>A section to a screen, or one question to a '
+      '<div class="copy-regular-h">The backend compiles the form, so what to ask was '
+      'settled. The design question was how to walk someone through thirty-one questions '
+      'while they stand on the shoulder of a highway.<br/><br/>A section to a screen, or '
+      'one question to a '
       'screen? I could not tell from a desk. So both shipped, derived from one schema, so '
       'they provably ask the same thirty-one questions and any difference a collector '
       'notices is the walk.<br/></div></div>'
@@ -280,17 +279,18 @@ def build():
             "image-container relative center transparent last", width=270)
       + '</div>'
       '<div class="statement-wrapper"><div class="caption">Collecting a point, and the '
-      'send that has to explain itself.</div></div>'
+      'sync screen, which now explains a failed send.</div></div>'
       '<div class="grid-4 horizontal">'
       + box("1 A LONE QUESTION OWNS THE PAGE",
-            "Type, inset, corner and touch target read from one scale with two values: "
-            "the card&#x27;s, and the page&#x27;s.")
+            "Text size, padding, corner radius and tap area all come from one scale with "
+            "two steps: one for a card, one for a full page.")
       + box("2 A SWITCH CANNOT SAY &quot;UNANSWERED&quot;",
             "Alone on a page, a boolean offers both answers. A switch at Não reads the "
             "same whether it was chosen or never touched.")
       + box("3 AN ARBITRARY CAP",
-            "Six options hid in a menu while eight checkboxes sat open. The line was a "
-            "constant: five. It became a judgment about room.")
+            "A fixed cut-off of five decided when options went into a menu, which hid "
+            "six options on one screen while eight checkboxes sat open on another. Now "
+            "the room on the screen decides.")
       + box("4 A FAILED SEND LOOKED LIKE A DEAD BUTTON",
             "A refused send left the count unchanged, so the bar redrew itself identical. "
             "Now it says so, in red, with the retry beside it.")
@@ -298,16 +298,15 @@ def build():
       '</div></div></section>')
 
     a(statement("THE LESSON",
-                "You can design a form for a desk. You cannot design one for a highway "
-                "shoulder without going to one."))
+                "A form for a highway shoulder has to be tested on one."))
 
     # ---------------- outcome ----------------
     a('<section class="section"><div class="container"><div class="research-wrapper">'
       '<div class="statement-wrapper">' + pill("OUTCOME", "IMPACT") +
       '<h4 class="heading-5">What Is Running, and What I Cannot Tell You Yet<br/></h4>'
       '<div class="copy-regular-h">The platform runs. Web app, Android app, design system '
-      'and offline pipeline all ship, and every screenshot here is the product rather than '
-      'a mockup of it.<br/><br/>What I do not have is outcome data. Four months in, no '
+      'and offline pipeline all ship, and every screenshot here is the running '
+      'product.<br/><br/>What I do not have is outcome data. Since July, there are no '
       'adoption figures and no task times. The two form walks went out to be decided and '
       'the decision is not in. What I would measure, in order:<br/></div></div>'
       '<div class="grid-4 tight _4">'
@@ -324,9 +323,8 @@ def build():
                  "The inspector found a hole in the data model inside a screen nobody had "
                  "built. That should be countable, not anecdotal.")
       + '</div>'
-      '<div class="statement-wrapper"><div class="copy-regular-h m-top">That last one is '
-      'the test of everything here. One good catch does not settle it. A count '
-      'would.<br/></div></div>'
+      '<div class="statement-wrapper"><div class="copy-regular-h m-top">One catch proves '
+      'little; a count would show whether mocks find gaps reliably.<br/></div></div>'
       '</div></div></section>')
 
     a(FOOTER)
