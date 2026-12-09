@@ -371,7 +371,9 @@ def build():
       '<div class="insights4">' + ''.join(
           '<div><h4>%s</h4><p>%s</p></div>' % (t, d) for t, d in PRINCIPLES) + '</div>'
       '<article class="case journey" style="margin-top:clamp(56px,7vw,96px)"><div class="media-col">'
-      '<div class="frame tall t-siftl">' +
+      # The diagram's body copy is near-white, drawn for the dark Webflow page, so
+      # it needs the dark stage: on the light one half the labels disappear.
+      '<div class="frame tall" style="background:#0b0b0d">' +
       img("69693e172b9586a9d769ec23_Flow-Case-2x.png", "User flow mapping the investor journey from "
           "offline lead discovery through list building, contact management, marketing and offer "
           "tracking") + '</div></div>'
