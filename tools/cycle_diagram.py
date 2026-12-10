@@ -1,4 +1,4 @@
-"""The two Sift testing diagrams, built in the page instead of shown as pictures.
+"""The Sift validation cycle, built in the page instead of shown as a picture.
 
 The cards, pills and chips are plain HTML on a two-column grid, so the text stays
 sharp at any width and the Portuguese build translates it like any other copy.
@@ -32,8 +32,10 @@ NODES = [
     ("iteration", "pill", "Iteration phase", 3, "2"),
 ]
 CHIPS = {
-    "design": ["Set feature goals", "Prototype", "Iteration", "Feature packaging",
-               "Define key metrics"],
+    # Ideation and Refinement came off the design-and-rollout loop that used to sit
+    # further down this section; its Prototyping and Iteration were already here.
+    "design": ["Set feature goals", "Ideation", "Prototype", "Iteration", "Refinement",
+               "Feature packaging", "Define key metrics"],
     "rollout": ["Partial release", "Feature flags", "Subsets", "Feature dashboards",
                 "Combined A/B/C tests"],
     "validation": ["User interviews", "Beta test sessions", "Data-driven insights",
@@ -90,8 +92,12 @@ def cycle_html(alt):
         elif kind == "dot":
             body.append('<div class="cy-n cy-dot"%s></div>' % at)
         else:
-            cls = "cy-pill stack" if "stack" in kind else "cy-pill"
-            body.append('<div class="cy-n %s"%s><span>%s</span></div>' % (cls, at, text))
+            if "stack" in kind:
+                # Three layers: the two behind are the other versions in test.
+                body.append('<div class="cy-n cy-pill stack"%s><i></i><i></i><i></i>'
+                            '<span>%s</span></div>' % (at, text))
+            else:
+                body.append('<div class="cy-n cy-pill"%s><span>%s</span></div>' % (at, text))
     edges = ''.join('<i data-e="%s %s %s %s%s"%s></i>'
                     % (a, sa, b, sb, " d" if d else "",
                        ' data-e-narrow="%s"' % nar if nar else "")
@@ -117,10 +123,30 @@ CYCLE_CSS = """
 
 .cy-pill { position: relative; padding: 11px clamp(16px, 2.4vw, 26px); border: 1.5px solid #3C5BD6; border-radius: 999px; background: linear-gradient(180deg, #16204A, #0B1020); box-shadow: 0 0 0 4px #0E1326, 0 14px 26px -14px rgba(11, 16, 32, .8); color: #FFF; }
 .cy-pill > span { position: relative; z-index: 1; display: block; font-weight: 600; font-size: clamp(11px, 1.35vw, 13px); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-/* The image ran a braid of five lines past this step; a stack says the same thing. */
-.cy-pill.stack::before, .cy-pill.stack::after { content: ''; position: absolute; inset: 0; border: 1.5px solid rgba(60, 91, 214, .55); border-radius: 999px; }
-.cy-pill.stack::before { transform: translateY(-7px) scaleX(.9); }
-.cy-pill.stack::after { transform: translateY(7px) scaleX(.9); }
+/* The image ran a braid of five lines past this step: several versions under test at
+   once. Here the node is a deck, so the pills behind the front one are those versions.
+   They are real layers rather than outlines, or they read as a halo round one pill. */
+.cy-pill.stack { background: none; border-color: transparent; box-shadow: none; }
+.cy-pill.stack > i { position: absolute; inset: 0; border: 1.5px solid #3C5BD6; border-radius: 999px; background: linear-gradient(180deg, #16204A, #0B1020); }
+.cy-pill.stack > i:nth-child(1) { opacity: .55; transform: translate(21px, 17px); }
+.cy-pill.stack > i:nth-child(2) { opacity: .8; transform: translate(11px, 9px); }
+/* Ring only, no drop shadow: the shadow fell straight onto the layers behind. */
+.cy-pill.stack > i:nth-child(3) { box-shadow: 0 0 0 4px #0E1326; }
+/* Dealt out as the node lands: one pill becoming several. The fanned state above is
+   the resting one, so reduced motion, which never starts the engine, gets it whole. */
+.cyc.is-on .cy-pill.stack:not(.fl-in) > i:nth-child(1),
+.cyc.is-on .cy-pill.stack:not(.fl-in) > i:nth-child(2) { opacity: 0; transform: none; }
+.cy-pill.stack > i { transition: transform .52s cubic-bezier(.2, .9, .25, 1), opacity .36s ease-out; }
+.cy-pill.stack.fl-in > i:nth-child(2) { transition-delay: .07s; }
+.cy-pill.stack.fl-in > i:nth-child(1) { transition-delay: .17s; }
+@media (hover: hover) {
+  /* Hover spreads the deck: the front lifts clear and the others slide out behind. */
+  .cy-pill.stack:hover > i:nth-child(1) { opacity: .72; transform: translate(31px, 25px); }
+  .cy-pill.stack:hover > i:nth-child(2) { opacity: .9; transform: translate(16px, 13px); }
+  .cy-pill.stack:hover > i:nth-child(3) { transform: translate(-3px, -3px); }
+  .cy-pill.stack:hover > i { transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .cy-pill.stack > i { transition: none; } }
 
 .cy-card { justify-self: stretch; border-radius: 16px; background: #FFF; box-shadow: 0 1px 0 rgba(22, 24, 21, .07), 0 18px 40px -26px rgba(16, 24, 64, .5); }
 .cy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 1.8vw, 20px) clamp(14px, 1.8vw, 20px) clamp(12px, 1.5vw, 16px); border-bottom: 1px solid rgba(22, 24, 21, .08); }
@@ -133,71 +159,5 @@ CYCLE_CSS = """
   /* Flex ignores the desktop grid placement, so the phone order is the DOM order. */
   .cy-grid { display: flex; flex-direction: column; align-items: center; }
   .cy-card { align-self: stretch; }
-}
-"""
-
-
-# --------------------------------------------------------------------------
-# The design and rollout loop, the second diagram in the same section. Same
-# engine, the artwork's own look: a cyan name above a solid blue card.
-# --------------------------------------------------------------------------
-
-# (id, name, bullets, desktop grid row, desktop grid column). DOM order is the
-# phone order and the loop order: design, rollout, then validation.
-LOOP_NODES = [
-    ("design", "Design", ["Ideation", "Iteration", "Prototyping", "Refinement"], 1, "1"),
-    ("rollout", "Rollout", ["Partial release", "Feature flags", "User subsets",
-                            "Incremental deployment"], 3, "1"),
-    ("validation", "Continuous validation",
-     ["User interviews and feedback sessions", "Heatmap analysis", "Usage metrics and KPIs",
-      "Behavioral insights", "Data-driven iteration"], 2, "2"),
-]
-# The image also drew a long dashed sweep down the right, arrowed into the top of
-# Design and the bottom of Rollout. The solid return below already closes the loop,
-# so it is left out rather than drawn twice.
-LOOP_EDGES = [
-    ("design", "b", "rollout", "t", False, ""),
-    ("rollout", "r", "validation", "b", False, "rollout b validation t"),
-    ("validation", "t", "design", "r", False, "none"),
-]
-
-
-def loop_html(alt):
-    """Same card as the cycle above, so the two diagrams read as one set."""
-    body = []
-    for nid, name, items, row, col in LOOP_NODES:
-        chips = ''.join('<span class="cy-chip" data-n="%s-%d">%s</span>' % (nid, i, t)
-                        for i, t in enumerate(items))
-        body.append('<div class="cy-card lp-n" data-n="%s" data-stagger '
-                    'style="grid-row:%d;grid-column:%s">'
-                    '<div class="cy-head"><h4>%s</h4>%s</div>'
-                    '<div class="cy-chips">%s</div></div>'
-                    % (nid, row, col, name, _icon(nid), chips))
-    edges = ''.join('<i data-e="%s %s %s %s%s"%s></i>'
-                    % (a, sa, b, sb, " d" if d else "",
-                       ' data-e-narrow="%s"' % nar if nar else "")
-                    for a, sa, b, sb, d, nar in LOOP_EDGES)
-    return ('<figure class="lp" data-flow role="img" aria-label="%s">' % alt +
-            '<svg class="fl-wires" aria-hidden="true"></svg>'
-            '<div class="lp-grid" aria-hidden="true">' + ''.join(body) + '</div>'
-            '<div class="fl-edges" aria-hidden="true">' + edges + '</div></figure>')
-
-
-CYCLE_CSS += """
-/* Sift design and rollout loop (tools/cycle_diagram.py): the cycle's cards, laid out
-   as a two-column loop on the same pale stage. */
-.frame.loopf { display: block; margin-top: clamp(36px, 4.5vw, 60px); padding: clamp(26px, 4vw, 54px) clamp(14px, 3vw, 40px); }
-.lp { position: relative; margin: 0 auto; max-width: 820px; }
-.lp .fl-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.lp .fl-wires > path { fill: none; stroke: #3FA2F0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lp .fl-wires > path.d { stroke-dasharray: 4 6; }
-.lp .fl-edges { position: absolute; inset: 0; pointer-events: none; }
-.lp .fl-edges i { display: none; }
-.lp-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: clamp(34px, 4.4vw, 58px); column-gap: clamp(18px, 3.4vw, 48px); align-items: center; }
-.lp-n { justify-self: stretch; }
-
-@media (max-width: 760px) {
-  /* Flex ignores the desktop grid placement, so the phone order is the DOM order. */
-  .lp-grid { display: flex; flex-direction: column; }
 }
 """

@@ -1115,6 +1115,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var n = nodes[id], t = at[id] || 0;
         n.animate([{ opacity: 0, transform: 'translateY(6px) scale(.96)' }, { opacity: 1, transform: 'none' }],
                   { duration: 560, delay: t, easing: 'cubic-bezier(.22, 1.2, .36, 1)', fill: 'backwards' });
+        // .fl-in lands with the node, so a node can run an entrance of its own in CSS.
+        setTimeout(function () { n.classList.add('fl-in'); }, t);
       });
       fig.classList.add('is-on');
       var end = Math.max.apply(null, Object.keys(at).map(function (k) { return at[k]; })) + 500;

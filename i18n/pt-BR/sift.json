@@ -208,12 +208,5 @@
  "Heatmap analysis": "Análise de heatmap",
  "Quantitative metrics analysis": "Análise de métricas quantitativas",
  "Design": "Design",
- "Prototyping": "Prototipação",
- "Refinement": "Refinamento",
- "User subsets": "Subconjuntos de usuários",
- "Incremental deployment": "Implantação incremental",
- "User interviews and feedback sessions": "Entrevistas e sessões de feedback com usuários",
- "Usage metrics and KPIs": "Métricas de uso e KPIs",
- "Behavioral insights": "Insights comportamentais",
- "Data-driven iteration": "Iteração baseada em dados"
+ "Refinement": "Refinamento"
 }

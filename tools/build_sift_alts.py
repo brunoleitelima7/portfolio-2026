@@ -18,7 +18,7 @@ from build_home_alts import EMAIL, LINKEDIN, BEHANCE, ARROW, head, JS_A, write  
 from build_subjective_alts import STORY_JS  # noqa: E402
 from build_loadsmart_alts import CSS as CSS_LS, img, paras  # noqa: E402
 from flow_diagram import FLOW_JS  # noqa: E402
-from cycle_diagram import CYCLE_CSS, cycle_html, loop_html  # noqa: E402
+from cycle_diagram import CYCLE_CSS, cycle_html  # noqa: E402
 
 DESC = ("REISift case study: turning a list-stacking tool into a real estate CRM, from under 200 "
         "active accounts to 1,500 and an acquisition.")
@@ -404,12 +404,7 @@ def build():
       'everyone.</p><ol class="goals" style="margin-top:12px">' + ''.join(
           '<li><span><b>%s:</b> %s</span></li>' % (t, d) for t, d in METHODS) + '</ol>'
       '<p class="closing">' + CYCLE + '</p></div></article>'
-      # The quote and the loop are stacked, not side by side: beside a paragraph this
-      # short the diagram had a third of the row and ran three times its height.
-      '<p class="pull long"><small>Where it hurt</small>' + DIRECT_MAIL + '</p>'
-      '<div class="frame loopf t-siftl">' +
-      loop_html("The design and rollout loop: design, partial rollout, then continuous "
-                "validation feeding back into design") + '</div></section>')
+      '<p class="pull long"><small>Where it hurt</small>' + DIRECT_MAIL + '</p></section>')
 
     # ---- final design: scroll story over the eight screens
     a('<section class="wrap sec" id="final"><div class="label label--green">Product</div>'
