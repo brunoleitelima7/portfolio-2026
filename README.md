@@ -40,6 +40,35 @@ python3 tools/build_pages.py --base /_site --out _site
 Then open http://localhost:4321/_site/. On a custom domain the base is empty,
 and the workflow picks that up from GitHub on its own.
 
+### Analytics
+
+The published pages send Mixpanel events from `assets/js/analytics.js`, to the
+same Mixpanel project the Webflow site used. The build adds that script only
+when it has a project token. The workflow passes the token, and a
+`MIXPANEL_TOKEN` repository variable overrides it. The pages under `_alt/` never
+carry it. Only the named events below are sent: autocapture and session
+recording are off.
+
+To see the events locally, build with any token and watch the console. On
+localhost the script sends nothing. It logs each event and keeps the list in
+`window.__mpEvents`:
+
+```bash
+python3 tools/build_pages.py --base /_site --out _site --mixpanel-token test
+```
+
+The events, each with `page` (home, about, sift, ...) and `lang`:
+
+| Event | Extra properties |
+| --- | --- |
+| Page Viewed | |
+| Section Viewed | `section`, `order`, once per section per visit |
+| Case Study Clicked | `case`, `location` (header, screens strip, case list, next case, footer, ...) |
+| Contact Clicked | `location`, for the email buttons |
+| Outbound Link Clicked | `destination` (linkedin, behance), `url`, `location` |
+| Language Switched | `from`, `to` |
+| Page Left | `max_scroll_pct`, `sections_seen`, `$duration`, sent each time the page goes out of sight |
+
 ## Layout
 
 ```

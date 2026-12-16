@@ -27,7 +27,12 @@ jobs:
       - uses: actions/checkout@v5
       - id: pages
         uses: actions/configure-pages@v5
-      - run: python3 tools/build_pages.py --base "${{ steps.pages.outputs.base_path }}" --url "${{ steps.pages.outputs.base_url }}" --out _site
+      # The Mixpanel project the Webflow site reported to. A project token is
+      # public (it ships in every page), so it lives here; a MIXPANEL_TOKEN
+      # repository variable overrides it.
+      - env:
+          MIXPANEL_TOKEN: ${{ vars.MIXPANEL_TOKEN || 'a00b72ae7d722cf3a21cac1e690f72c1' }}
+        run: python3 tools/build_pages.py --base "${{ steps.pages.outputs.base_path }}" --url "${{ steps.pages.outputs.base_url }}" --out _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
