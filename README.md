@@ -57,7 +57,12 @@ localhost the script sends nothing. It logs each event and keeps the list in
 python3 tools/build_pages.py --base /_site --out _site --mixpanel-token test
 ```
 
-The events, each with `page` (home, about, sift, ...) and `lang`:
+The events, each with `page` (home, about, sift, ...), `lang` and `automated`.
+`automated` is true when the browser reports it is driven by automation
+(`navigator.webdriver`, set by Playwright, Selenium, Puppeteer and many AI
+browsing agents) or calls itself headless. Filter on `automated` is false to
+keep bots out of a report. It does not catch a bot built to look like a
+person, and crawlers that don't run JavaScript send no events at all.
 
 | Event | Extra properties |
 | --- | --- |

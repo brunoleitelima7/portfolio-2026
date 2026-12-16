@@ -8,6 +8,8 @@
    in window.__mpEvents, so the tracking can be checked without touching the
    production project.
 
+   Every event carries page, lang and automated (see below).
+
    Events
      Page Viewed            page, lang
      Section Viewed         page, section            once per section per visit
@@ -25,7 +27,12 @@
   var host = location.hostname;
   var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || /\.(localhost|test)$/.test(host);
   var CASES = ["sift", "loadsmart", "cargosense", "terranode", "subjective"];
-  var base = { page: cfg.page, lang: cfg.lang };
+  // True when the browser says it is driven by automation (Playwright,
+  // Selenium, Puppeteer and most AI browsing agents set navigator.webdriver)
+  // or names itself headless. A bot built to hide sets neither.
+  var automated = navigator.webdriver === true ||
+    /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium/i.test(navigator.userAgent);
+  var base = { page: cfg.page, lang: cfg.lang, automated: automated };
   // For events sent as the page goes away: skip Mixpanel's batch queue.
   var BEACON = { transport: "sendBeacon", send_immediately: true };
 
